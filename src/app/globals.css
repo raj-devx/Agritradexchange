@@ -647,3 +647,8 @@ html {
     animation: none !important;
   }
 }
+
+@keyframes atx-bar {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1.3); }
+}

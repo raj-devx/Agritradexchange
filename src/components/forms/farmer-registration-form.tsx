@@ -14,6 +14,8 @@ import { CATEGORIES } from "@/lib/commodities";
 import { INDIAN_STATES } from "@/lib/geo";
 import { useLang } from "@/components/language-provider";
 import { FARMER_T } from "@/lib/i18n";
+import { VoiceFill } from "@/components/voice-fill";
+import type { VoiceParsed } from "@/lib/voice-parse";
 import {
   Field,
   Input,
@@ -31,6 +33,8 @@ export function FarmerRegistrationForm() {
     register,
     handleSubmit,
     reset,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<FarmerInput, unknown, FarmerValues>({
     resolver: zodResolver(farmerSchema),
@@ -66,6 +70,23 @@ export function FarmerRegistrationForm() {
     }
   }
 
+  function applyVoice(p: VoiceParsed) {
+    const opts = { shouldDirty: true, shouldValidate: true } as const;
+    if (p.fullName) setValue("fullName", p.fullName, opts);
+    if (p.mobile) setValue("mobile", p.mobile, opts);
+    if (p.state) setValue("state", p.state, opts);
+    if (p.district) setValue("district", p.district, opts);
+    if (p.village) setValue("village", p.village, opts);
+    if (p.cropCategory) setValue("cropCategory", p.cropCategory, opts);
+    if (p.cropName) setValue("cropName", p.cropName, opts);
+    if (p.expectedQuantity) setValue("expectedQuantity", p.expectedQuantity, opts);
+    if (p.unit) setValue("unit", p.unit, opts);
+    if (p.preferredLanguage) setValue("preferredLanguage", p.preferredLanguage, opts);
+    if (p.village && !getValues("approxLocation")) {
+      setValue("approxLocation", [p.village, p.district].filter(Boolean).join(", "), opts);
+    }
+  }
+
   if (result) {
     const shareMsg = `I just registered my produce on AgriTradeXchange — free registration, quality inspection, and direct buyer access! No mandi fees. Register yours too: https://agritradexchange.com/register/farmer`;
     return (
@@ -90,6 +111,7 @@ export function FarmerRegistrationForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <VoiceFill onParsed={applyVoice} />
       <FormError message={serverError} />
 
       <div className="grid gap-5 sm:grid-cols-2">
