@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
+import { SITE_URL } from "@/lib/site";
 import { LanguageProvider } from "@/components/language-provider";
 
 const manrope = Manrope({
@@ -22,12 +23,43 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BRAND.name} — ${BRAND.tagline}`,
+    default: `${BRAND.name} — Buy & Sell Agri Commodities in Bulk | India B2B Agri Marketplace`,
     template: `%s · ${BRAND.name}`,
   },
   description:
-    "A farmer-first, buyer-backed agricultural procurement network connecting Indian producers with domestic buyers and global importers through quality-based, transparent trade.",
+    "AgriTradeXchange is a farmer-first B2B agri trade network from Gujarat. Register produce for free, get quality-checked, and connect with bulk buyers for groundnut, cumin, cotton, turmeric, pulses and more.",
+  keywords: [
+    "agri commodity trading platform",
+    "buy agricultural commodities in bulk India",
+    "sell crops directly to buyers",
+    "B2B agri marketplace India",
+    "Gujarat agri trade",
+    "groundnut suppliers India",
+    "cumin jeera suppliers Gujarat",
+    "bulk spices pulses oilseeds sourcing",
+    "farmer direct selling platform",
+    "agri export India",
+  ],
+  applicationName: BRAND.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: BRAND.name,
+    locale: "en_IN",
+    title: `${BRAND.name} — Agricultural Procurement & Trade Network`,
+    description:
+      "Quality-based, transparent agri trade: farmers register free, buyers post requirements, we match supply to confirmed demand.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND.name} — Agricultural Procurement & Trade Network`,
+    description:
+      "Farmer-first, buyer-backed B2B agri trade from Gujarat. Groundnut, cumin, cotton, turmeric, pulses and more.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

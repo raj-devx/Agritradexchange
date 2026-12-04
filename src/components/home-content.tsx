@@ -30,6 +30,7 @@ import { SplitText } from "@/components/split-text";
 import { Tilt } from "@/components/tilt";
 import { Magnetic } from "@/components/magnetic";
 import { SpotlightCard } from "@/components/spotlight-card";
+import { CategoryStrip, PopularCommodities, HomeBlog, HomeFaq } from "@/components/home-sections";
 import { useSiteT } from "@/lib/use-t";
 import type { SiteDict } from "@/lib/i18n";
 
@@ -305,8 +306,12 @@ export function HomeContent() {
         </Container>
       </section>
 
+      <CategoryStrip />
+
       {/* ── Mandi price ticker ── */}
       <MandiTicker />
+
+      <PopularCommodities />
 
       {/* ── Two sides, one network ── */}
       <section className="relative overflow-hidden bg-cream py-20">
@@ -536,6 +541,10 @@ export function HomeContent() {
           </Reveal>
         </Container>
       </section>
+
+      <HomeBlog />
+
+      <HomeFaq />
 
       {/* ── CTA ── */}
       <section className="pb-10 pt-6">

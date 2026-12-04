@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Info, ArrowRight } from "lucide-react";
 import { Container } from "@/components/container";
 import { Aurora } from "@/components/aurora";
@@ -8,6 +9,7 @@ import { Magnetic } from "@/components/magnetic";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { CATEGORIES } from "@/lib/commodities";
+import { cropSlug } from "@/lib/crop-index";
 import { useSiteT } from "@/lib/use-t";
 
 const categoryAccents = [
@@ -88,13 +90,17 @@ export function CommoditiesContent() {
 
                 <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {c.crops.map((crop) => (
-                    <div
+                    <Link
                       key={crop.en}
-                      className="flex items-center justify-between rounded-xl border border-black/5 bg-cream/30 px-3.5 py-2.5 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-leaf/30 hover:bg-white hover:shadow-md"
+                      href={`/commodities/${cropSlug(crop.en)}`}
+                      className="group/crop flex items-center justify-between gap-2 rounded-xl border border-black/5 bg-cream/30 px-3.5 py-2.5 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-leaf/30 hover:bg-white hover:shadow-md"
                     >
                       <span className="font-medium text-ink">{crop.en}</span>
-                      <span className="text-ink/40">{crop.gu}</span>
-                    </div>
+                      <span className="flex items-center gap-2 text-ink/40">
+                        {crop.gu}
+                        <ArrowRight className="size-3.5 text-ink/20 transition-all group-hover/crop:translate-x-0.5 group-hover/crop:text-leaf" />
+                      </span>
+                    </Link>
                   ))}
                 </div>
               </SpotlightCard>
