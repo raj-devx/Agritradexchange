@@ -1,4 +1,6 @@
 import { connection } from "next/server";
+import { Pagination } from "@/components/pagination";
+import { pageInfo } from "@/lib/pagination";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Check, X, MapPin, Plus } from "lucide-react";
@@ -25,11 +27,14 @@ export const instant = false;
 
 export default async function MatchingDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ requirementId: string }>;
+  searchParams: Promise<{ page?: string }>;
 }) {
   await connection();
   const { requirementId } = await params;
+  const { page } = await searchParams;
 
   const requirement = await prisma.buyerRequirement.findUnique({
     where: { id: requirementId },
@@ -47,14 +52,21 @@ export default async function MatchingDetailPage({
   const percent = requiredKg > 0 ? (allocatedKg / requiredKg) * 100 : 0;
   const allocatedIds = new Set(requirement.matches.map((m) => m.farmerId));
 
-  const candidates = categoryKey
+  const candidateWhere = categoryKey
+    ? {
+        cropCategory: categoryKey,
+        status: { not: "Payment processed" },
+        id: { notIn: [...allocatedIds] },
+      }
+    : null;
+  const candidateTotal = candidateWhere ? await prisma.farmerRegistration.count({ where: candidateWhere }) : 0;
+  const info = pageInfo(page, candidateTotal, 15);
+  const candidates = candidateWhere
     ? await prisma.farmerRegistration.findMany({
-        where: {
-          cropCategory: categoryKey,
-          status: { not: "Payment processed" },
-          id: { notIn: [...allocatedIds] },
-        },
+        where: candidateWhere,
         orderBy: { createdAt: "desc" },
+        skip: info.skip,
+        take: info.pageSize,
       })
     : [];
 
@@ -277,6 +289,7 @@ export default async function MatchingDetailPage({
           </tbody>
         </TableWrap>
       )}
+      <Pagination info={info} basePath={`/admin/matching/${requirementId}`} noun="matching farmer lots" />
     </>
   );
 }

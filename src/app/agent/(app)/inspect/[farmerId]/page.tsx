@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, MapPin, Phone, Info } from "lucide-react";
+import { MediaGallery, MediaCount } from "@/components/media-gallery";
 import { prisma } from "@/lib/prisma";
 import { recordInspection } from "@/app/agent/actions";
 import { QUALITY_GRADES } from "@/lib/status";
@@ -27,7 +28,10 @@ export default async function InspectPage({
 
   const farmer = await prisma.farmerRegistration.findUnique({
     where: { id: farmerId },
-    include: { inspection: true },
+    include: {
+      inspection: true,
+      media: { select: { id: true, url: true, kind: true, contentType: true }, orderBy: { createdAt: "asc" } },
+    },
   });
   if (!farmer) notFound();
 
@@ -67,6 +71,16 @@ export default async function InspectPage({
           expected · {farmer.approxLocation}
         </p>
       </div>
+
+      {/* Farmer-uploaded crop photos / videos */}
+      {farmer.media.length > 0 && (
+        <div className="mt-4 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
+          <h2 className="mb-3 flex items-center gap-2 font-display text-base font-bold text-brand">
+            Farmer&apos;s crop photos &amp; videos <MediaCount items={farmer.media} />
+          </h2>
+          <MediaGallery items={farmer.media} />
+        </div>
+      )}
 
       <h2 className="mt-6 mb-1 font-display text-lg font-bold text-brand">
         {prev ? "Update inspection" : "Record inspection"}

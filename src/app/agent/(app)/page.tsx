@@ -7,7 +7,10 @@ import {
   MapPin,
   Phone,
   ArrowRight,
+  Image as ImageIcon,
 } from "lucide-react";
+import { Pagination } from "@/components/pagination";
+import { pageInfo } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 import { AGENT_QUEUE_STATUSES } from "@/lib/status";
 import { StatCard, EmptyState, Badge, formatDate } from "@/components/admin/ui";
@@ -17,18 +20,25 @@ export const instant = false;
 export default async function AgentDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ done?: string }>;
+  searchParams: Promise<{ done?: string; page?: string }>;
 }) {
   await connection();
-  const { done } = await searchParams;
+  const { done, page } = await searchParams;
 
   const since = new Date();
   since.setHours(0, 0, 0, 0);
 
+  const queueWhere = { status: { in: [...AGENT_QUEUE_STATUSES] } };
+  const queueTotal = await prisma.farmerRegistration.count({ where: queueWhere });
+  const info = pageInfo(page, queueTotal, 20);
+
   const [queue, assigned, inspectedToday] = await Promise.all([
     prisma.farmerRegistration.findMany({
-      where: { status: { in: [...AGENT_QUEUE_STATUSES] } },
+      where: queueWhere,
       orderBy: { createdAt: "asc" },
+      skip: info.skip,
+      take: info.pageSize,
+      include: { _count: { select: { media: true } } },
     }),
     prisma.farmerRegistration.count({ where: { status: "Agent assigned" } }),
     prisma.inspection.count({ where: { createdAt: { gte: since } } }),
@@ -51,7 +61,7 @@ export default async function AgentDashboardPage({
       </div>
 
       <div className="mt-5 grid grid-cols-3 gap-3">
-        <StatCard label="In queue" value={queue.length} icon={ClipboardList} />
+        <StatCard label="In queue" value={queueTotal} icon={ClipboardList} />
         <StatCard label="Assigned" value={assigned} icon={UserCheck} />
         <StatCard label="Inspected today" value={inspectedToday} icon={CheckCircle2} />
       </div>
@@ -85,7 +95,14 @@ export default async function AgentDashboardPage({
                     </a>
                   </p>
                 </div>
-                <Badge tone="gold">{f.status}</Badge>
+                <span className="flex shrink-0 flex-col items-end gap-1">
+                  <Badge tone="gold">{f.status}</Badge>
+                  {f._count.media > 0 && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-leaf-600">
+                      <ImageIcon className="size-3" /> {f._count.media} photo/video
+                    </span>
+                  )}
+                </span>
               </div>
 
               <div className="mt-3 flex items-center justify-between border-t border-black/5 pt-3">
@@ -109,6 +126,7 @@ export default async function AgentDashboardPage({
           ))}
         </ul>
       )}
+      <Pagination info={info} basePath="/agent" noun="lots" />
     </div>
   );
 }

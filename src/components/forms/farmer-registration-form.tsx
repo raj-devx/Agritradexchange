@@ -15,6 +15,8 @@ import { INDIAN_STATES } from "@/lib/geo";
 import { useLang } from "@/components/language-provider";
 import { FARMER_T } from "@/lib/i18n";
 import { VoiceFill } from "@/components/voice-fill";
+import { CropMediaUpload } from "@/components/crop-media-upload";
+import type { MediaItem } from "@/lib/media";
 import type { VoiceParsed } from "@/lib/voice-parse";
 import {
   Field,
@@ -48,6 +50,7 @@ export function FarmerRegistrationForm() {
     null,
   );
   const [serverError, setServerError] = useState<string>();
+  const [media, setMedia] = useState<MediaItem[]>([]);
 
   async function onSubmit(values: FarmerValues) {
     setServerError(undefined);
@@ -55,7 +58,7 @@ export function FarmerRegistrationForm() {
       const res = await fetch("/api/farmer-registrations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, media }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -64,6 +67,7 @@ export function FarmerRegistrationForm() {
       }
       setResult({ registrationNo: data.registrationNo });
       reset();
+      window.dispatchEvent(new Event("atx:media-clear"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setServerError(t.f_errNetwork);
@@ -221,6 +225,8 @@ export function FarmerRegistrationForm() {
           </Select>
         </Field>
       </div>
+
+      <CropMediaUpload onChange={setMedia} />
 
       <label className="flex items-start gap-3 cursor-pointer rounded-xl border border-black/5 bg-cream/70 p-4 text-sm text-ink/80 transition-colors hover:border-leaf/30 hover:bg-cream">
         <input

@@ -1,4 +1,6 @@
 import { connection } from "next/server";
+import { Pagination } from "@/components/pagination";
+import { pageInfo } from "@/lib/pagination";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { BUYER_STATUSES } from "@/lib/status";
@@ -23,10 +25,10 @@ export const instant = false;
 export default async function AdminBuyersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
 }) {
   await connection();
-  const { q, status } = await searchParams;
+  const { q, status, page } = await searchParams;
 
   const where: Prisma.BuyerRegistrationWhereInput = {};
 
@@ -44,7 +46,11 @@ export default async function AdminBuyersPage({
     where.status = status;
   }
 
+  const total = await prisma.buyerRegistration.count({ where: where });
+  const info = pageInfo(page, total);
   const buyers = await prisma.buyerRegistration.findMany({
+    skip: info.skip,
+    take: info.pageSize,
     where,
     orderBy: { createdAt: "desc" },
   });
@@ -54,7 +60,7 @@ export default async function AdminBuyersPage({
       <AdminPageTitle
         title="Buyers"
         description="Registered buyer accounts. Verify credible buyers before matching supply."
-        count={buyers.length}
+        count={total}
       />
 
       <AdminSearchFilter
@@ -123,6 +129,7 @@ export default async function AdminBuyersPage({
           </tbody>
         </TableWrap>
       )}
+      <Pagination info={info} basePath="/admin/buyers" params={{ q, status }} noun="buyers" />
     </>
   );
 }

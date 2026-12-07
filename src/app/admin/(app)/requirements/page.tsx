@@ -1,4 +1,6 @@
 import { connection } from "next/server";
+import { Pagination } from "@/components/pagination";
+import { pageInfo } from "@/lib/pagination";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { REQUIREMENT_STATUSES } from "@/lib/status";
@@ -20,10 +22,10 @@ export const instant = false;
 export default async function AdminRequirementsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
 }) {
   await connection();
-  const { q, status } = await searchParams;
+  const { q, status, page } = await searchParams;
 
   const where: Prisma.BuyerRequirementWhereInput = {};
 
@@ -41,7 +43,11 @@ export default async function AdminRequirementsPage({
     where.status = status;
   }
 
+  const total = await prisma.buyerRequirement.count({ where: where });
+  const info = pageInfo(page, total);
   const requirements = await prisma.buyerRequirement.findMany({
+    skip: info.skip,
+    take: info.pageSize,
     where,
     orderBy: { createdAt: "desc" },
   });
@@ -51,7 +57,7 @@ export default async function AdminRequirementsPage({
       <AdminPageTitle
         title="Demand"
         description="Buyer requirements. Review, then match verified farmer supply before confirming."
-        count={requirements.length}
+        count={total}
       />
 
       <AdminSearchFilter
@@ -123,6 +129,7 @@ export default async function AdminRequirementsPage({
           </tbody>
         </TableWrap>
       )}
+      <Pagination info={info} basePath="/admin/requirements" params={{ q, status }} noun="requirements" />
     </>
   );
 }

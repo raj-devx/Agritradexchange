@@ -1,4 +1,6 @@
 import { connection } from "next/server";
+import { Pagination } from "@/components/pagination";
+import { pageInfo } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 import {
   AdminPageTitle,
@@ -10,9 +12,18 @@ import {
 
 export const instant = false;
 
-export default async function AdminMessagesPage() {
+export default async function AdminMessagesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   await connection();
+  const { page } = await searchParams;
+  const total = await prisma.contactMessage.count();
+  const info = pageInfo(page, total);
   const messages = await prisma.contactMessage.findMany({
+    skip: info.skip,
+    take: info.pageSize,
     orderBy: { createdAt: "desc" },
   });
 
@@ -21,7 +32,7 @@ export default async function AdminMessagesPage() {
       <AdminPageTitle
         title="Messages"
         description="Enquiries submitted through the public contact form."
-        count={messages.length}
+        count={total}
       />
 
       {messages.length === 0 ? (
@@ -46,6 +57,7 @@ export default async function AdminMessagesPage() {
           ))}
         </div>
       )}
+      <Pagination info={info} basePath="/admin/messages" noun="messages" />
     </>
   );
 }

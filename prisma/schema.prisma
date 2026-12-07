@@ -34,6 +34,28 @@ model FarmerRegistration {
   createdAt         DateTime @default(now())
   matches           SupplyMatch[]
   inspection        Inspection?
+  media             CropMedia[]
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([mobile])
+  @@index([cropCategory])
+}
+
+/// Photo / video of a farmer's crop, uploaded by the farmer at registration.
+/// Visible to admin and field agents. Files live in object storage (Vercel
+/// Blob); only the URL and metadata are stored here.
+model CropMedia {
+  id          String             @id @default(cuid())
+  farmerId    String
+  farmer      FarmerRegistration @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  url         String
+  kind        String // image | video
+  contentType String
+  sizeBytes   Int
+  createdAt   DateTime           @default(now())
+
+  @@index([farmerId])
 }
 
 /// A field agent's on-site quality inspection of a farmer lot. One current
@@ -56,6 +78,8 @@ model Inspection {
   latitude    Float?
   longitude   Float?
   createdAt   DateTime           @default(now())
+
+  @@index([createdAt])
 }
 
 /// A commercial buyer (factory, mill, trader, exporter...).
@@ -73,6 +97,10 @@ model BuyerRegistration {
   website               String?
   status                String   @default("Pending verification")
   createdAt             DateTime @default(now())
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([mobile])
 }
 
 /// A buyer's purchasing requirement (the demand side — core to the model:
@@ -98,6 +126,11 @@ model BuyerRequirement {
   status           String   @default("Submitted")
   createdAt        DateTime @default(now())
   matches          SupplyMatch[]
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([commodity])
+  @@index([mobile])
 }
 
 /// A manual allocation pairing a buyer requirement with a farmer supply lot.
@@ -115,6 +148,7 @@ model SupplyMatch {
   createdAt     DateTime           @default(now())
 
   @@unique([requirementId, farmerId])
+  @@index([farmerId])
 }
 
 /// A general enquiry from the public contact form.
@@ -126,6 +160,8 @@ model ContactMessage {
   audience  String? // Farmer | Buyer | Other
   message   String
   createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 /// SMS OTP for farmer / buyer login.

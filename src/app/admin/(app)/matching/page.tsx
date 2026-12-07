@@ -1,4 +1,6 @@
 import { connection } from "next/server";
+import { Pagination } from "@/components/pagination";
+import { pageInfo } from "@/lib/pagination";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
@@ -15,10 +17,20 @@ import {
 
 export const instant = false;
 
-export default async function MatchingListPage() {
+export default async function MatchingListPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   await connection();
+  const { page } = await searchParams;
+  const openWhere = { NOT: { status: "Closed" } };
+  const total = await prisma.buyerRequirement.count({ where: openWhere });
+  const info = pageInfo(page, total);
   const requirements = await prisma.buyerRequirement.findMany({
-    where: { NOT: { status: "Closed" } },
+    skip: info.skip,
+    take: info.pageSize,
+    where: openWhere,
     orderBy: { createdAt: "desc" },
     include: { matches: true },
   });
@@ -28,7 +40,7 @@ export default async function MatchingListPage() {
       <AdminPageTitle
         title="Matching Engine"
         description="Pair open buyer demand with available farmer supply. Matching is done manually by the ops team in V1."
-        count={requirements.length}
+        count={total}
       />
 
       {requirements.length === 0 ? (
@@ -97,6 +109,7 @@ export default async function MatchingListPage() {
           </tbody>
         </TableWrap>
       )}
+      <Pagination info={info} basePath="/admin/matching" noun="open requirements" />
     </>
   );
 }

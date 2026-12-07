@@ -24,6 +24,7 @@ export function AdminSearchFilter({
       const params = new URLSearchParams(searchParams.toString());
       if (value) params.set(key, value);
       else params.delete(key);
+      params.delete("page"); // any filter change returns to page 1
       router.push(`${pathname}?${params.toString()}`);
     },
     [router, pathname, searchParams],

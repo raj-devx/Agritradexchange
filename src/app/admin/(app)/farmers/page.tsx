@@ -1,4 +1,7 @@
 import { connection } from "next/server";
+import { MediaGallery, MediaCount } from "@/components/media-gallery";
+import { Pagination } from "@/components/pagination";
+import { pageInfo } from "@/lib/pagination";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { FARMER_STATUS_PIPELINE } from "@/lib/status";
@@ -20,10 +23,10 @@ export const instant = false;
 export default async function AdminFarmersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
 }) {
   await connection();
-  const { q, status } = await searchParams;
+  const { q, status, page } = await searchParams;
 
   const where: Prisma.FarmerRegistrationWhereInput = {};
 
@@ -42,10 +45,17 @@ export default async function AdminFarmersPage({
     where.status = status;
   }
 
+  const total = await prisma.farmerRegistration.count({ where: where });
+  const info = pageInfo(page, total);
   const farmers = await prisma.farmerRegistration.findMany({
+    skip: info.skip,
+    take: info.pageSize,
     where,
     orderBy: { createdAt: "desc" },
-    include: { inspection: true },
+    include: {
+      inspection: true,
+      media: { select: { id: true, url: true, kind: true, contentType: true }, orderBy: { createdAt: "asc" } },
+    },
   });
 
   return (
@@ -53,7 +63,7 @@ export default async function AdminFarmersPage({
       <AdminPageTitle
         title="Farmers & Supply"
         description="Registered produce lots. A registration is not a purchase — move each lot through the pipeline."
-        count={farmers.length}
+        count={total}
       />
 
       <AdminSearchFilter
@@ -76,6 +86,7 @@ export default async function AdminFarmersPage({
               <Th>Commodity</Th>
               <Th>Quantity</Th>
               <Th>Location</Th>
+              <Th>Media</Th>
               <Th>Inspection</Th>
               <Th>Registered</Th>
               <Th className="min-w-[13rem]">Status</Th>
@@ -104,6 +115,21 @@ export default async function AdminFarmersPage({
                   <span className="block text-ink/40">{f.state}</span>
                 </Td>
                 <Td>
+                  {f.media.length > 0 ? (
+                    <details className="group">
+                      <summary className="cursor-pointer list-none rounded-md border border-leaf/30 bg-leaf/5 px-2 py-1 hover:bg-leaf/10 [&::-webkit-details-marker]:hidden">
+                        <MediaCount items={f.media} />
+                      </summary>
+                      <div className="mt-2 w-72 rounded-xl border border-black/10 bg-white p-3">
+                        <p className="mb-2 text-xs font-semibold text-ink/60">{f.cropName} · {f.fullName}</p>
+                        <MediaGallery items={f.media} />
+                      </div>
+                    </details>
+                  ) : (
+                    <span className="text-xs text-ink/30">—</span>
+                  )}
+                </Td>
+                <Td>
                   {f.inspection ? (
                     <span className="whitespace-nowrap">
                       <Badge tone="green">{f.inspection.grade}</Badge>
@@ -130,6 +156,7 @@ export default async function AdminFarmersPage({
           </tbody>
         </TableWrap>
       )}
+      <Pagination info={info} basePath="/admin/farmers" params={{ q, status }} noun="lots" />
     </>
   );
 }
