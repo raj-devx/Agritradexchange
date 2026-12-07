@@ -1,6 +1,5 @@
 "use client";
 
-import { CropArt } from "@/components/crop-art";
 import Link from "next/link";
 import {
   UserCheck,
@@ -497,7 +496,9 @@ export function HomeContent() {
                 className={`group block overflow-hidden rounded-3xl border bg-gradient-to-br p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-lift)] ${categoryTints[i % categoryTints.length]}`}
               >
                 <div className="flex items-center justify-between">
-                  <CropArt slug="" categoryKey={c.key} className="w-24 rounded-sm" />
+                  <span className="flex size-14 items-center justify-center rounded-2xl bg-white/80 text-3xl shadow-sm ring-1 ring-black/5 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
+                    {c.emoji}
+                  </span>
                   <span className="rounded-full bg-cream px-2.5 py-0.5 text-xs font-medium text-ink/50">
                     {c.gujarati}
                   </span>

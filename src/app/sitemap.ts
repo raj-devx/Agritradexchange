@@ -3,7 +3,6 @@ import { SITE_URL } from "@/lib/site";
 import { CROPS } from "@/lib/crop-index";
 import { CATEGORIES } from "@/lib/commodities";
 import { POSTS } from "@/lib/blog";
-import { BLOG_LANGS, hasTranslation } from "@/lib/blog/localized";
 
 const STATIC: { path: string; priority: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1, freq: "weekly" },
@@ -47,14 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...BLOG_LANGS.flatMap((l) => [
-      { url: `${SITE_URL}/${l}/blog`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 },
-      ...POSTS.filter((p) => hasTranslation(l, p.slug)).map((p) => ({
-        url: `${SITE_URL}/${l}/blog/${p.slug}`,
-        lastModified: new Date(p.date),
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      })),
-    ]),
   ];
 }

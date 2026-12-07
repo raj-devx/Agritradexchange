@@ -1,41 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #24402f;
-  --color-brand-600: #2c4d39;
-  --color-brand-500: #3a6148;
-  --color-leaf: #5b7f43;
-  --color-leaf-600: #4b6b37;
-  --color-leaf-400: #7d9a5f;
-  --color-gold: #c9972e;
-  --color-gold-600: #a87a1c;
-  --color-gold-400: #dcb257;
-  --color-cream: #f6ecd6;
-  --color-cream-dark: #e9dbba;
-  --color-ink: #3a2d22;
-  --color-terracotta: #a8472a;
-  --color-terracotta-100: #f6e4d8;
-  --color-spice: #8a5a24;
-  --color-spice-100: #f5e6c8;
-  --color-white: #fffaf0;
+  --color-brand: #123e2d;
+  --color-brand-600: #16533b;
+  --color-brand-500: #1d6949;
+  --color-leaf: #378451;
+  --color-leaf-600: #2f7347;
+  --color-leaf-400: #56a46e;
+  --color-gold: #e9c65a;
+  --color-gold-600: #d8b23e;
+  --color-gold-400: #f0d47a;
+  --color-cream: #f4f6f0;
+  --color-cream-dark: #e8ece2;
+  --color-ink: #2b2f33;
+  --color-terracotta: #c4653a;
+  --color-terracotta-100: #fdf0ea;
+  --color-spice: #9b6b30;
+  --color-spice-100: #fdf5e8;
 
-  --font-sans: var(--font-body), ui-serif, Georgia, serif;
-  --font-display: var(--font-heading), ui-serif, Georgia, serif;
-  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  /* Heritage look: small corners, flat offset shadows (like a printed card) */
-  --radius-lg: 0.2rem;
-  --radius-xl: 0.25rem;
-  --radius-2xl: 0.3rem;
-  --radius-3xl: 0.375rem;
-  --shadow-soft: 2px 2px 0 rgba(90, 60, 25, 0.1);
-  --shadow-lift: 4px 5px 0 rgba(90, 60, 25, 0.16);
-  --ease-out-expo: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-soft: 0 1px 2px rgba(18, 62, 45, 0.04), 0 8px 24px -8px rgba(18, 62, 45, 0.1);
+  --shadow-lift: 0 2px 4px rgba(18, 62, 45, 0.04), 0 24px 48px -12px rgba(18, 62, 45, 0.22);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --background: #f8f1e0;
-  --foreground: #3a2d22;
+  --background: #ffffff;
+  --foreground: #2b2f33;
 }
 
 body {
@@ -50,11 +44,13 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  letter-spacing: 0;
+  letter-spacing: -0.015em;
 }
 h1,
 h2 {
-  font-weight: 700;
+  font-family: var(--font-serif), var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 p {
@@ -171,10 +167,12 @@ html {
 /* Scroll-reveal: children of .reveal rise in with a stagger. */
 .reveal > * {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(28px) scale(0.985);
+  filter: blur(6px);
   transition:
-    opacity 0.7s var(--ease-out-expo),
-    transform 0.7s var(--ease-out-expo);
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo),
+    filter 0.9s var(--ease-out-expo);
 }
 .reveal.is-visible > * {
   opacity: 1;
@@ -660,120 +658,4 @@ html {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-
-/* ═══════════ Heritage theme overrides ═══════════
-   Warm parchment, ink-brown text, serif type, printed-card borders.
-   Placed last so they replace the earlier "modern" effects site-wide. */
-
-body {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(rgba(120, 85, 40, 0.07) 1px, transparent 1px),
-    radial-gradient(rgba(120, 85, 40, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px, 11px 11px;
-  background-position: 0 0, 6px 6px;
-  font-size: 1.0625rem;
-}
-html {
-  scrollbar-color: var(--color-gold) var(--color-cream);
-}
-
-/* No drifting blobs / grids: a quiet engraved pattern instead */
-.aurora-blob { display: none; }
-.bg-grid-fade {
-  background-image:
-    repeating-linear-gradient(45deg, rgba(201, 151, 46, 0.09) 0 1px, transparent 1px 14px),
-    repeating-linear-gradient(-45deg, rgba(201, 151, 46, 0.09) 0 1px, transparent 1px 14px);
-  background-size: auto;
-  mask-image: none;
-}
-.bg-dots {
-  background-image: radial-gradient(rgba(120, 85, 40, 0.18) 1px, transparent 1px);
-}
-.grain::after { opacity: 0.12; mix-blend-mode: multiply; }
-
-/* Cards: thin ink border + flat offset shadow, no cursor spotlight / glow */
-.spotlight::before { display: none; }
-.gborder::after {
-  padding: 0;
-  inset: 4px;
-  border-radius: 0.15rem;
-  background: none;
-  -webkit-mask: none;
-  mask: none;
-  border: 1px solid rgba(168, 122, 28, 0.35);
-  opacity: 1;
-}
-.gborder:hover::after { border-color: rgba(168, 122, 28, 0.7); }
-[class*="rounded-[2rem]"] { border-radius: 0.5rem !important; }
-.lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-
-/* Frosted glass -> solid translucent parchment panel */
-.glass {
-  background: rgba(246, 236, 214, 0.1);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid rgba(220, 178, 87, 0.35);
-  box-shadow: none;
-}
-
-/* Buttons: no sheen sweep, simple press */
-.btn-shine::before { display: none; }
-.btn-shine:hover { transform: none; }
-.btn-shine:active { transform: translateY(1px); }
-.btn-shine:hover svg { transform: none; }
-
-/* Gold text shine -> plain antique gold */
-.text-gold-shine {
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  color: var(--color-gold-400);
-  animation: none;
-}
-.text-gradient-brand { background: none; -webkit-text-fill-color: currentColor; color: var(--color-brand); }
-
-/* Dividers & ornaments: double rule and diamond */
-.section-divider {
-  width: 64px;
-  height: 5px;
-  border-radius: 0;
-  background: none;
-  border-top: 1px solid var(--color-gold);
-  border-bottom: 1px solid var(--color-gold);
-  position: relative;
-}
-.section-divider::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  background: var(--color-gold);
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-.ornament::before,
-.ornament::after {
-  height: 0;
-  width: 34px;
-  background: none;
-  border-top: 1px solid var(--color-gold);
-  border-bottom: 1px solid var(--color-gold);
-  padding-top: 2px;
-}
-.nav-link::after { height: 1px; }
-:focus-visible { border-radius: 2px; }
-.lg-badge { filter: drop-shadow(2px 3px 0 rgba(60, 40, 15, 0.25)); }
-.lg:hover .lg-badge, .lg:active .lg-badge { filter: drop-shadow(2px 3px 0 rgba(60, 40, 15, 0.35)); }
-.lg-word::after { background: var(--color-gold); }
-
-/* Vintage frame for illustrations */
-.plate {
-  position: relative;
-  background: #f1e3c3;
-  border: 1px solid rgba(138, 90, 36, 0.45);
-  box-shadow: inset 0 0 0 4px #f6ecd6, inset 0 0 0 5px rgba(168, 122, 28, 0.45);
-  overflow: hidden;
 }
