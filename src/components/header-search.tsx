@@ -1,5 +1,6 @@
 "use client";
 
+import { CropIcon } from "@/components/crop-art";
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -72,8 +73,8 @@ export function HeaderSearch({ className }: { className?: string }) {
                 onClick={() => setOpen(false)}
                 className="group/item flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors hover:bg-cream"
               >
-                <span className="flex size-8 items-center justify-center rounded-lg bg-white text-lg shadow-sm ring-1 ring-black/5">
-                  {c.emoji}
+                <span className="flex size-8 items-center justify-center">
+                  <CropIcon slug={c.slug} categoryKey={c.categoryKey} className="size-7" />
                 </span>
                 <span className="flex-1">
                   <span className="font-semibold text-ink">{c.name}</span>

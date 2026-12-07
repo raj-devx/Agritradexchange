@@ -1,5 +1,6 @@
 "use client";
 
+import { CropArt } from "@/components/crop-art";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Container } from "@/components/container";
@@ -43,11 +44,7 @@ export function CategoryStrip() {
               href={`/commodities/category/${c.key}`}
               className="group block rounded-2xl border border-black/5 bg-white p-3 text-center shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)] sm:p-4"
             >
-              <span
-                className={`mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br text-3xl ring-1 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:size-16 ${TILE_TINTS[i % TILE_TINTS.length]}`}
-              >
-                {c.emoji}
-              </span>
+              <CropArt slug="" categoryKey={c.key} className="mx-auto w-full rounded-sm" />
               <p className="mt-2.5 text-[0.8rem] font-bold leading-tight text-brand sm:text-sm">
                 {lang === "gu" ? c.gujarati : c.label}
               </p>
@@ -86,11 +83,8 @@ export function PopularCommodities() {
                 className="group gborder flex flex-col overflow-hidden rounded-3xl border border-black/5 bg-white shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
               >
                 <Link href={`/commodities/${c.slug}`} className="block p-4 sm:p-5">
-                  <div className="relative flex h-28 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-cream to-white ring-1 ring-black/5 sm:h-32">
-                    <div aria-hidden className="bg-dots absolute inset-0 opacity-50" />
-                    <span className="relative text-5xl transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-6 sm:text-6xl">
-                      {c.emoji}
-                    </span>
+                  <div className="relative">
+                    <CropArt slug={c.slug} categoryKey={c.categoryKey} label={c.name} className="w-full rounded-sm" />
                     <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-ink/60 shadow-sm">
                       {c.categoryLabel}
                     </span>

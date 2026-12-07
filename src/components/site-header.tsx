@@ -1,5 +1,6 @@
 "use client";
 
+import { CropIcon } from "@/components/crop-art";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -186,7 +187,7 @@ export function SiteHeader() {
                 className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[0.82rem] font-medium text-ink/70 transition-colors hover:bg-cream hover:text-brand"
               >
                 <span className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-125">
-                  {c.emoji}
+                  <CropIcon categoryKey={c.key} />
                 </span>
                 {catShort(c)}
               </Link>
@@ -235,8 +236,8 @@ export function SiteHeader() {
                         href={`/commodities/category/${c.key}`}
                         className="flex items-center gap-2 font-display text-sm font-bold text-brand hover:text-leaf"
                       >
-                        <span className="flex size-8 items-center justify-center rounded-lg bg-cream text-lg">
-                          {c.emoji}
+                        <span className="flex size-8 items-center justify-center">
+                          <CropIcon categoryKey={c.key} className="size-7" />
                         </span>
                         {catLabel(c)}
                       </Link>
@@ -278,7 +279,7 @@ export function SiteHeader() {
               href={`/commodities/category/${c.key}`}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-semibold text-ink/70 transition-colors active:bg-cream"
             >
-              <span>{c.emoji}</span>
+              <CropIcon categoryKey={c.key} />
               {catLabel(c)}
             </Link>
           ))}

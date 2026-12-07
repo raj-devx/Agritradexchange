@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
+import { LangSwitch } from "@/components/blog-localized";
 import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";
 import { BlogCard } from "@/components/blog-card";
@@ -14,7 +15,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Agri Trade Insights & Guides",
   description: DESCRIPTION,
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: "/blog", languages: { en: "/blog", hi: "/hi/blog", "x-default": "/blog" } },
   openGraph: {
     title: `Agri Trade Insights & Guides · ${SITE_NAME}`,
     description: DESCRIPTION,
@@ -60,6 +61,7 @@ export default function BlogIndexPage() {
             </p>
           ) : (
             <>
+              <div className="mb-8 w-fit rounded-full bg-brand/95 px-4 py-2"><LangSwitch current="en" /></div>
               {categories.length > 1 && (
                 <nav aria-label="Article categories" className="mb-10 flex flex-wrap gap-2">
                   {categories.map((c) => (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CropArt, CropIcon } from "@/components/crop-art";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, MapPin, Info } from "lucide-react";
@@ -127,7 +128,7 @@ export default async function CommodityPage({ params }: { params: Promise<{ slug
             <span className="text-cream/90">{crop.categoryLabel}</span>
           </nav>
           <div className="flex flex-wrap items-center gap-5">
-            <span className="glass flex size-20 items-center justify-center rounded-3xl text-5xl">{crop.emoji}</span>
+            <CropArt slug={crop.slug} categoryKey={crop.categoryKey} label={crop.name} className="w-40 rounded-sm shadow-[var(--shadow-lift)] sm:w-52" />
             <div>
               <h1 className="animate-fade-up text-4xl text-white sm:text-5xl">{crop.name}</h1>
               <p className="mt-1 animate-fade-up text-lg text-gold" style={{ animationDelay: "80ms" }}>
@@ -201,7 +202,7 @@ export default async function CommodityPage({ params }: { params: Promise<{ slug
                 <div>
                   <dt className="flex items-center gap-2 font-semibold text-brand">
                     <span className="flex size-6 items-center justify-center rounded-lg bg-leaf/10">
-                      <span className="text-xs">{crop.emoji}</span>
+                      <CropIcon slug={crop.slug} categoryKey={crop.categoryKey} className="size-4" />
                     </span>
                     Category
                   </dt>
@@ -262,7 +263,7 @@ export default async function CommodityPage({ params }: { params: Promise<{ slug
                   className="group flex items-center justify-between rounded-2xl border border-black/5 bg-white px-5 py-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
                 >
                   <span className="flex items-center gap-3 font-semibold text-brand">
-                    <span className="text-2xl">{c.emoji}</span>
+                    <CropArt slug={c.slug} categoryKey={c.categoryKey} label={c.name} className="w-16 rounded-sm" />
                     {c.name}
                   </span>
                   <ArrowRight className="size-4 text-ink/30 transition-all group-hover:translate-x-1 group-hover:text-leaf" />

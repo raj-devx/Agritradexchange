@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CropIcon } from "@/components/crop-art";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock } from "lucide-react";
@@ -8,6 +9,7 @@ import { Reveal } from "@/components/reveal";
 import { Magnetic } from "@/components/magnetic";
 import { ButtonLink } from "@/components/ui/button";
 import { BlogCard, formatPostDate } from "@/components/blog-card";
+import { LangSwitch } from "@/components/blog-localized";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { POSTS, getPost } from "@/lib/blog";
@@ -39,7 +41,14 @@ export async function generateMetadata({
     title: post.title,
     description: post.description,
     keywords: post.keywords,
-    alternates: { canonical: `/blog/${post.slug}` },
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+      languages: {
+        en: `/blog/${post.slug}`,
+        hi: `/hi/blog/${post.slug}`,
+        "x-default": `/blog/${post.slug}`,
+      },
+    },
     openGraph: {
       title: post.title,
       description: post.description,
@@ -116,6 +125,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span className="mx-2">/</span>
             <span className="text-cream/90">{post.category}</span>
           </nav>
+          <div className="mb-4"><LangSwitch current="en" slug={post.slug} /></div>
           <span className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-gold/25 bg-gold/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-gold backdrop-blur">
             {post.category}
           </span>
@@ -184,7 +194,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       href={`/commodities/${c.slug}`}
                       className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-4 py-2 text-sm font-semibold text-brand shadow-sm transition-all hover:-translate-y-0.5 hover:border-leaf/40"
                     >
-                      <span>{c.emoji}</span>
+                      <CropIcon slug={c.slug} categoryKey={c.categoryKey} />
                       {c.name}
                     </Link>
                   ))}

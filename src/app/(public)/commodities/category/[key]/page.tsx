@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CropIcon } from "@/components/crop-art";
+import { CropArt } from "@/components/crop-art";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -99,7 +101,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
           },
         ]}
       />
-      <PageHeader eyebrow={`${cat.emoji} ${cat.label} · ${cat.gujarati}`} title={SEO[key]?.title ?? cat.label} subtitle={SEO[key]?.desc ?? cat.description} />
+      <PageHeader eyebrow={`${cat.label} · ${cat.gujarati}`} title={SEO[key]?.title ?? cat.label} subtitle={SEO[key]?.desc ?? cat.description} />
 
       <section className="py-16">
         <Container>
@@ -116,9 +118,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
                   className="group gborder block rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex size-14 items-center justify-center rounded-2xl bg-cream text-3xl ring-1 ring-black/5 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
-                      {c.emoji}
-                    </span>
+                    <CropArt slug={c.slug} categoryKey={c.categoryKey} label={c.name} className="w-28 rounded-sm" />
                     <span className="rounded-full bg-cream px-2.5 py-0.5 text-xs font-medium text-ink/50">{c.gu}</span>
                   </div>
                   <h2 className="mt-4 font-display text-lg font-bold text-brand">{c.name}</h2>
@@ -151,7 +151,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
                   href={`/commodities/category/${o.key}`}
                   className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-sm font-medium text-ink/70 transition-colors hover:border-leaf/40 hover:text-brand"
                 >
-                  <span>{o.emoji}</span> {o.label}
+                  <CropIcon categoryKey={o.key} /> {o.label}
                 </Link>
               ))}
             </div>

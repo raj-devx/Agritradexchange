@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
-import { Manrope, Inter, Fraunces } from "next/font/google";
+import { Playfair_Display, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
 import { LanguageProvider } from "@/components/language-provider";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const heading = Playfair_Display({
+  variable: "--font-heading",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
   style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const body = Source_Serif_4({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
@@ -66,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${heading.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-white text-ink">
         <LanguageProvider>{children}</LanguageProvider>
