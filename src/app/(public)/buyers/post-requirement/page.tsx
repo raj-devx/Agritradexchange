@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
+import { getCrop } from "@/lib/crop-index";
 import { BuyerRequirementForm } from "@/components/forms/buyer-requirement-form";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Post a Buying Requirement",
   description: "Tell us what you need to source — commodity, quality, quantity, location and delivery.",
 };
 
-export default function PostRequirementPage() {
+export default async function PostRequirementPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ commodity?: string }>;
+}) {
+  const { commodity } = await searchParams;
+  const crop = commodity ? getCrop(commodity) : undefined;
   return (
     <>
       <PageHeader
@@ -20,7 +29,7 @@ export default function PostRequirementPage() {
         <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top,#000_30%,transparent_80%)]" />
         <Container className="relative max-w-3xl">
           <div className="gborder animate-fade-up rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-lift)] sm:p-10" style={{ animationDelay: "200ms" }}>
-            <BuyerRequirementForm />
+            <BuyerRequirementForm defaultCommodity={crop?.en} />
           </div>
         </Container>
       </section>

@@ -176,3 +176,24 @@ model Otp {
 
   @@index([mobile, role])
 }
+
+/// A daily mandi price observation for one commodity at one market. Filled by the
+/// daily Agmarknet import (source "agmarknet") or entered by hand in the admin
+/// (source "manual"). Prices are Rs per quintal. One row per commodity/market/day.
+model PriceEntry {
+  id         String   @id @default(cuid())
+  commodity  String // canonical name from our commodity list, e.g. "Groundnut"
+  market     String
+  state      String
+  minPrice   Float
+  maxPrice   Float
+  modalPrice Float
+  unit       String   @default("quintal")
+  priceDate  DateTime // calendar date of the observation (UTC midnight)
+  source     String   @default("manual") // manual | agmarknet
+  createdAt  DateTime @default(now())
+
+  @@unique([commodity, market, priceDate])
+  @@index([commodity, priceDate])
+  @@index([priceDate])
+}

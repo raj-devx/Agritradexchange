@@ -5,15 +5,16 @@ type Variant = "primary" | "gold" | "outline" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "btn-shine inline-flex items-center justify-center gap-2 rounded-xl font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+  "btn-shine inline-flex items-center justify-center gap-2 rounded-xl font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-b from-brand-500 to-brand text-white shadow-[0_6px_20px_-6px_rgba(70,45,20,0.55),inset_0_1px_0_rgba(255,255,255,0.15)] hover:shadow-[0_12px_28px_-8px_rgba(70,45,20,0.6),inset_0_1px_0_rgba(255,255,255,0.2)]",
+    "bg-leaf text-white shadow-[0_4px_14px_-4px_rgba(27,143,67,0.6)] hover:bg-leaf-600 hover:shadow-[0_8px_20px_-6px_rgba(27,143,67,0.65)]",
+  // "gold" is kept as a variant name for existing call sites; in v2 it renders as the vivid CTA green.
   gold:
-    "bg-gradient-to-b from-gold-400 to-gold text-ink shadow-[0_6px_20px_-6px_rgba(226,162,51,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] hover:shadow-[0_14px_30px_-8px_rgba(226,162,51,0.8),inset_0_1px_0_rgba(255,255,255,0.6)]",
+    "bg-leaf text-white shadow-[0_4px_14px_-4px_rgba(27,143,67,0.6)] hover:bg-leaf-600 hover:shadow-[0_8px_20px_-6px_rgba(27,143,67,0.65)]",
   outline:
-    "border border-brand/25 text-brand backdrop-blur-sm hover:border-brand/50 hover:bg-brand/5",
+    "border border-brand/25 text-brand hover:border-leaf hover:bg-leaf/5",
   ghost: "text-brand hover:bg-brand/5",
 };
 

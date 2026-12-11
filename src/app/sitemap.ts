@@ -11,6 +11,8 @@ const STATIC: { path: string; priority: number; freq: MetadataRoute.Sitemap[numb
   { path: "/for-buyers", priority: 0.9, freq: "monthly" },
   { path: "/requirements", priority: 0.8, freq: "daily" },
   { path: "/how-it-works", priority: 0.7, freq: "monthly" },
+  { path: "/marketplace", priority: 0.9, freq: "daily" },
+  { path: "/market-insights", priority: 0.8, freq: "daily" },
   { path: "/blog", priority: 0.8, freq: "weekly" },
   { path: "/about", priority: 0.6, freq: "monthly" },
   { path: "/contact", priority: 0.6, freq: "monthly" },

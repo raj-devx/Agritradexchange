@@ -5,7 +5,8 @@ import { pageInfo } from "@/lib/pagination";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { FARMER_STATUS_PIPELINE } from "@/lib/status";
-import { updateFarmerStatus } from "@/app/admin/actions";
+import { updateFarmerStatus, deleteFarmer } from "@/app/admin/actions";
+import { DeleteButton } from "@/components/admin/delete-button";
 import { StatusSelect } from "@/components/admin/status-select";
 import { AdminSearchFilter } from "@/components/admin/search-filter";
 import {
@@ -90,6 +91,7 @@ export default async function AdminFarmersPage({
               <Th>Inspection</Th>
               <Th>Registered</Th>
               <Th className="min-w-[13rem]">Status</Th>
+              <Th>Delete</Th>
             </tr>
           </thead>
           <tbody>
@@ -150,6 +152,9 @@ export default async function AdminFarmersPage({
                     options={FARMER_STATUS_PIPELINE}
                     action={updateFarmerStatus}
                   />
+                </Td>
+                <Td>
+                  <DeleteButton id={f.id} label={f.registrationNo} action={deleteFarmer} />
                 </Td>
               </tr>
             ))}

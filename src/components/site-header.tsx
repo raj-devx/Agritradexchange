@@ -24,12 +24,12 @@ const NAV_KEYS = [
   "nav_howItWorks",
   "nav_about",
   "nav_contact",
-  "nav_blog",
+  "nav_blog","nav_marketplace","nav_insights",
 ] as const;
 
 // Secondary links shown on the right of the category strip (Home / Commodities live in the logo + mega menu).
-const STRIP_HREFS = ["/for-farmers", "/for-buyers", "/how-it-works", "/blog"];
-const UTIL_HREFS = ["/about", "/contact"];
+const STRIP_HREFS = ["/marketplace", "/market-insights", "/for-farmers", "/for-buyers"];
+const UTIL_HREFS = ["/how-it-works", "/blog", "/about", "/contact"];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -135,7 +135,7 @@ export function SiteHeader() {
             </Link>
             <Link
               href="/register/farmer"
-              className="btn-shine inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-gold-400 to-gold px-5 py-2.5 text-sm font-bold text-ink shadow-[0_6px_18px_-6px_rgba(226,162,51,0.8)] hover:shadow-[0_12px_26px_-8px_rgba(226,162,51,0.9)]"
+              className="btn-shine inline-flex items-center gap-1.5 rounded-xl bg-leaf px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_14px_-4px_rgba(27,143,67,0.6)] hover:bg-leaf-600"
             >
               {t.nav_listProduce} <ArrowUpRight className="size-4" />
             </Link>
@@ -329,7 +329,7 @@ export function SiteHeader() {
                   <Link
                     href="/register/farmer"
                     onClick={() => setOpen(false)}
-                    className="rounded-xl bg-gold px-4 py-2.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-600"
+                    className="rounded-xl bg-leaf px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-leaf-600"
                   >
                     {t.nav_listProduce}
                   </Link>

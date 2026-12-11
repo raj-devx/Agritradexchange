@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CropArt } from "@/components/crop-art";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, MapPin, Info } from "lucide-react";
@@ -12,7 +13,7 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { CROPS, getCrop } from "@/lib/crop-index";
 import { getCommodityDetail } from "@/lib/commodity-data";
-import { MANDI_PRICES } from "@/lib/mandi-prices";
+import { LivePriceBox } from "@/components/live-prices";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 
 export const instant = false;
@@ -71,12 +72,6 @@ export default async function CommodityPage({ params }: { params: Promise<{ slug
   const url = absoluteUrl(`/commodities/${slug}`);
   const related = CROPS.filter((c) => c.categoryKey === crop.categoryKey && c.slug !== slug).slice(0, 6);
 
-  const lname = crop.name.toLowerCase();
-  const price = MANDI_PRICES.find((p) => {
-    const c = p.commodity.toLowerCase();
-    return c.includes(lname) || lname.includes(c.replace(/\s*\(.*?\)/, ""));
-  });
-
   const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -127,7 +122,7 @@ export default async function CommodityPage({ params }: { params: Promise<{ slug
             <span className="text-cream/90">{crop.categoryLabel}</span>
           </nav>
           <div className="flex flex-wrap items-center gap-5">
-            <span className="glass flex size-20 items-center justify-center rounded-3xl text-5xl">{crop.emoji}</span>
+            <CropArt slug={crop.slug} categoryKey={crop.categoryKey} label={crop.name} className="w-40 rounded-xl shadow-[var(--shadow-lift)] sm:w-52" />
             <div>
               <h1 className="animate-fade-up text-4xl text-white sm:text-5xl">{crop.name}</h1>
               <p className="mt-1 animate-fade-up text-lg text-gold" style={{ animationDelay: "80ms" }}>
@@ -223,19 +218,7 @@ export default async function CommodityPage({ params }: { params: Promise<{ slug
                     <dd className="mt-1 text-ink/70">{d.regions.join(", ")}</dd>
                   </div>
                 )}
-                {price && (
-                  <div className="rounded-2xl bg-cream p-3.5">
-                    <dt className="font-semibold text-brand">Indicative mandi reference</dt>
-                    <dd className="mt-1 font-mono text-ink/80">
-                      ₹{price.minPrice.toLocaleString("en-IN")}–₹{price.maxPrice.toLocaleString("en-IN")} / {price.unit}
-                      <span className="block font-sans text-xs text-ink/50">{price.mandi}, {price.state}</span>
-                    </dd>
-                    <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-ink/50">
-                      <Info className="mt-0.5 size-3 shrink-0" />
-                      Indicative reference only, not a quote or offer.
-                    </p>
-                  </div>
-                )}
+                <LivePriceBox name={crop.name} />
               </dl>
               <div className="mt-5 grid gap-2">
                 <ButtonLink href="/buyers/post-requirement" variant="primary" className="w-full">
@@ -262,7 +245,7 @@ export default async function CommodityPage({ params }: { params: Promise<{ slug
                   className="group flex items-center justify-between rounded-2xl border border-black/5 bg-white px-5 py-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
                 >
                   <span className="flex items-center gap-3 font-semibold text-brand">
-                    <span className="text-2xl">{c.emoji}</span>
+                    <CropArt slug={c.slug} categoryKey={c.categoryKey} label={c.name} className="w-16 rounded-lg" />
                     {c.name}
                   </span>
                   <ArrowRight className="size-4 text-ink/30 transition-all group-hover:translate-x-1 group-hover:text-leaf" />

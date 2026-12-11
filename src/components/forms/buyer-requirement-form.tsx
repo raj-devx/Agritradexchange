@@ -21,7 +21,7 @@ import {
   FormError,
 } from "./fields";
 
-export function BuyerRequirementForm() {
+export function BuyerRequirementForm({ defaultCommodity }: { defaultCommodity?: string } = {}) {
   const {
     register,
     handleSubmit,
@@ -29,7 +29,7 @@ export function BuyerRequirementForm() {
     formState: { errors, isSubmitting },
   } = useForm<RequirementInput, unknown, RequirementValues>({
     resolver: zodResolver(requirementSchema),
-    defaultValues: { unit: "tonne", packaging: "Bags", sampleRequired: false },
+    defaultValues: { unit: "tonne", packaging: "Bags", sampleRequired: false, ...(defaultCommodity ? { commodity: defaultCommodity } : {}) },
   });
   const [result, setResult] = useState<{ requirementNo: string } | null>(null);
   const [serverError, setServerError] = useState<string>();
@@ -96,7 +96,7 @@ export function BuyerRequirementForm() {
         </Field>
 
         <Field label="Commodity" required error={errors.commodity?.message}>
-          <Select {...register("commodity")} defaultValue="">
+          <Select {...register("commodity")}>
             <option value="" disabled>
               Select a commodity
             </option>

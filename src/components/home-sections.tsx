@@ -1,5 +1,6 @@
 "use client";
 
+import { CropArt } from "@/components/crop-art";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Container } from "@/components/container";
@@ -41,17 +42,13 @@ export function CategoryStrip() {
             <SpotlightCard
               key={c.key}
               href={`/commodities/category/${c.key}`}
-              className="group block rounded-2xl border border-black/5 bg-white p-3 text-center shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)] sm:p-4"
+              className="group block rounded-2xl border border-black/5 bg-white p-2.5 text-left shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
             >
-              <span
-                className={`mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br text-3xl ring-1 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:size-16 ${TILE_TINTS[i % TILE_TINTS.length]}`}
-              >
-                {c.emoji}
-              </span>
-              <p className="mt-2.5 text-[0.8rem] font-bold leading-tight text-brand sm:text-sm">
+              <CropArt slug="" categoryKey={c.key} label={c.label} className="w-full rounded-xl transition-transform duration-500 group-hover:scale-[1.03]" />
+              <p className="mt-3 px-1 text-[0.85rem] font-bold leading-tight text-ink sm:text-[0.95rem]">
                 {lang === "gu" ? c.gujarati : c.label}
               </p>
-              <p className="mt-0.5 text-[10px] text-ink/45 sm:text-xs">{c.crops.length}</p>
+              <p className="mt-1 line-clamp-2 px-1 pb-1 text-[11px] leading-snug text-ink/55 sm:text-xs">{c.crops.slice(0, 3).map((x) => x.en.replace(/\s*\(.*?\)/g, "")).join(", ")}</p>
             </SpotlightCard>
           ))}
         </Reveal>
@@ -86,11 +83,8 @@ export function PopularCommodities() {
                 className="group gborder flex flex-col overflow-hidden rounded-3xl border border-black/5 bg-white shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
               >
                 <Link href={`/commodities/${c.slug}`} className="block p-4 sm:p-5">
-                  <div className="relative flex h-28 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-cream to-white ring-1 ring-black/5 sm:h-32">
-                    <div aria-hidden className="bg-dots absolute inset-0 opacity-50" />
-                    <span className="relative text-5xl transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-6 sm:text-6xl">
-                      {c.emoji}
-                    </span>
+                  <div className="relative overflow-hidden rounded-xl">
+                    <CropArt slug={c.slug} categoryKey={c.categoryKey} label={c.name} className="w-full transition-transform duration-500 group-hover:scale-105" />
                     <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-ink/60 shadow-sm">
                       {c.categoryLabel}
                     </span>
@@ -116,7 +110,7 @@ export function PopularCommodities() {
                   </Link>
                   <Link
                     href="/register/farmer"
-                    className="rounded-xl bg-gold/90 px-2 py-2 text-center text-xs font-bold text-ink transition-all hover:bg-gold active:scale-95 sm:text-sm"
+                    className="rounded-xl border border-leaf bg-white px-2 py-2 text-center text-xs font-bold text-leaf transition-all hover:bg-leaf hover:text-white active:scale-95 sm:text-sm"
                   >
                     {t.home_sellThis}
                   </Link>

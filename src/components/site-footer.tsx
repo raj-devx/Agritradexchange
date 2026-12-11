@@ -10,7 +10,7 @@ import { useSiteT } from "@/lib/use-t";
 
 const COPYRIGHT_YEAR = 2026;
 
-const NAV_KEYS = ["nav_home","nav_forFarmers","nav_forBuyers","nav_commodities","nav_howItWorks","nav_about","nav_contact","nav_blog"] as const;
+const NAV_KEYS = ["nav_home","nav_forFarmers","nav_forBuyers","nav_commodities","nav_howItWorks","nav_about","nav_contact","nav_blog","nav_marketplace","nav_insights"] as const;
 
 export function SiteFooter() {
   const t = useSiteT();

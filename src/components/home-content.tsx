@@ -1,5 +1,6 @@
 "use client";
 
+import { CropArt } from "@/components/crop-art";
 import Link from "next/link";
 import {
   UserCheck,
@@ -24,8 +25,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { CATEGORIES } from "@/lib/commodities";
 import { CountUp } from "@/components/count-up";
-import { MandiTicker } from "@/components/mandi-ticker";
+import { LiveTicker } from "@/components/live-prices";
 import { Aurora } from "@/components/aurora";
+import { HeroScape } from "@/components/hero-scape";
 import { SplitText } from "@/components/split-text";
 import { Tilt } from "@/components/tilt";
 import { Magnetic } from "@/components/magnetic";
@@ -92,12 +94,8 @@ export function HomeContent() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="grain relative overflow-hidden bg-brand text-cream">
-        <Aurora />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
-        />
+      <section className="relative overflow-hidden bg-brand text-cream">
+        <HeroScape />
 
         <Container className="relative z-[1] grid items-center gap-14 pb-32 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:pb-40 lg:pt-24">
           <div>
@@ -107,7 +105,7 @@ export function HomeContent() {
             </span>
             <h1 className="mt-6 text-[2.7rem] leading-[1.04] text-white sm:text-6xl lg:text-[4.2rem]">
               <SplitText text={t.home_title} delay={0.15} />{" "}
-              <span className="italic text-gold">
+              <span className="text-gold">
                 <SplitText text={t.home_titleHighlight} delay={0.45} />
               </span>{" "}
               <SplitText text={t.home_titleEnd} delay={0.65} />
@@ -309,7 +307,7 @@ export function HomeContent() {
       <CategoryStrip />
 
       {/* ── Mandi price ticker ── */}
-      <MandiTicker />
+      <LiveTicker />
 
       <PopularCommodities />
 
@@ -496,9 +494,7 @@ export function HomeContent() {
                 className={`group block overflow-hidden rounded-3xl border bg-gradient-to-br p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-lift)] ${categoryTints[i % categoryTints.length]}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-white/80 text-3xl shadow-sm ring-1 ring-black/5 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
-                    {c.emoji}
-                  </span>
+                  <CropArt slug="" categoryKey={c.key} label={c.label} className="w-24 rounded-lg" />
                   <span className="rounded-full bg-cream px-2.5 py-0.5 text-xs font-medium text-ink/50">
                     {c.gujarati}
                   </span>

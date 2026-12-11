@@ -19,4 +19,6 @@ export const NAV_LINKS = [
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact Us" },
   { href: "/blog", label: "Blog" },
+  { href: "/marketplace", label: "Marketplace" },
+  { href: "/market-insights", label: "Market Insights" },
 ] as const;

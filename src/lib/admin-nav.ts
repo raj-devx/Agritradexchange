@@ -23,12 +23,12 @@ export const ADMIN_NAV_LIVE: AdminNavItem[] = [
   { href: "/admin/buyers", label: "Buyers", icon: Building2 },
   { href: "/admin/requirements", label: "Demand", icon: ClipboardList },
   { href: "/admin/matching", label: "Matching Engine", icon: Workflow },
+  { href: "/admin/prices", label: "Mandi Prices", icon: Tag },
   { href: "/admin/messages", label: "Messages", icon: MessageSquare },
 ];
 
 // Remaining modules from the blueprint — scaffolded, built out in V2.
 export const ADMIN_NAV_PLANNED: AdminNavItem[] = [
-  { href: "/admin/price", label: "Price Management", icon: Tag },
   { href: "/admin/procurement", label: "Procurement Orders", icon: PackageCheck },
   { href: "/admin/collection", label: "Collection Centres", icon: Warehouse },
   { href: "/admin/logistics", label: "Logistics", icon: Truck },

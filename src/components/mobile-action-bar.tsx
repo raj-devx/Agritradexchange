@@ -25,7 +25,7 @@ export function MobileActionBar() {
         </Link>
         <Link
           href="/register/farmer"
-          className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-gold-400 to-gold text-sm font-bold text-ink shadow-[0_6px_16px_-6px_rgba(226,162,51,0.9)] transition-transform active:scale-95"
+          className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-leaf text-sm font-bold text-white shadow-[0_4px_14px_-4px_rgba(27,143,67,0.6)] hover:bg-leaf-600 transition-transform active:scale-95"
         >
           <Sprout className="size-4" /> {t.nav_listProduce}
         </Link>

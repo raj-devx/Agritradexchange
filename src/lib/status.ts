@@ -41,3 +41,10 @@ export const AGENT_QUEUE_STATUSES = [
   "Agent assigned",
   "Inspection scheduled",
 ] as const;
+
+// Farmer lots that are quality-assessed but not yet committed to a buyer are shown
+// (anonymised) on the public Marketplace. Admin moves a lot in/out by changing status.
+export const MARKETPLACE_STATUSES = [
+  "Quality assessment completed",
+  "Offer shared",
+] as const;

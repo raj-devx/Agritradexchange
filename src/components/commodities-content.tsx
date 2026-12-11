@@ -1,5 +1,6 @@
 "use client";
 
+import { CropArt } from "@/components/crop-art";
 import Link from "next/link";
 import { Info, ArrowRight } from "lucide-react";
 import { Container } from "@/components/container";
@@ -63,9 +64,7 @@ export function CommoditiesContent() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-14 items-center justify-center rounded-2xl bg-cream text-3xl shadow-sm ring-1 ring-black/5 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
-                      {c.emoji}
-                    </span>
+                    <CropArt slug="" categoryKey={c.key} label={c.label} className="w-24 rounded-lg" />
                     <div>
                       <h2 className="font-display text-2xl font-bold text-brand">
                         {c.label}{" "}
