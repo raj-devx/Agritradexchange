@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { ArrowLeft, ArrowRight, BadgeCheck } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { Container } from "@/components/container";
-import { CropArt } from "@/components/crop-art";
+import { CropPhoto } from "@/components/crop-photo";
 import { MarketplaceCard } from "@/components/marketplace-card";
 import { formatQty } from "@/lib/units";
 import { categoryLabel } from "@/lib/commodities";
@@ -68,7 +68,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
         </Link>
 
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <CropArt slug={crop?.slug ?? ""} categoryKey={l.cropCategory} label={l.cropName} className="w-full rounded-2xl shadow-[var(--shadow-soft)]" />
+          <CropPhoto slug={crop?.slug} categoryKey={l.cropCategory} cropName={l.cropName} priority className="w-full rounded-2xl shadow-[var(--shadow-soft)]" />
 
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{categoryLabel(l.cropCategory)}</p>

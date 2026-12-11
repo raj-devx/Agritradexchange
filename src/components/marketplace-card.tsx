@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, CalendarDays, MapPin } from "lucide-react";
-import { CropArt } from "@/components/crop-art";
+import { CropPhoto } from "@/components/crop-photo";
 import { formatQty } from "@/lib/units";
 import { matchCrop, type Listing } from "@/lib/marketplace";
 import { categoryLabel } from "@/lib/commodities";
@@ -10,7 +10,7 @@ export function MarketplaceCard({ listing: l }: { listing: Listing }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
       <Link href={`/marketplace/${l.id}`} className="relative block">
-        <CropArt slug={crop?.slug ?? ""} categoryKey={l.cropCategory} label={l.cropName} className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+        <CropPhoto slug={crop?.slug} categoryKey={l.cropCategory} cropName={l.cropName} className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70 shadow-sm">
           {categoryLabel(l.cropCategory)}
         </span>
