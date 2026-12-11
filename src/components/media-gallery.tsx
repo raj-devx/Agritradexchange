@@ -11,12 +11,12 @@ export function MediaGallery({ items, className = "" }: { items: GalleryItem[]; 
         <li key={m.id} className="overflow-hidden rounded-lg border border-black/10 bg-black/5">
           {m.kind === "video" ? (
             <video controls preload="metadata" playsInline className="aspect-video w-full bg-black">
-              <source src={m.url} type={m.contentType} />
+              <source src={`/api/media/file/${m.id}`} type={m.contentType} />
             </video>
           ) : (
-            <a href={m.url} target="_blank" rel="noopener noreferrer" className="block">
+            <a href={`/api/media/file/${m.id}`} target="_blank" rel="noopener noreferrer" className="block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={m.url} alt="Crop photo" loading="lazy" className="aspect-video w-full object-cover" />
+              <img src={`/api/media/file/${m.id}`} alt="Crop photo" loading="lazy" className="aspect-video w-full object-cover" />
             </a>
           )}
         </li>

@@ -11,11 +11,14 @@ export const MEDIA_TYPES = [...IMAGE_TYPES, ...VIDEO_TYPES];
 export const kindOf = (contentType: string): "image" | "video" =>
   VIDEO_TYPES.includes(contentType) ? "video" : "image";
 
-/** Only accept URLs that point at our own Vercel Blob store. */
+/** Only accept URLs that point at a Vercel Blob store (ours is private; public kept for safety). */
 export function isTrustedMediaUrl(url: string): boolean {
   try {
     const u = new URL(url);
-    return u.protocol === "https:" && u.hostname.endsWith(".public.blob.vercel-storage.com");
+    return (
+      u.protocol === "https:" &&
+      (u.hostname.endsWith(".private.blob.vercel-storage.com") || u.hostname.endsWith(".public.blob.vercel-storage.com"))
+    );
   } catch {
     return false;
   }

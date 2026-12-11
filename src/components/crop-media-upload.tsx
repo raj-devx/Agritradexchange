@@ -69,7 +69,7 @@ export function CropMediaUpload({ onChange }: { onChange: (items: MediaItem[]) =
       try {
         const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-60);
         const blob = await upload(`crops/${safe}`, file, {
-          access: "public",
+          access: "private",
           handleUploadUrl: "/api/media/upload",
           contentType: type,
         });
