@@ -57,7 +57,7 @@ export default async function BuyerDashboardPage() {
     <section className="relative bg-cream pb-16">
       <Container className="relative -mt-8 max-w-3xl">
         {registration && (
-          <SpotlightCard spot="rgba(233,198,90,0.18)" className="gborder animate-fade-up rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+          <SpotlightCard spot="rgba(226,162,51,0.18)" className="gborder animate-fade-up rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2">
                 <Building2 className="size-5 text-brand" />
@@ -85,7 +85,7 @@ export default async function BuyerDashboardPage() {
         <div className="mt-8">
           <div className="flex items-center justify-between">
             <h2 className="ornament font-display text-lg font-bold text-brand">My Requirements</h2>
-            <a href="/buyers/post-requirement" className="btn-shine rounded-xl bg-gradient-to-b from-brand-500 to-brand px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(18,62,45,0.55)]">
+            <a href="/buyers/post-requirement" className="btn-shine rounded-xl bg-gradient-to-b from-brand-500 to-brand px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(70,45,20,0.55)]">
               + Post Requirement
             </a>
           </div>
@@ -101,7 +101,7 @@ export default async function BuyerDashboardPage() {
           ) : (
             <Reveal className="mt-4 space-y-4">
               {requirements.map((r) => (
-                <SpotlightCard key={r.id} spot="rgba(55,132,81,0.1)" className="gborder rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+                <SpotlightCard key={r.id} spot="rgba(104,140,58,0.1)" className="gborder rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-xs font-mono text-ink/40">{r.requirementNo}</p>

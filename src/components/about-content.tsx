@@ -52,7 +52,7 @@ export function AboutContent() {
       <section className="py-20">
         <Container>
           <Reveal className="grid gap-6 lg:grid-cols-3">
-            <SpotlightCard spot="rgba(55,132,81,0.14)" className="group gborder rounded-3xl border border-black/5 bg-white p-8 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+            <SpotlightCard spot="rgba(104,140,58,0.14)" className="group gborder rounded-3xl border border-black/5 bg-white p-8 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
               <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-leaf/20 to-leaf/5 text-leaf ring-1 ring-leaf/15 transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110">
                 <Target className="size-6" />
               </span>
@@ -61,7 +61,7 @@ export function AboutContent() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink/70">{t.about_missionText}</p>
             </SpotlightCard>
-            <SpotlightCard spot="rgba(233,198,90,0.2)" className="group gborder rounded-3xl bg-gradient-to-br from-cream to-white p-8 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)] lg:col-span-2">
+            <SpotlightCard spot="rgba(226,162,51,0.2)" className="group gborder rounded-3xl bg-gradient-to-br from-cream to-white p-8 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)] lg:col-span-2">
               <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand/20 to-brand/5 text-brand ring-1 ring-brand/15 transition-all duration-500 group-hover:rotate-6 group-hover:scale-110">
                 <Eye className="size-6" />
               </span>

@@ -15,7 +15,7 @@ export function BlogCard({ post, featured = false }: { post: Post; featured?: bo
   return (
     <SpotlightCard
       href={`/blog/${post.slug}`}
-      spot="rgba(233,198,90,0.18)"
+      spot="rgba(226,162,51,0.18)"
       className="group gborder flex h-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)] sm:p-7"
     >
       <span className="inline-flex w-fit rounded-full bg-leaf/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-leaf-600">

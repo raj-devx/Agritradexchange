@@ -104,7 +104,7 @@ export function OtpLoginForm({ role }: { role: Role }) {
   const isFarmer = role === "farmer";
   const btn = `btn-shine flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b ${
     isFarmer ? "from-leaf-400 to-leaf" : "from-brand-500 to-brand"
-  } px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_-8px_rgba(18,62,45,0.55),inset_0_1px_0_rgba(255,255,255,0.2)] disabled:opacity-60`;
+  } px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_-8px_rgba(70,45,20,0.55),inset_0_1px_0_rgba(255,255,255,0.2)] disabled:opacity-60`;
 
   return (
     <div className="space-y-5">
@@ -114,7 +114,7 @@ export function OtpLoginForm({ role }: { role: Role }) {
             <label htmlFor="mobile" className="block text-[0.8rem] font-semibold tracking-wide text-brand/80">
               Mobile number
             </label>
-            <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-black/10 bg-white px-3.5 shadow-[inset_0_1px_2px_rgba(18,62,45,0.06)] transition-all duration-300 focus-within:border-leaf focus-within:ring-2 focus-within:ring-leaf/30 focus-within:shadow-[0_6px_18px_-8px_rgba(55,132,81,0.35)]">
+            <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-black/10 bg-white px-3.5 shadow-[inset_0_1px_2px_rgba(70,45,20,0.06)] transition-all duration-300 focus-within:border-leaf focus-within:ring-2 focus-within:ring-leaf/30 focus-within:shadow-[0_6px_18px_-8px_rgba(104,140,58,0.35)]">
               <Phone className="size-4 text-ink/40" />
               <span className="text-sm text-ink/50">+91</span>
               <input
@@ -158,7 +158,7 @@ export function OtpLoginForm({ role }: { role: Role }) {
                 value={digit}
                 onChange={(e) => handleOtpChange(i, e.target.value)}
                 onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                className="size-12 rounded-xl border border-black/10 bg-white text-center text-xl font-bold text-brand shadow-[inset_0_1px_2px_rgba(18,62,45,0.06)] outline-none transition-all duration-300 focus:-translate-y-0.5 focus:scale-110 focus:border-leaf focus:ring-2 focus:ring-leaf/30 focus:shadow-[0_10px_20px_-8px_rgba(55,132,81,0.45)] sm:size-14"
+                className="size-12 rounded-xl border border-black/10 bg-white text-center text-xl font-bold text-brand shadow-[inset_0_1px_2px_rgba(70,45,20,0.06)] outline-none transition-all duration-300 focus:-translate-y-0.5 focus:scale-110 focus:border-leaf focus:ring-2 focus:ring-leaf/30 focus:shadow-[0_10px_20px_-8px_rgba(104,140,58,0.45)] sm:size-14"
               />
             ))}
           </div>

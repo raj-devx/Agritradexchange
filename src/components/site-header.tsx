@@ -104,7 +104,7 @@ export function SiteHeader() {
         className={cn(
           "sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-500",
           scrolled
-            ? "border-black/[0.06] bg-white/90 shadow-[0_8px_30px_-12px_rgba(18,62,45,0.25)]"
+            ? "border-black/[0.06] bg-white/90 shadow-[0_8px_30px_-12px_rgba(70,45,20,0.25)]"
             : "border-transparent bg-white/95",
         )}
       >
@@ -135,7 +135,7 @@ export function SiteHeader() {
             </Link>
             <Link
               href="/register/farmer"
-              className="btn-shine inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-gold-400 to-gold px-5 py-2.5 text-sm font-bold text-ink shadow-[0_6px_18px_-6px_rgba(233,198,90,0.8)] hover:shadow-[0_12px_26px_-8px_rgba(233,198,90,0.9)]"
+              className="btn-shine inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-gold-400 to-gold px-5 py-2.5 text-sm font-bold text-ink shadow-[0_6px_18px_-6px_rgba(226,162,51,0.8)] hover:shadow-[0_12px_26px_-8px_rgba(226,162,51,0.9)]"
             >
               {t.nav_listProduce} <ArrowUpRight className="size-4" />
             </Link>
@@ -226,7 +226,7 @@ export function SiteHeader() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute inset-x-0 top-full z-50 border-y border-black/5 bg-white shadow-[0_30px_60px_-20px_rgba(18,62,45,0.35)]"
+                className="absolute inset-x-0 top-full z-50 border-y border-black/5 bg-white shadow-[0_30px_60px_-20px_rgba(70,45,20,0.35)]"
               >
                 <Container className="grid gap-x-6 gap-y-6 py-7 md:grid-cols-3 xl:grid-cols-6">
                   {CATEGORIES.map((c) => (

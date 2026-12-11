@@ -95,7 +95,7 @@ export function RequirementsContent({ requirements }: { requirements: Req[] }) {
               {requirements.map((r) => (
                 <SpotlightCard
                   key={r.id}
-                  spot="rgba(55,132,81,0.12)"
+                  spot="rgba(104,140,58,0.12)"
                   className="group gborder rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -151,7 +151,7 @@ export function RequirementsContent({ requirements }: { requirements: Req[] }) {
       <section className="pb-16">
         <Container>
           <Reveal>
-            <div className="grain relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-brand-500 to-leaf p-10 text-center text-white shadow-[0_40px_80px_-30px_rgba(18,62,45,0.6)] sm:p-14">
+            <div className="grain relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-brand-500 to-leaf p-10 text-center text-white shadow-[0_40px_80px_-30px_rgba(70,45,20,0.6)] sm:p-14">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-white/10 blur-2xl"

@@ -42,7 +42,7 @@ export function HeaderSearch({ className }: { className?: string }) {
         closeTimer.current = setTimeout(() => setOpen(false), 120);
       }}
     >
-      <div className="group flex items-center rounded-2xl border border-black/10 bg-cream/60 shadow-[inset_0_1px_2px_rgba(18,62,45,0.05)] transition-all duration-300 focus-within:border-leaf focus-within:bg-white focus-within:shadow-[0_8px_24px_-10px_rgba(55,132,81,0.4)] focus-within:ring-2 focus-within:ring-leaf/25">
+      <div className="group flex items-center rounded-2xl border border-black/10 bg-cream/60 shadow-[inset_0_1px_2px_rgba(70,45,20,0.05)] transition-all duration-300 focus-within:border-leaf focus-within:bg-white focus-within:shadow-[0_8px_24px_-10px_rgba(104,140,58,0.4)] focus-within:ring-2 focus-within:ring-leaf/25">
         <Search className="ml-3.5 size-4 shrink-0 text-ink/40" />
         <input
           value={q}

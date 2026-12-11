@@ -72,7 +72,7 @@ export function HowItWorksContent() {
                 <SpotlightCard
                   as="li"
                   key={w.n}
-                  spot="rgba(233,198,90,0.16)"
+                  spot="rgba(226,162,51,0.16)"
                   className="group relative ml-0 rounded-3xl border border-black/5 bg-white py-5 pl-20 pr-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:translate-x-1.5 hover:shadow-[var(--shadow-lift)]"
                 >
                   <span

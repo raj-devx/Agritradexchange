@@ -64,7 +64,7 @@ export default async function FarmerDashboardPage() {
         ) : (
           <Reveal className="space-y-4">
             {registrations.map((r) => (
-              <SpotlightCard key={r.id} spot="rgba(55,132,81,0.1)" className="gborder rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+              <SpotlightCard key={r.id} spot="rgba(104,140,58,0.1)" className="gborder rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-mono text-ink/40">{r.registrationNo}</p>

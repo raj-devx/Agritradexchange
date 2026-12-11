@@ -131,7 +131,7 @@ export function VoiceFill({ onParsed }: { onParsed: (p: VoiceParsed) => void }) 
             onClick={listening ? stop : start}
             aria-label={listening ? t.voice_stop : t.voice_tap}
             className={cn(
-              "relative flex size-20 items-center justify-center rounded-full text-white shadow-[0_14px_30px_-10px_rgba(18,62,45,0.7)] transition-all duration-300 hover:scale-105 active:scale-95",
+              "relative flex size-20 items-center justify-center rounded-full text-white shadow-[0_14px_30px_-10px_rgba(70,45,20,0.7)] transition-all duration-300 hover:scale-105 active:scale-95",
               listening ? "bg-terracotta" : "bg-gradient-to-b from-leaf to-brand",
             )}
           >

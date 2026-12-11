@@ -62,7 +62,7 @@ export function ForFarmersContent() {
               </ul>
             </SpotlightCard>
             <SpotlightCard
-              spot="rgba(55,132,81,0.16)"
+              spot="rgba(104,140,58,0.16)"
               className="group gborder rounded-3xl border border-leaf/30 bg-gradient-to-br from-cream via-white to-white p-8 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
             >
               <div className="flex items-center gap-3">

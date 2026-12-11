@@ -8,7 +8,7 @@ import { useSiteT } from "@/lib/use-t";
 export function MobileActionBar() {
   const t = useSiteT();
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/5 bg-white/90 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_30px_-12px_rgba(18,62,45,0.25)] backdrop-blur-xl md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/5 bg-white/90 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_30px_-12px_rgba(70,45,20,0.25)] backdrop-blur-xl md:hidden">
       <div className="mx-auto flex max-w-md items-center gap-2">
         <a
           href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
@@ -25,7 +25,7 @@ export function MobileActionBar() {
         </Link>
         <Link
           href="/register/farmer"
-          className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-gold-400 to-gold text-sm font-bold text-ink shadow-[0_6px_16px_-6px_rgba(233,198,90,0.9)] transition-transform active:scale-95"
+          className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-gold-400 to-gold text-sm font-bold text-ink shadow-[0_6px_16px_-6px_rgba(226,162,51,0.9)] transition-transform active:scale-95"
         >
           <Sprout className="size-4" /> {t.nav_listProduce}
         </Link>

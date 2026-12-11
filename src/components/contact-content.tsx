@@ -54,7 +54,7 @@ export function ContactContent() {
             {details.map((d) => (
               <SpotlightCard
                 key={d.label}
-                spot="rgba(233,198,90,0.18)"
+                spot="rgba(226,162,51,0.18)"
                 className="group gborder flex items-start gap-4 rounded-3xl border border-black/5 bg-white p-5 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
               >
                 <span

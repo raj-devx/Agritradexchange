@@ -18,7 +18,7 @@ export function MandiTicker() {
         {[...items, ...items].map((p, i) => (
           <div
             key={i}
-            className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-white px-4 py-2 text-xs shadow-[0_2px_10px_-4px_rgba(18,62,45,0.25)] ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:shadow-md hover:ring-leaf/30"
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-white px-4 py-2 text-xs shadow-[0_2px_10px_-4px_rgba(70,45,20,0.25)] ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:shadow-md hover:ring-leaf/30"
           >
             <span className="flex size-5 items-center justify-center rounded-full bg-leaf/10">
               <TrendingUp className="size-3 text-leaf" />

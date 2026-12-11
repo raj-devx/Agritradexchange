@@ -58,7 +58,7 @@ export function CommoditiesContent() {
           {CATEGORIES.map((c, i) => (
             <Reveal key={c.key}>
               <SpotlightCard
-                spot="rgba(55,132,81,0.1)"
+                spot="rgba(104,140,58,0.1)"
                 className={`group rounded-3xl border border-black/5 border-l-4 bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:p-8 ${categoryAccents[i % categoryAccents.length]}`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -112,7 +112,7 @@ export function CommoditiesContent() {
       <section className="pb-20">
         <Container>
           <Reveal>
-            <div className="grain relative overflow-hidden rounded-[2rem] bg-brand p-10 text-center text-cream shadow-[0_40px_80px_-30px_rgba(18,62,45,0.7)] sm:p-14">
+            <div className="grain relative overflow-hidden rounded-[2rem] bg-brand p-10 text-center text-cream shadow-[0_40px_80px_-30px_rgba(70,45,20,0.7)] sm:p-14">
               <Aurora />
               <div className="relative z-[1]">
                 <h2 className="text-2xl text-white sm:text-4xl">

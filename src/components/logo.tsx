@@ -15,9 +15,9 @@ export function LogoMark({
   className?: string;
 }) {
   const light = tone === "light";
-  const leafL = light ? "#1d6949" : "#7cc48f";
-  const leafR = light ? "#d8b23e" : "#e9c65a";
-  const arc = light ? "#123e2d" : "#f4f6f0";
+  const leafL = light ? "#46704a" : "#a5c46d";
+  const leafR = light ? "#c4841a" : "#efbf63";
+  const arc = light ? "#2c4a31" : "#faf3e5";
 
   return (
     <svg
@@ -28,12 +28,12 @@ export function LogoMark({
     >
       <defs>
         <linearGradient id="lg-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#2f8a5e" />
-          <stop offset="1" stopColor="#0f3526" />
+          <stop offset="0" stopColor="#5f8f45" />
+          <stop offset="1" stopColor="#223a27" />
         </linearGradient>
         <linearGradient id="lg-bg-light" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#e8ece2" />
+          <stop offset="1" stopColor="#efe3cb" />
         </linearGradient>
         <linearGradient id="lg-sheen" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -52,7 +52,7 @@ export function LogoMark({
         width="38.8"
         height="38.8"
         rx="10.4"
-        stroke={light ? "rgba(18,62,45,0.18)" : "rgba(255,255,255,0.2)"}
+        stroke={light ? "rgba(70,45,20,0.18)" : "rgba(255,255,255,0.2)"}
         strokeWidth="1.2"
       />
 
@@ -60,7 +60,7 @@ export function LogoMark({
       <path
         className="lg-stem"
         d="M20 27V17.5"
-        stroke={light ? "#123e2d" : "#e8f3e6"}
+        stroke={light ? "#2c4a31" : "#faf3e5"}
         strokeWidth="2.2"
         strokeLinecap="round"
         pathLength={1}

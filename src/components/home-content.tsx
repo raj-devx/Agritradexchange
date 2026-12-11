@@ -278,7 +278,7 @@ export function HomeContent() {
       <section className="relative z-10 -mt-20 pb-14">
         <Container>
           <Reveal>
-            <div className="gborder rounded-3xl bg-white p-2 shadow-[0_30px_70px_-25px_rgba(18,62,45,0.4)]">
+            <div className="gborder rounded-3xl bg-white p-2 shadow-[0_30px_70px_-25px_rgba(70,45,20,0.4)]">
               <div className="grid grid-cols-2 divide-black/5 lg:grid-cols-4 lg:divide-x">
                 {STAT_NUMS.map((s, i) => (
                   <div
@@ -327,7 +327,7 @@ export function HomeContent() {
           <Reveal className="grid gap-6 md:grid-cols-2">
             <SpotlightCard
               href="/for-farmers"
-              spot="rgba(55,132,81,0.14)"
+              spot="rgba(104,140,58,0.14)"
               className="group gborder block overflow-hidden rounded-3xl border border-leaf/15 bg-white p-9 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
             >
               <div
@@ -350,7 +350,7 @@ export function HomeContent() {
             </SpotlightCard>
             <SpotlightCard
               href="/for-buyers"
-              spot="rgba(233,198,90,0.2)"
+              spot="rgba(226,162,51,0.2)"
               className="group gborder block overflow-hidden rounded-3xl border border-brand/15 bg-white p-9 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
             >
               <div
@@ -402,7 +402,7 @@ export function HomeContent() {
                 <SpotlightCard
                   as="li"
                   key={titleK}
-                  spot="rgba(55,132,81,0.12)"
+                  spot="rgba(104,140,58,0.12)"
                   className="group overflow-hidden rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-lift)]"
                 >
                   <span className="absolute right-4 top-3 font-serif text-5xl font-semibold italic text-cream-dark transition-colors duration-500 group-hover:text-gold/50">
@@ -550,7 +550,7 @@ export function HomeContent() {
       <section className="pb-10 pt-6">
         <Container>
           <Reveal>
-            <div className="grain relative overflow-hidden rounded-[2rem] bg-brand px-8 py-20 text-center text-cream shadow-[0_40px_80px_-30px_rgba(18,62,45,0.7)]">
+            <div className="grain relative overflow-hidden rounded-[2rem] bg-brand px-8 py-20 text-center text-cream shadow-[0_40px_80px_-30px_rgba(70,45,20,0.7)]">
             <Aurora />
             <div className="relative z-[1]">
               <div className="section-divider mx-auto mb-6" />

@@ -81,7 +81,7 @@ export function ForBuyersContent() {
             {benefits.map((b) => (
               <SpotlightCard
                 key={b.title}
-                spot="rgba(233,198,90,0.18)"
+                spot="rgba(226,162,51,0.18)"
                 className="group rounded-3xl border border-black/5 bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-lift)]"
               >
                 <span

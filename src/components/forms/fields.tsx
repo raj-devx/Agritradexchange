@@ -35,7 +35,7 @@ export function Field({
 }
 
 const control =
-  "w-full rounded-xl border border-black/10 bg-white px-3.5 py-3 text-sm text-ink shadow-[inset_0_1px_2px_rgba(18,62,45,0.06)] outline-none transition-all duration-300 placeholder:text-ink/35 hover:border-black/20 focus:border-leaf focus:ring-2 focus:ring-leaf/30 focus:shadow-[0_6px_18px_-8px_rgba(55,132,81,0.35)] disabled:bg-black/5";
+  "w-full rounded-xl border border-black/10 bg-white px-3.5 py-3 text-sm text-ink shadow-[inset_0_1px_2px_rgba(70,45,20,0.06)] outline-none transition-all duration-300 placeholder:text-ink/35 hover:border-black/20 focus:border-leaf focus:ring-2 focus:ring-leaf/30 focus:shadow-[0_6px_18px_-8px_rgba(104,140,58,0.35)] disabled:bg-black/5";
 
 export const Input = forwardRef<
   HTMLInputElement,
@@ -75,7 +75,7 @@ export function SubmitButton({
     <button
       type="submit"
       disabled={pending}
-      className="btn-shine inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-500 to-brand px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_22px_-8px_rgba(18,62,45,0.6),inset_0_1px_0_rgba(255,255,255,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+      className="btn-shine inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-500 to-brand px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_22px_-8px_rgba(70,45,20,0.6),inset_0_1px_0_rgba(255,255,255,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
     >
       {pending && <Loader2 className="size-4 animate-spin" />}
       {children}

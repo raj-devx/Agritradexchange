@@ -9,9 +9,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-b from-brand-500 to-brand text-white shadow-[0_6px_20px_-6px_rgba(18,62,45,0.55),inset_0_1px_0_rgba(255,255,255,0.15)] hover:shadow-[0_12px_28px_-8px_rgba(18,62,45,0.6),inset_0_1px_0_rgba(255,255,255,0.2)]",
+    "bg-gradient-to-b from-brand-500 to-brand text-white shadow-[0_6px_20px_-6px_rgba(70,45,20,0.55),inset_0_1px_0_rgba(255,255,255,0.15)] hover:shadow-[0_12px_28px_-8px_rgba(70,45,20,0.6),inset_0_1px_0_rgba(255,255,255,0.2)]",
   gold:
-    "bg-gradient-to-b from-gold-400 to-gold text-ink shadow-[0_6px_20px_-6px_rgba(233,198,90,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] hover:shadow-[0_14px_30px_-8px_rgba(233,198,90,0.8),inset_0_1px_0_rgba(255,255,255,0.6)]",
+    "bg-gradient-to-b from-gold-400 to-gold text-ink shadow-[0_6px_20px_-6px_rgba(226,162,51,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] hover:shadow-[0_14px_30px_-8px_rgba(226,162,51,0.8),inset_0_1px_0_rgba(255,255,255,0.6)]",
   outline:
     "border border-brand/25 text-brand backdrop-blur-sm hover:border-brand/50 hover:bg-brand/5",
   ghost: "text-brand hover:bg-brand/5",

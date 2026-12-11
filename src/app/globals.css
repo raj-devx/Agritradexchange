@@ -1,35 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #123e2d;
-  --color-brand-600: #16533b;
-  --color-brand-500: #1d6949;
-  --color-leaf: #378451;
-  --color-leaf-600: #2f7347;
-  --color-leaf-400: #56a46e;
-  --color-gold: #e9c65a;
-  --color-gold-600: #d8b23e;
-  --color-gold-400: #f0d47a;
-  --color-cream: #f4f6f0;
-  --color-cream-dark: #e8ece2;
-  --color-ink: #2b2f33;
-  --color-terracotta: #c4653a;
-  --color-terracotta-100: #fdf0ea;
-  --color-spice: #9b6b30;
-  --color-spice-100: #fdf5e8;
+  --color-brand: #2c4a31;
+  --color-brand-600: #365a3b;
+  --color-brand-500: #46704a;
+  --color-leaf: #688c3a;
+  --color-leaf-600: #567530;
+  --color-leaf-400: #8aa95a;
+  --color-gold: #e2a233;
+  --color-gold-600: #c4841a;
+  --color-gold-400: #efbf63;
+  --color-cream: #faf3e5;
+  --color-cream-dark: #efe3cb;
+  --color-ink: #3b2f26;
+  --color-terracotta: #b9552f;
+  --color-terracotta-100: #fbe8dc;
+  --color-spice: #94622a;
+  --color-spice-100: #f8ead0;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  --shadow-soft: 0 1px 2px rgba(18, 62, 45, 0.04), 0 8px 24px -8px rgba(18, 62, 45, 0.1);
-  --shadow-lift: 0 2px 4px rgba(18, 62, 45, 0.04), 0 24px 48px -12px rgba(18, 62, 45, 0.22);
+  --shadow-soft: 0 1px 2px rgba(70, 45, 20, 0.04), 0 8px 24px -8px rgba(70, 45, 20, 0.1);
+  --shadow-lift: 0 2px 4px rgba(70, 45, 20, 0.04), 0 24px 48px -12px rgba(70, 45, 20, 0.22);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #2b2f33;
+  --background: #fffaf0;
+  --foreground: #3b2f26;
 }
 
 body {
@@ -160,8 +160,8 @@ html {
 .lift:hover {
   transform: translateY(-4px);
   box-shadow:
-    0 12px 24px -8px rgba(18, 62, 45, 0.12),
-    0 4px 8px -2px rgba(18, 62, 45, 0.06);
+    0 12px 24px -8px rgba(70, 45, 20, 0.12),
+    0 4px 8px -2px rgba(70, 45, 20, 0.06);
 }
 
 /* Scroll-reveal: children of .reveal rise in with a stagger. */
@@ -195,7 +195,7 @@ html {
 }
 .lg-badge {
   overflow: visible;
-  filter: drop-shadow(0 4px 10px rgba(18, 62, 45, 0.28));
+  filter: drop-shadow(0 4px 10px rgba(70, 45, 20, 0.28));
   transition:
     transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
     filter 0.4s ease;
@@ -261,7 +261,7 @@ html {
 .lg:hover .lg-badge,
 .lg:active .lg-badge {
   transform: rotate(-7deg) scale(1.08);
-  filter: drop-shadow(0 8px 16px rgba(18, 62, 45, 0.4));
+  filter: drop-shadow(0 8px 16px rgba(70, 45, 20, 0.4));
 }
 .lg:active .lg-badge {
   transform: rotate(-7deg) scale(0.93);
@@ -450,7 +450,7 @@ html {
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
 }
 .bg-dots {
-  background-image: radial-gradient(rgba(18, 62, 45, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(70, 45, 20, 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -463,7 +463,7 @@ html {
     100deg,
     var(--color-gold-600) 0%,
     var(--color-gold-400) 25%,
-    #fff3c4 50%,
+    #ffeab8 50%,
     var(--color-gold-400) 75%,
     var(--color-gold-600) 100%
   );
@@ -531,7 +531,7 @@ html {
   transition: opacity 0.4s ease;
   background: radial-gradient(
     380px circle at var(--mx) var(--my),
-    var(--spot, rgba(233, 198, 90, 0.18)),
+    var(--spot, rgba(226, 162, 51, 0.18)),
     transparent 60%
   );
   z-index: 0;
@@ -554,7 +554,7 @@ html {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(233, 198, 90, 0.7), rgba(55, 132, 81, 0.15) 40%, rgba(233, 198, 90, 0.5));
+  background: linear-gradient(135deg, rgba(226, 162, 51, 0.7), rgba(104, 140, 58, 0.15) 40%, rgba(226, 162, 51, 0.5));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -599,8 +599,8 @@ html {
 
 /* Soft pulsing ring (live indicators) */
 @keyframes atx-ping-ring {
-  0% { box-shadow: 0 0 0 0 rgba(86, 164, 110, 0.55); }
-  100% { box-shadow: 0 0 0 10px rgba(86, 164, 110, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(138, 169, 90, 0.55); }
+  100% { box-shadow: 0 0 0 10px rgba(138, 169, 90, 0); }
 }
 .live-dot {
   animation: atx-ping-ring 1.8s ease-out infinite;

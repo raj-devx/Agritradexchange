@@ -47,7 +47,7 @@ function Block({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null;
   return (
     <SpotlightCard
-      spot="rgba(55,132,81,0.1)"
+      spot="rgba(104,140,58,0.1)"
       className="rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] sm:p-7"
     >
       <h2 className="font-display text-xl font-bold text-brand">{title}</h2>
