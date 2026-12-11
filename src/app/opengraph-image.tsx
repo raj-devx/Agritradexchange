@@ -15,8 +15,8 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(135deg, #123e2d 0%, #1d6949 100%)",
-          color: "#f4f6f0",
+          background: "linear-gradient(135deg, #2c4a31 0%, #46704a 100%)",
+          color: "#faf3e5",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
@@ -25,7 +25,7 @@ export default function OgImage() {
               width: 84,
               height: 84,
               borderRadius: 22,
-              background: "linear-gradient(135deg,#2f8a5e,#0f3526)",
+              background: "linear-gradient(135deg,#5f8f45,#223a27)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -36,7 +36,7 @@ export default function OgImage() {
             🌱
           </div>
           <div style={{ display: "flex", fontSize: 44, fontWeight: 800 }}>
-            AgriTrade<span style={{ color: "#e9c65a" }}>X</span>change
+            AgriTrade<span style={{ color: "#efbf63" }}>X</span>change
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -47,7 +47,7 @@ export default function OgImage() {
             Farmer-first B2B agri trade network · Gujarat, India
           </div>
         </div>
-        <div style={{ display: "flex", gap: 14, fontSize: 26, color: "#e9c65a" }}>
+        <div style={{ display: "flex", gap: 14, fontSize: 26, color: "#efbf63" }}>
           <span>Groundnut</span>·<span>Cumin</span>·<span>Cotton</span>·<span>Turmeric</span>·<span>Pulses</span>
         </div>
       </div>
