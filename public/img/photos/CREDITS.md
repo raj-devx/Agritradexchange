@@ -40,3 +40,5 @@ Photographs sourced from Wikimedia Commons under the licences shown. Attribution
 | urad.jpg | Sanjay Acharya | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Black_gram.jpg |
 | wheat.jpg | Allan Mustard | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Combining-wheat-ahal.jpg |
 | hero-bg.jpg | Instalaundry | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Beauty_of_Pamotan.jpg |
+
+hero-farmer-sunset.jpg (public/img): supplied by the site owner (/home/raj/Downloads/farmer.jpg); licence is the owner's responsibility.

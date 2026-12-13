@@ -34,18 +34,17 @@ const FEATURES = [
 
 export function HeroV2() {
   return (
-    <section translate="no" className="relative overflow-hidden bg-[#1f4d22] text-white">
+    <section translate="no" className="relative overflow-hidden bg-[#3a2a12] text-white">
       {/* the hero photograph: farmer in his field at sunrise (text/cards are live HTML on top) */}
       <Image
-        src="/img/hero-farm-v4.jpg"
-        alt="Smiling farmer standing in a green crop field at sunrise"
+        src="/img/hero-farmer-sunset.jpg"
+        alt="Indian farmer scattering grain in a golden paddy field at sunset"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[52%_40%] lg:object-[60%_40%]"
+        className="object-cover object-[62%_50%] lg:object-center"
       />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#06240f]/75 via-[#06240f]/30 to-transparent lg:via-[#06240f]/20" />
-      <div aria-hidden className="absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-[#06240f]/45 to-transparent lg:block" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent lg:via-black/15" />
       <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/35 to-transparent" />
 
       <Container className="relative grid items-end gap-6 pt-28 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:pt-32">
