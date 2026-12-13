@@ -129,7 +129,7 @@ export function Logo({
       >
         AgriTrade
         <span className={cn("lg-x inline-block", light ? "text-gold" : "text-gold-600")}>X</span>
-        <span className={light ? "text-leaf-400" : "text-leaf"}>change</span>
+        <span className={light ? "text-[#c6f5c6]" : "text-leaf"}>change</span>
       </span>
     </Link>
   );

@@ -37,7 +37,7 @@ const FEATURES = [
 
 export function HeroV2() {
   return (
-    <section className="relative overflow-hidden bg-[#0d3a1d] text-white">
+    <section translate="no" className="relative overflow-hidden bg-[#0d3a1d] text-white">
       {/* photographic backdrop: soft-focus field, warm sunrise glow, legibility scrim */}
       <HeroBackdrop />
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_18%_8%,rgba(255,214,120,0.55),transparent_70%)]" />
@@ -50,7 +50,7 @@ export function HeroV2() {
           <h1 className="mt-3 text-[2.9rem] font-black leading-[1.02] tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] sm:text-6xl lg:text-[4.3rem]">
             The Smart Agricultural Trade Platform
           </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-white/95 drop-shadow sm:text-lg">
+          <p translate="no" className="mt-6 max-w-md text-base leading-relaxed text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] sm:text-lg">
             Connect farmers, buyers, and agri-businesses. Trade produce, get better prices, access services, and grow
             together.
           </p>

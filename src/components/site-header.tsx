@@ -46,14 +46,16 @@ const RESOURCES: Item[] = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-function Dropdown({ label, items, active }: { label: string; items: Item[]; active: boolean }) {
+function Dropdown({ label, items, active, light }: { label: string; items: Item[]; active: boolean; light?: boolean }) {
   return (
     <div className="group relative">
       <button
         type="button"
         className={cn(
           "inline-flex items-center gap-1 border-b-2 py-5 text-sm font-medium transition-colors",
-          active ? "border-leaf text-ink" : "border-transparent text-ink/75 hover:text-leaf",
+          light
+            ? active ? "border-white text-white" : "border-transparent text-white/90 hover:text-white"
+            : active ? "border-leaf text-ink" : "border-transparent text-ink/75 hover:text-leaf",
         )}
       >
         {label} <ChevronDown className="size-3.5" />
@@ -87,6 +89,7 @@ export function SiteHeader() {
     setSearching(false);
   }, [pathname]);
 
+  const t = overHero && !scrolled && !open; // transparent-over-hero mode
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const inGroup = (items: Item[]) => items.some((i) => isActive(i.href));
   const link = (href: string, label: string) => (
@@ -94,7 +97,9 @@ export function SiteHeader() {
       href={href}
       className={cn(
         "border-b-2 py-5 text-sm font-medium transition-colors",
-        isActive(href) ? "border-leaf text-ink" : "border-transparent text-ink/75 hover:text-leaf",
+        t
+          ? isActive(href) ? "border-white text-white" : "border-transparent text-white/90 hover:text-white"
+          : isActive(href) ? "border-leaf text-ink" : "border-transparent text-ink/75 hover:text-leaf",
       )}
     >
       {label}
@@ -104,19 +109,19 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "z-50 border-b backdrop-blur-xl transition-colors duration-300",
+        "z-50 border-b transition-colors duration-300",
         overHero ? "fixed inset-x-0 top-0" : "sticky top-0",
-        overHero && !scrolled ? "border-white/30 bg-white/70" : "border-black/[0.06] bg-white/95 shadow-sm",
+        t ? "border-transparent bg-gradient-to-b from-black/40 to-transparent" : "border-black/[0.06] bg-white/95 shadow-sm backdrop-blur-xl",
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-6">
-        <Logo className="shrink-0" onClick={() => setOpen(false)} />
+        <Logo tone={t ? "light" : "brand"} className="shrink-0" onClick={() => setOpen(false)} />
 
         <nav className="hidden items-center gap-8 lg:flex">
           {link("/", "Home")}
           {link("/marketplace", "Marketplace")}
-          <Dropdown label="Services" items={SERVICES} active={inGroup(SERVICES)} />
-          <Dropdown label="Resources" items={RESOURCES} active={inGroup(RESOURCES)} />
+          <Dropdown label="Services" items={SERVICES} active={inGroup(SERVICES)} light={t} />
+          <Dropdown label="Resources" items={RESOURCES} active={inGroup(RESOURCES)} light={t} />
           {link("/about", "About")}
         </nav>
 
@@ -126,15 +131,15 @@ export function SiteHeader() {
               <HeaderSearch onDone={() => setSearching(false)} />
             </div>
           ) : (
-            <button type="button" aria-label="Search" onClick={() => setSearching(true)} className="rounded-full p-2 text-ink/70 hover:bg-leaf/10 hover:text-leaf">
+            <button type="button" aria-label="Search" onClick={() => setSearching(true)} className={cn("rounded-full p-2", t ? "text-white hover:bg-white/15" : "text-ink/70 hover:bg-leaf/10 hover:text-leaf")}>
               <Search className="size-5" />
             </button>
           )}
-          <CartLink />
-          <Link href="/market-insights" aria-label="Market alerts" className="rounded-full p-2 text-ink/70 hover:bg-leaf/10 hover:text-leaf">
+          <CartLink className={t ? "relative rounded-full p-2 text-white hover:bg-white/15" : undefined} />
+          <Link href="/market-insights" aria-label="Market alerts" className={cn("rounded-full p-2", t ? "text-white hover:bg-white/15" : "text-ink/70 hover:bg-leaf/10 hover:text-leaf")}>
             <Bell className="size-5" />
           </Link>
-          <Link href="/buyer/login" className="rounded-lg border border-ink/25 px-5 py-2 text-sm font-semibold text-ink transition-colors hover:border-leaf hover:text-leaf">
+          <Link href="/buyer/login" className={cn("rounded-lg border px-5 py-2 text-sm font-semibold transition-colors", t ? "border-white/80 text-white hover:bg-white/15" : "border-ink/25 text-ink hover:border-leaf hover:text-leaf")}>
             Log In
           </Link>
           <Link href="/register/farmer" className="rounded-lg bg-leaf px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-leaf-600">
@@ -143,11 +148,11 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
-        <CartLink />
+        <CartLink className={t ? "relative rounded-full p-2 text-white" : undefined} />
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-10 items-center justify-center rounded-lg border border-black/10 text-brand"
+          className={cn("inline-flex size-10 items-center justify-center rounded-lg border", t ? "border-white/50 text-white" : "border-black/10 text-brand")}
           aria-label="Toggle menu"
           aria-expanded={open}
         >
