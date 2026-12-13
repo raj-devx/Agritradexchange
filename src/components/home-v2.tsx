@@ -46,7 +46,7 @@ export function HeroV2() {
 
       <Container className="relative grid items-end gap-6 pt-28 lg:min-h-[44rem] lg:grid-cols-[1.1fr_0.9fr_0.8fr] lg:pt-32">
         <div className="relative z-[1] pb-28 lg:pb-40">
-          <p className="text-xl font-semibold tracking-tight text-white/95 drop-shadow sm:text-2xl">AgriTradeXchange v2.0</p>
+          <p className="text-xl font-semibold tracking-tight text-white/95 drop-shadow sm:text-2xl">AgriTradeXchange</p>
           <h1 className="mt-3 text-[2.9rem] font-black leading-[1.02] tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] sm:text-6xl lg:text-[4.3rem]">
             The Smart Agricultural Trade Platform
           </h1>
@@ -147,8 +147,8 @@ export function QuickActions() {
 
 const CATS = [
   { name: "Grains", sub: "Rice, Wheat, Maize", art: { name: "Wheat", slug: "wheat", cat: "grains" }, href: "/commodities/category/grains" },
-  { name: "Fruits", sub: "Mango, Apple, Banana", art: { name: "Mango", slug: "mango", cat: "" }, href: "/commodities" },
-  { name: "Vegetables", sub: "Onion, Tomato, Potato", art: { name: "Tomato", slug: "tomato", cat: "" }, href: "/commodities" },
+  { name: "Fruits", sub: "Mango, Apple, Banana", art: { name: "Mango", slug: "mango", cat: "" }, href: "/commodities/category/fruits" },
+  { name: "Vegetables", sub: "Onion, Tomato, Potato", art: { name: "Tomato", slug: "tomato", cat: "" }, href: "/commodities/category/vegetables" },
   { name: "Pulses", sub: "Lentil, Chickpea, Moong", art: { name: "Moong", slug: "moong", cat: "pulses" }, href: "/commodities/category/pulses" },
   { name: "Spices", sub: "Turmeric, Chilli, Cumin", art: { name: "Turmeric", slug: "turmeric", cat: "spices" }, href: "/commodities/category/spices" },
   { name: "Cash Crops", sub: "Cotton, Sugarcane, Jute", art: { name: "Raw Cotton", slug: "raw-cotton", cat: "fiber" }, href: "/commodities/category/commercial" },
@@ -205,7 +205,7 @@ export function PromoBanner() {
           <div className="relative grid items-center gap-6 lg:grid-cols-[1.55fr_1fr]">
             <div>
               <span className="inline-block rounded-md bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur">
-                New in v2.0
+                New
               </span>
               <h2 className="mt-4 text-2xl text-white sm:text-3xl lg:text-4xl">More Powerful Tools for Farmers &amp; Buyers</h2>
               <ul className="mt-6 grid gap-x-4 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">

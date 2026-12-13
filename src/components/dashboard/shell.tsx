@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { LogOut } from "lucide-react";
 import { Container } from "@/components/container";
+import { PageHero } from "@/components/page-hero";
 import { cn } from "@/lib/cn";
 
 export type NavItem = { label: string; href: string; icon: LucideIcon };
@@ -23,6 +24,15 @@ export function DashboardShell({
 }) {
   return (
     <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
+      <PageHero
+        title={title}
+        subtitle={subtitle}
+        action={
+          <Link href={action.href} className="rounded-xl bg-[#14732b] px-7 py-3.5 text-base font-bold text-white shadow-[0_10px_30px_-8px_rgba(27,143,67,0.8)] ring-1 ring-white/30 transition-colors hover:bg-[#0f5c22]">
+            {action.label}
+          </Link>
+        }
+      />
       <Container className="grid gap-6 py-8 lg:grid-cols-[14rem_1fr]">
         <aside>
           <nav aria-label="Dashboard" className="no-scrollbar flex gap-2 overflow-x-auto lg:sticky lg:top-24 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:rounded-2xl lg:bg-white lg:p-3 lg:shadow-[0_6px_24px_-10px_rgba(20,60,30,0.25)] lg:ring-1 lg:ring-black/5">
@@ -47,15 +57,6 @@ export function DashboardShell({
         </aside>
 
         <main id="top" className="min-w-0 space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-extrabold text-ink sm:text-4xl">{title}</h1>
-              <p className="mt-1.5 text-base text-ink/70">{subtitle}</p>
-            </div>
-            <Link href={action.href} className="rounded-xl bg-[#14732b] px-6 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#0f5c22]">
-              {action.label}
-            </Link>
-          </div>
           {children}
         </main>
       </Container>

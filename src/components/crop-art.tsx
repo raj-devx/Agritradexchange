@@ -1,3 +1,4 @@
+import { photoFor } from "@/lib/photos";
 import type { ReactNode } from "react";
 
 /**
@@ -216,7 +217,7 @@ export function cropArtSlug(slug: string, categoryKey?: string): string {
   return hit ?? BY_CATEGORY[categoryKey ?? ""] ?? "wheat";
 }
 
-export function CropArt({
+export function CropArtSvg({
   slug,
   categoryKey,
   className = "",
@@ -283,7 +284,15 @@ export function CropArt({
 export function CropIcon({ slug = "", categoryKey, className = "size-5" }: { slug?: string; categoryKey?: string; className?: string }) {
   return (
     <span className={`inline-block shrink-0 overflow-hidden rounded-full ring-1 ring-leaf/40 ${className}`} aria-hidden>
-      <CropArt slug={slug} categoryKey={categoryKey} frame={false} className="block size-full scale-[1.9]" />
+      <CropArtSvg slug={slug} categoryKey={categoryKey} frame={false} className="block size-full scale-[1.9]" />
     </span>
+  );
+}
+
+/** Real photograph for a crop (falls back to a category photo). */
+export function CropArt({ slug, categoryKey, className = "", label }: { slug: string; categoryKey?: string; className?: string; label?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={photoFor(label, slug, categoryKey)} alt={label ?? ""} loading="lazy" decoding="async" className={`aspect-[4/3] object-cover ${className}`} />
   );
 }

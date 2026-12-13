@@ -9,9 +9,9 @@ export type CommodityCategory = {
   note?: string;
 };
 
-// Core product list locked during ideation. No fruits & vegetables in V1
-// (perishable — future). Wheat is domestic-only; tobacco is a single
-// regulated category, never core branding.
+// Core product list. Wheat is domestic-only; tobacco is a single regulated
+// category, never core branding. Fruits & vegetables are perishable: they are
+// listed for discovery and quoting, with logistics handled case by case.
 export const CATEGORIES: CommodityCategory[] = [
   {
     key: "grains",
@@ -104,6 +104,38 @@ export const CATEGORIES: CommodityCategory[] = [
       { en: "Refined Sugar", gu: "શુદ્ધ ખાંડ" },
       { en: "Jaggery", gu: "ગોળ" },
       { en: "Raw Tobacco (FCV)", gu: "કાચું તમાકુ" },
+    ],
+  },
+  {
+    key: "fruits",
+    label: "Fruits",
+    gujarati: "ફળો",
+    emoji: "🥭",
+    description: "Fresh fruit sourced directly from growers, graded and packed for domestic trade.",
+    note: "Perishable produce — delivery windows and cold-chain are agreed per order.",
+    crops: [
+      { en: "Mango", gu: "કેરી" },
+      { en: "Banana", gu: "કેળા" },
+      { en: "Apple", gu: "સફરજન" },
+      { en: "Pomegranate", gu: "દાડમ" },
+      { en: "Grapes", gu: "દ્રાક્ષ" },
+      { en: "Orange", gu: "નારંગી" },
+    ],
+  },
+  {
+    key: "vegetables",
+    label: "Vegetables",
+    gujarati: "શાકભાજી",
+    emoji: "🍅",
+    description: "Fresh vegetables from farm clusters, graded and packed for wholesale buyers.",
+    note: "Perishable produce — delivery windows and cold-chain are agreed per order.",
+    crops: [
+      { en: "Onion", gu: "ડુંગળી" },
+      { en: "Tomato", gu: "ટામેટા" },
+      { en: "Potato", gu: "બટાકા" },
+      { en: "Green Chilli", gu: "લીલા મરચાં" },
+      { en: "Cauliflower", gu: "ફૂલકોબી" },
+      { en: "Okra (Bhindi)", gu: "ભીંડા" },
     ],
   },
 ];

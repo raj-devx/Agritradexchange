@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { BRAND, NAV_LINKS } from "@/lib/brand";
 import { Container } from "@/components/container";
-import { Leaf } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { Aurora } from "@/components/aurora";
 import { useSiteT } from "@/lib/use-t";
 
@@ -32,10 +32,7 @@ export function SiteFooter() {
 
       <Container className="relative z-[1] grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <span className="flex items-center gap-2">
-            <Leaf className="size-8 fill-leaf-400 text-leaf-400" />
-            <span className="font-display text-xl font-extrabold text-white">AgriTradeXchange <span className="text-leaf-400">v2.0</span></span>
-          </span>
+          <Logo tone="light" />
           <p className="mt-4 max-w-xs text-sm text-cream/70">
             {t.footer_desc}
           </p>

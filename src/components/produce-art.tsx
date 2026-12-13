@@ -1,3 +1,4 @@
+import { photoFor } from "@/lib/photos";
 import { CropArt } from "@/components/crop-art";
 
 /**
@@ -130,7 +131,7 @@ export function ProduceArt({ kind, className = "", label }: { kind: Kind; classN
   );
 }
 
-/** Illustration for any crop name: shaded fruit/veg art where we have it, otherwise the seed/grain pile. */
+/** Real product photo for any crop name (falls back to a category photo). */
 export function ProductArt({
   name,
   slug,
@@ -142,7 +143,8 @@ export function ProductArt({
   categoryKey?: string;
   className?: string;
 }) {
-  const kind = produceKind(name);
-  if (kind) return <ProduceArt kind={kind} label={name} className={className} />;
-  return <CropArt slug={slug ?? ""} categoryKey={categoryKey} label={name} className={className} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={photoFor(name, slug, categoryKey)} alt={name} loading="lazy" decoding="async" className={`object-cover ${className ?? ""}`} />
+  );
 }

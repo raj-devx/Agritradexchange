@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { Container } from "@/components/container";
+import { PageHero } from "@/components/page-hero";
 import { MarketFilters } from "@/components/market-filters";
 import { getPriceSummaries } from "@/lib/prices";
 import { pricePerKg } from "@/lib/price-match";
@@ -61,36 +62,36 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
 
   return (
     <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
-      <section className="pb-16 pt-10 sm:pt-14">
+      <PageHero title="Marketplace" subtitle="Buy and sell agricultural produce with verified users">
+        <form action="/marketplace" className="flex overflow-hidden rounded-2xl bg-white/95 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.5)] ring-1 ring-white/50 backdrop-blur focus-within:ring-2 focus-within:ring-leaf">
+          <label className="relative flex-1">
+            <span className="sr-only">Search for products</span>
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink/70" />
+            <input name="q" defaultValue={q} placeholder="Search for products (e.g., Onion, Wheat, Mango...)" className="h-16 w-full bg-transparent pl-12 pr-3 text-base outline-none placeholder:text-ink/55" />
+          </label>
+          {validCategory && <input type="hidden" name="category" value={validCategory} />}
+          {state && <input type="hidden" name="state" value={state} />}
+          {grade && <input type="hidden" name="grade" value={grade} />}
+          {validSort && <input type="hidden" name="sort" value={validSort} />}
+          <button aria-label="Search" className="flex w-20 items-center justify-center bg-[#14732b] text-white transition-colors hover:bg-[#0f5c22]">
+            <Search className="size-6" />
+          </button>
+        </form>
+        <div className="mt-4">
+          <Suspense fallback={null}>
+            <MarketFilters
+              categories={CATEGORIES.map((c) => ({ value: c.key, label: c.label }))}
+              states={states.map((s) => s.state)}
+              grades={grades.map((g) => g.grade)}
+            />
+          </Suspense>
+        </div>
+      </PageHero>
+      <section className="pb-16 pt-8">
         <Container>
-          <h1 className="text-4xl font-extrabold text-ink sm:text-5xl">Marketplace</h1>
-          <p className="mt-2 text-base text-ink/70">Buy and sell agricultural produce with verified users</p>
-
-          <form action="/marketplace" className="mt-7 flex overflow-hidden rounded-xl bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5 focus-within:ring-2 focus-within:ring-leaf/40">
-            <label className="relative flex-1">
-              <span className="sr-only">Search for products</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink/70" />
-              <input name="q" defaultValue={q} placeholder="Search for products (e.g., Onion, Wheat, Mango...)" className="h-14 w-full bg-transparent pl-12 pr-3 text-base outline-none placeholder:text-ink/55" />
-            </label>
-            {validCategory && <input type="hidden" name="category" value={validCategory} />}
-            {state && <input type="hidden" name="state" value={state} />}
-            {grade && <input type="hidden" name="grade" value={grade} />}
-            {validSort && <input type="hidden" name="sort" value={validSort} />}
-            <button aria-label="Search" className="flex w-16 items-center justify-center bg-[#14732b] text-white transition-colors hover:bg-[#0f5c22]">
-              <Search className="size-6" />
-            </button>
-          </form>
-
-          <div className="mt-5">
-            <Suspense fallback={null}>
-              <MarketFilters
-                categories={CATEGORIES.map((c) => ({ value: c.key, label: c.label }))}
-                states={states.map((s) => s.state)}
-                grades={grades.map((g) => g.grade)}
-              />
-            </Suspense>
-          </div>
-
+          <p className="mb-5 text-sm font-semibold text-ink/70">
+            {total.toLocaleString("en-IN")} {total === 1 ? "lot" : "lots"} available
+          </p>
           {listings.length === 0 ? (
             <div className="mt-10 rounded-2xl border border-dashed border-black/15 bg-white p-12 text-center">
               <h2 className="font-display text-xl font-bold text-brand">No lots match right now</h2>

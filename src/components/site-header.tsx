@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Search, Bell, ChevronDown, Leaf } from "lucide-react";
+import { Menu, X, Search, Bell, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { BRAND, NAV_LINKS } from "@/lib/brand";
 import { CATEGORIES } from "@/lib/commodities";
@@ -74,7 +74,7 @@ export function SiteHeader() {
   const [searching, setSearching] = useState(false);
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const overHero = pathname === "/";
+  const overHero = ["/", "/marketplace", "/market-insights", "/farmer/dashboard", "/buyer/dashboard"].includes(pathname);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
@@ -110,12 +110,7 @@ export function SiteHeader() {
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
-          <Leaf className="size-8 fill-leaf text-leaf" />
-          <span className="font-display text-xl font-extrabold tracking-tight text-brand">
-            AgriTradeXchange <span className="text-leaf">v2.0</span>
-          </span>
-        </Link>
+        <Logo className="shrink-0" onClick={() => setOpen(false)} />
 
         <nav className="hidden items-center gap-8 lg:flex">
           {link("/", "Home")}

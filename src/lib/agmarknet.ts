@@ -38,6 +38,18 @@ const MATCHERS: { name: string; test: RegExp }[] = [
   { name: "Urad", test: /^black\s*gram|^urad|^urd/i },
   { name: "Masoor", test: /^lentil|^masur/i },
   { name: "Jaggery", test: /^gur\b|^jaggery/i },
+  { name: "Onion", test: /^onion(?!\s*green)/i },
+  { name: "Tomato", test: /^tomato/i },
+  { name: "Potato", test: /^potato/i },
+  { name: "Mango", test: /^mango/i },
+  { name: "Banana", test: /^banana(?!\s*-\s*green)/i },
+  { name: "Apple", test: /^apple/i },
+  { name: "Pomegranate", test: /^pomegranate/i },
+  { name: "Grapes", test: /^grapes/i },
+  { name: "Orange", test: /^orange/i },
+  { name: "Green Chilli", test: /^green\s*chilli/i },
+  { name: "Cauliflower", test: /^cauliflower/i },
+  { name: "Okra", test: /^(bhindi|ladies\s*finger)/i },
 ];
 
 export function canonicalCommodity(raw: string): string | null {

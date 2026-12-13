@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Minus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { Container } from "@/components/container";
+import { PageHero } from "@/components/page-hero";
 import { LineChart } from "@/components/line-chart";
 import { Pagination } from "@/components/pagination";
 import { pageInfo } from "@/lib/pagination";
@@ -120,26 +121,22 @@ export default async function MarketInsightsPage({
 
   return (
     <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
-      <section className="pb-16 pt-10 sm:pt-14">
+      <PageHero title="Market Insights" subtitle="Real-time prices, trends, and forecasts">
+        <nav className="flex flex-wrap gap-3" aria-label="Insight sections">
+          {TABS.map((t) => (
+            <Link
+              key={t.key}
+              href={tabHref(t.key)}
+              aria-current={tab === t.key ? "page" : undefined}
+              className={`rounded-xl px-5 py-2.5 text-sm font-bold transition-colors ${tab === t.key ? "bg-[#14732b] text-white shadow-lg ring-1 ring-white/30" : "bg-white/90 text-ink shadow-md backdrop-blur hover:bg-white"}`}
+            >
+              {t.label}
+            </Link>
+          ))}
+        </nav>
+      </PageHero>
+      <section className="pb-16 pt-8">
         <Container className="space-y-6">
-          <div>
-            <h1 className="text-4xl font-extrabold text-ink sm:text-5xl">Market Insights</h1>
-            <p className="mt-2 text-base text-ink/70">Real-time prices, trends, and forecasts</p>
-          </div>
-
-          <nav className="flex flex-wrap gap-3" aria-label="Insight sections">
-            {TABS.map((t) => (
-              <Link
-                key={t.key}
-                href={tabHref(t.key)}
-                aria-current={tab === t.key ? "page" : undefined}
-                className={`rounded-xl px-5 py-2.5 text-sm font-bold transition-colors ${tab === t.key ? "bg-[#14732b] text-white shadow-md" : "bg-white text-ink shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/5 hover:text-leaf"}`}
-              >
-                {t.label}
-              </Link>
-            ))}
-          </nav>
-
           {tab !== "demand" && summaries.length > 0 && (
             <div className="flex flex-wrap gap-2" aria-label="Commodity">
               {summaries.map((s) => (
