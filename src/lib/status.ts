@@ -48,3 +48,5 @@ export const MARKETPLACE_STATUSES = [
   "Quality assessment completed",
   "Offer shared",
 ] as const;
+
+export const ORDER_STATUSES = ["Placed", "Confirmed", "Dispatched", "Delivered", "Cancelled"] as const;

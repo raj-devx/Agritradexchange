@@ -30,6 +30,7 @@ export type Listing = {
   moisture: string | null;
   assessedQty: number | null;
   assessedUnit: string | null;
+  pricePerKg: number | null; // asking price set by ops; null = price on request
 };
 
 export const LISTING_SELECT = {
@@ -41,13 +42,14 @@ export const LISTING_SELECT = {
   district: true,
   state: true,
   harvestDate: true,
+  pricePerKg: true,
   createdAt: true,
   inspection: { select: { grade: true, moisture: true, assessedQty: true, unit: true } },
 } as const;
 
 type Row = {
   id: string; cropName: string; cropCategory: string; expectedQuantity: number; unit: string;
-  district: string; state: string; harvestDate: string | null; createdAt: Date;
+  district: string; state: string; harvestDate: string | null; pricePerKg: number | null; createdAt: Date;
   inspection: { grade: string; moisture: string | null; assessedQty: number; unit: string } | null;
 };
 
@@ -61,6 +63,7 @@ export function toListing(r: Row): Listing {
     district: r.district,
     state: r.state,
     harvestDate: r.harvestDate,
+    pricePerKg: r.pricePerKg,
     listedAt: r.createdAt,
     grade: r.inspection?.grade ?? null,
     moisture: r.inspection?.moisture ?? null,

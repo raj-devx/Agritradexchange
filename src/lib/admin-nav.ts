@@ -6,6 +6,7 @@ import {
   MessageSquare,
   Workflow,
   Tag,
+  ShoppingBag,
   PackageCheck,
   Warehouse,
   Truck,
@@ -23,6 +24,7 @@ export const ADMIN_NAV_LIVE: AdminNavItem[] = [
   { href: "/admin/buyers", label: "Buyers", icon: Building2 },
   { href: "/admin/requirements", label: "Demand", icon: ClipboardList },
   { href: "/admin/matching", label: "Matching Engine", icon: Workflow },
+  { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/prices", label: "Mandi Prices", icon: Tag },
   { href: "/admin/messages", label: "Messages", icon: MessageSquare },
 ];

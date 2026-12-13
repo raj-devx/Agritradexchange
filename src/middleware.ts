@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { verifySession } from "@/lib/session-token";
 
 async function sha256Hex(input: string): Promise<string> {
   const data = new TextEncoder().encode(input);
@@ -17,8 +18,8 @@ const PW_AREAS = [
 
 // Cookie-gated areas (farmer + buyer dashboards — OTP session).
 const COOKIE_AREAS = [
-  { prefix: "/farmer/dashboard", loginPath: "/farmer/login", cookie: "atx_farmer", rolePrefix: "farmer:" },
-  { prefix: "/buyer/dashboard", loginPath: "/buyer/login", cookie: "atx_buyer", rolePrefix: "buyer:" },
+  { prefix: "/farmer/dashboard", loginPath: "/farmer/login", cookie: "atx_farmer", role: "farmer" },
+  { prefix: "/buyer/dashboard", loginPath: "/buyer/login", cookie: "atx_buyer", role: "buyer" },
 ] as const;
 
 export async function middleware(req: NextRequest) {
@@ -59,7 +60,7 @@ export async function middleware(req: NextRequest) {
   );
   if (ckArea) {
     const cookie = req.cookies.get(ckArea.cookie)?.value;
-    const valid = !!cookie && cookie.startsWith(ckArea.rolePrefix);
+    const valid = !!(await verifySession(cookie, ckArea.role));
     if (!valid) {
       const url = req.nextUrl.clone();
       url.pathname = ckArea.loginPath;

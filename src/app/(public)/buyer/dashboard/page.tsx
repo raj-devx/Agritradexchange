@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { LayoutDashboard, ClipboardList, Store, LineChart as LineIcon, LifeBuoy, Building2, FileText, Package, MapPin, Calendar, CheckCircle2, FileCheck2, Hourglass } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, ClipboardList, Store, LineChart as LineIcon, LifeBuoy, Building2, FileText, Package, MapPin, Calendar, CheckCircle2, FileCheck2, Hourglass } from "lucide-react";
 import { getSession } from "@/lib/user-auth";
 import { prisma } from "@/lib/prisma";
 import { LineChart } from "@/components/line-chart";
@@ -18,9 +18,10 @@ export default async function BuyerDashboardPage() {
   const session = await getSession("buyer");
   if (!session) redirect("/buyer/login");
 
-  const [registration, requirements] = await Promise.all([
+  const [registration, requirements, orders] = await Promise.all([
     prisma.buyerRegistration.findFirst({ where: { mobile: session.mobile }, orderBy: { createdAt: "desc" } }),
     prisma.buyerRequirement.findMany({ where: { mobile: session.mobile }, orderBy: { createdAt: "desc" } }),
+    prisma.order.findMany({ where: { mobile: session.mobile }, orderBy: { createdAt: "desc" }, take: 20, include: { items: true } }),
   ]);
 
   const open = requirements.filter((r) => r.status !== "Closed" && r.status !== "Order confirmed").length;
@@ -38,6 +39,7 @@ export default async function BuyerDashboardPage() {
       nav={[
         { label: "Dashboard", href: "#top", icon: LayoutDashboard },
         { label: "My Requirements", href: "#requirements", icon: ClipboardList },
+        { label: "My Orders", href: "#orders", icon: ShoppingBag },
         { label: "Marketplace", href: "/marketplace", icon: Store },
         { label: "Market Prices", href: "/market-insights", icon: LineIcon },
         { label: "Support", href: "/contact", icon: LifeBuoy },
@@ -90,6 +92,29 @@ export default async function BuyerDashboardPage() {
           </div>
         </Panel>
       )}
+
+      <Panel title="My Orders" id="orders">
+        {orders.length === 0 ? (
+          <p className="text-sm text-ink/60">No orders yet. <Link href="/marketplace" className="font-semibold text-leaf underline">Browse the marketplace</Link>.</p>
+        ) : (
+          <ul className="space-y-3">
+            {orders.map((o) => (
+              <li key={o.id} className="rounded-xl border border-black/10 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-xs text-ink/50">{o.orderNo}</p>
+                    <p className="mt-0.5 text-sm text-ink/80">{o.items.map((i) => `${i.cropName} ${i.quantityKg.toLocaleString("en-IN")} kg`).join(" · ")}</p>
+                  </div>
+                  <div className="text-right">
+                    <StatusPill tone={o.status === "Delivered" ? "done" : o.status === "Cancelled" ? "muted" : o.status === "Placed" ? "pending" : "info"}>{o.status}</StatusPill>
+                    <p className="mt-1 text-sm font-bold text-ink">{o.totalAmount != null ? `₹${Math.round(o.totalAmount).toLocaleString("en-IN")}` : "Price TBD"}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
 
       <Panel title="My Requirements" id="requirements">
         {requirements.length === 0 ? (

@@ -22,7 +22,7 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
+    <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
       <Container className="grid gap-6 py-8 lg:grid-cols-[14rem_1fr]">
         <aside>
           <nav aria-label="Dashboard" className="no-scrollbar flex gap-2 overflow-x-auto lg:sticky lg:top-24 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:rounded-2xl lg:bg-white lg:p-3 lg:shadow-[0_6px_24px_-10px_rgba(20,60,30,0.25)] lg:ring-1 lg:ring-black/5">

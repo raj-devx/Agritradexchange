@@ -65,7 +65,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   ].filter((f): f is { icon: typeof Award; text: string } => !!f.text);
 
   return (
-    <div className="bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
+    <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
       <section className="pb-16 pt-8">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-ink/70">
@@ -96,14 +96,14 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
               <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#dff0df] px-3.5 py-1.5 text-sm font-bold text-[#14532d]">
                 <BadgeCheck className="size-4" /> Verified Seller
               </p>
-              <p className="mt-5 text-4xl font-extrabold text-ink">
-                {perKg != null ? (
-                  <>{formatPerKg(perKg)} <span className="text-xl font-semibold">/ kg</span></>
-                ) : (
-                  <span className="text-2xl font-bold text-ink/70">Price on request</span>
-                )}
-              </p>
-              {perKg != null && <p className="mt-1 text-xs text-ink/55">Indicative network-average mandi rate, not a quote.</p>}
+              {l.pricePerKg != null ? (
+                <p className="mt-5 text-4xl font-extrabold text-ink">{formatPerKg(l.pricePerKg)} <span className="text-xl font-semibold">/ kg</span></p>
+              ) : (
+                <div className="mt-5">
+                  <p className="text-2xl font-bold text-ink/70">Price on request</p>
+                  {perKg != null && <p className="mt-1 text-xs text-ink/55">Mandi average ~{formatPerKg(perKg)}/kg (indicative, not a quote). Final price is confirmed on your order.</p>}
+                </div>
+              )}
               <ul className="mt-5 space-y-3.5 text-[15px] text-ink/85">
                 <li className="flex items-center gap-3"><Scale className="size-5 text-ink/70" /> Available Quantity: <b className="text-[#14732b]">{kg.toLocaleString("en-IN")} kg</b></li>
                 <li className="flex items-center gap-3"><MapPin className="size-5 text-ink/70" /> Location: {l.district}, {l.state}</li>
@@ -121,7 +121,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             </div>
 
             <aside className="lg:sticky lg:top-24 lg:self-start">
-              <BuyBox id={l.id} maxKg={kg} commodity={crop?.slug} />
+              <BuyBox id={l.id} maxKg={kg} commodity={crop?.slug} pricePerKg={l.pricePerKg} />
             </aside>
           </div>
 

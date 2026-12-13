@@ -5,7 +5,8 @@ import { pageInfo } from "@/lib/pagination";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { FARMER_STATUS_PIPELINE } from "@/lib/status";
-import { updateFarmerStatus, deleteFarmer } from "@/app/admin/actions";
+import { updateFarmerStatus, deleteFarmer, setLotPrice } from "@/app/admin/actions";
+import { PriceCell } from "@/components/admin/price-cell";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { StatusSelect } from "@/components/admin/status-select";
 import { AdminSearchFilter } from "@/components/admin/search-filter";
@@ -86,6 +87,7 @@ export default async function AdminFarmersPage({
               <Th>Contact</Th>
               <Th>Commodity</Th>
               <Th>Quantity</Th>
+              <Th>Price ₹/kg</Th>
               <Th>Location</Th>
               <Th>Media</Th>
               <Th>Inspection</Th>
@@ -111,6 +113,9 @@ export default async function AdminFarmersPage({
                 </Td>
                 <Td className="whitespace-nowrap">
                   {f.expectedQuantity} {f.unit}
+                </Td>
+                <Td>
+                  <PriceCell id={f.id} value={f.pricePerKg} action={setLotPrice} />
                 </Td>
                 <Td className="text-xs">
                   {f.village}, {f.district}

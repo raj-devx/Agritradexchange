@@ -119,7 +119,7 @@ export default async function MarketInsightsPage({
   );
 
   return (
-    <div className="bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
+    <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
       <section className="pb-16 pt-10 sm:pt-14">
         <Container className="space-y-6">
           <div>

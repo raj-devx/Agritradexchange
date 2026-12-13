@@ -18,6 +18,7 @@ import {
   FARMER_STATUS_PIPELINE,
   BUYER_STATUSES,
   REQUIREMENT_STATUSES,
+  ORDER_STATUSES,
 } from "@/lib/status";
 import {
   notifyFarmerStatusChange,
@@ -188,4 +189,27 @@ export async function deletePriceEntry(id: string) {
   await prisma.priceEntry.deleteMany({ where: { id } });
   revalidatePath("/admin/prices");
   revalidatePath("/market-insights");
+}
+
+/** Set (or clear, with an empty value) the marketplace asking price per kg for a lot. */
+export async function setLotPrice(id: string, value: string) {
+  await assertAuthed();
+  const trimmed = value.trim();
+  let price: number | null = null;
+  if (trimmed !== "") {
+    price = Number(trimmed);
+    if (!Number.isFinite(price) || price <= 0 || price > 1_000_000) return { ok: false as const, error: "Enter a price between 0 and 10,00,000" };
+  }
+  await prisma.farmerRegistration.update({ where: { id }, data: { pricePerKg: price } });
+  revalidatePath("/admin/farmers");
+  revalidatePath("/marketplace");
+  revalidatePath(`/marketplace/${id}`);
+  return { ok: true as const };
+}
+
+export async function updateOrderStatus(id: string, status: string) {
+  await assertAuthed();
+  if (!ORDER_STATUSES.includes(status as never)) return;
+  await prisma.order.update({ where: { id }, data: { status } });
+  revalidatePath("/admin/orders");
 }

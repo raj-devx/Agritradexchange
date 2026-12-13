@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BadgeCheck, MapPin } from "lucide-react";
 import { CropPhoto } from "@/components/crop-photo";
+import { AddToCartButton } from "@/components/add-to-cart";
 import { FavoriteButton } from "@/components/favorite-button";
 import { toKg } from "@/lib/units";
 import { formatPerKg } from "@/lib/price-match";
@@ -17,30 +18,26 @@ export function MarketplaceCard({ listing: l, perKg }: { listing: Listing; perKg
           <BadgeCheck className="size-3.5" /> Verified Seller
         </span>
       </Link>
-      <div className="flex flex-1 flex-col px-2 pb-1.5 pt-3.5">
+      <div className="flex flex-1 flex-col px-2 pb-1.5 pt-3.5 [&>button]:mt-4">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-display text-base font-bold leading-snug text-ink">{l.cropName}</h3>
           <FavoriteButton id={l.id} className="-mt-0.5 shrink-0 [&_svg]:size-[18px]" />
         </div>
-        <p className="mt-1 text-lg font-extrabold text-leaf">
-          {perKg != null ? (
-            <>
-              {formatPerKg(perKg)} <span className="text-sm font-semibold text-ink/70">/ kg</span>
-            </>
-          ) : (
-            <span className="text-sm font-semibold text-ink/55">Price on request</span>
-          )}
-        </p>
+        {l.pricePerKg != null ? (
+          <p className="mt-1 text-lg font-extrabold text-leaf">
+            {formatPerKg(l.pricePerKg)} <span className="text-sm font-semibold text-ink/70">/ kg</span>
+          </p>
+        ) : (
+          <p className="mt-1 text-sm font-semibold text-ink/60">
+            Price on request
+            {perKg != null && <span className="block text-xs font-normal text-ink/45">Mandi avg ~{formatPerKg(perKg)}/kg</span>}
+          </p>
+        )}
         <p className="mt-1.5 text-sm text-ink/70">{kg.toLocaleString("en-IN")} kg available</p>
         <p className="mt-1.5 flex items-center gap-1.5 text-sm text-ink/70">
           <MapPin className="size-3.5 text-ink/50" /> {l.district}, {l.state}
         </p>
-        <Link
-          href={`/buyers/post-requirement${crop ? `?commodity=${crop.slug}` : ""}`}
-          className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#dff0df] px-3 py-3 text-sm font-bold text-[#14532d] transition-colors hover:bg-[#cfe8cf]"
-        >
-          Request Quote
-        </Link>
+        <AddToCartButton id={l.id} maxKg={kg} className="mt-auto w-full py-3" />
       </div>
     </article>
   );

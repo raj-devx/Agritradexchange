@@ -26,6 +26,7 @@ model FarmerRegistration {
   cropName          String
   expectedQuantity  Float
   unit              String // kg | quintal | tonne
+  pricePerKg        Float? // asking price set by ops for the marketplace; null = price on request
   harvestDate       String?
   approxLocation    String
   preferredLanguage String // Gujarati | Hindi | English
@@ -196,4 +197,37 @@ model PriceEntry {
   @@unique([commodity, market, priceDate])
   @@index([commodity, priceDate])
   @@index([priceDate])
+}
+
+/// A marketplace order request placed from the cart (no online payment in V1; ops confirm and invoice).
+model Order {
+  id              String      @id @default(cuid())
+  orderNo         String      @unique
+  buyerName       String
+  company         String?
+  mobile          String
+  email           String
+  deliveryAddress String
+  notes           String?
+  totalAmount     Float? // null when any line is price-on-request
+  status          String      @default("Placed") // Placed | Confirmed | Dispatched | Delivered | Cancelled
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+
+  @@index([status, createdAt])
+  @@index([mobile])
+}
+
+model OrderItem {
+  id         String  @id @default(cuid())
+  orderId    String
+  order      Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  lotId      String? // FarmerRegistration id (kept as a plain reference so lots can be deleted)
+  cropName   String
+  location   String
+  quantityKg Float
+  pricePerKg Float? // snapshot at order time
+
+  @@index([orderId])
+  @@index([lotId])
 }

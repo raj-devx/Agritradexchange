@@ -60,7 +60,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
   const listings = rows.map(toListing);
 
   return (
-    <div className="bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
+    <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
       <section className="pb-16 pt-10 sm:pt-14">
         <Container>
           <h1 className="text-4xl font-extrabold text-ink sm:text-5xl">Marketplace</h1>
@@ -103,7 +103,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
               </div>
             </div>
           ) : (
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
               {listings.map((l) => <MarketplaceCard key={l.id} listing={l} perKg={pricePerKg(l.cropName, prices)} />)}
             </div>
           )}

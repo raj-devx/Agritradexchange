@@ -12,6 +12,7 @@ import { Container } from "@/components/container";
 import { Logo } from "@/components/logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { HeaderSearch } from "@/components/header-search";
+import { CartLink } from "@/components/cart-link";
 import { useSiteT } from "@/lib/use-t";
 import { useLang } from "@/components/language-provider";
 import { cn } from "@/lib/cn";
@@ -120,6 +121,7 @@ export function SiteHeader() {
               <Search className="size-5" />
             </button>
           )}
+          <CartLink />
           <Link href="/market-insights" aria-label="Market alerts" className="rounded-full p-2 text-ink/70 hover:bg-leaf/10 hover:text-leaf">
             <Bell className="size-5" />
           </Link>
@@ -131,15 +133,18 @@ export function SiteHeader() {
           </Link>
         </div>
 
+        <div className="flex items-center gap-1 lg:hidden">
+        <CartLink />
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-10 items-center justify-center rounded-lg border border-black/10 text-brand lg:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-lg border border-black/10 text-brand"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
+        </div>
       </Container>
 
       <AnimatePresence>
