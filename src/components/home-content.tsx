@@ -26,7 +26,7 @@ import { Reveal } from "@/components/reveal";
 import { CATEGORIES } from "@/lib/commodities";
 import { CountUp } from "@/components/count-up";
 import { LiveTicker } from "@/components/live-prices";
-import { HeroV2, QuickActions, FeaturedCategories, PromoBanner, WhyChoose } from "@/components/home-v2";
+import { HeroV2, QuickActions, FeaturedCategories, PromoBanner, WhyChoose, CtaBand } from "@/components/home-v2";
 import { Aurora } from "@/components/aurora";
 import { HeroScape } from "@/components/hero-scape";
 import { SplitText } from "@/components/split-text";
@@ -99,6 +99,8 @@ export function HomeContent() {
       <FeaturedCategories />
       <PromoBanner />
       <WhyChoose />
+      <LiveTicker />
+      <CtaBand />
     </>
   );
 }

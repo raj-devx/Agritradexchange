@@ -73,6 +73,14 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [searching, setSearching] = useState(false);
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const overHero = pathname === "/";
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -94,7 +102,13 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-white/95 backdrop-blur-xl">
+    <header
+      className={cn(
+        "z-50 border-b backdrop-blur-xl transition-colors duration-300",
+        overHero ? "fixed inset-x-0 top-0" : "sticky top-0",
+        overHero && !scrolled ? "border-white/30 bg-white/70" : "border-black/[0.06] bg-white/95 shadow-sm",
+      )}
+    >
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
           <Leaf className="size-8 fill-leaf text-leaf" />
