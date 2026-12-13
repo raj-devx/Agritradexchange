@@ -23,10 +23,7 @@ import {
 import { Container } from "@/components/container";
 import { ButtonLink } from "@/components/ui/button";
 import { ProductArt } from "@/components/produce-art";
-import { HeroBackdrop } from "@/components/hero-backdrop";
 
-const MASK = "linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%)";
-const MASK_STYLE = { WebkitMaskImage: MASK, maskImage: MASK, WebkitMaskComposite: "source-in", maskComposite: "intersect" } as React.CSSProperties;
 
 const FEATURES = [
   { icon: Sprout, title: "Better Prices", text: "Direct market access" },
@@ -37,20 +34,27 @@ const FEATURES = [
 
 export function HeroV2() {
   return (
-    <section translate="no" className="relative overflow-hidden bg-[#0d3a1d] text-white">
-      {/* photographic backdrop: soft-focus field, warm sunrise glow, legibility scrim */}
-      <HeroBackdrop />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_18%_8%,rgba(255,214,120,0.55),transparent_70%)]" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#0b3419]/85 via-[#0b3419]/35 to-transparent" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b3419]/70 to-transparent" />
+    <section translate="no" className="relative overflow-hidden bg-[#1f4d22] text-white">
+      {/* the hero photograph: farmer in his field at sunrise (text/cards are live HTML on top) */}
+      <Image
+        src="/img/hero-farm-v4.jpg"
+        alt="Smiling farmer standing in a green crop field at sunrise"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[52%_40%] lg:object-[60%_40%]"
+      />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#06240f]/75 via-[#06240f]/30 to-transparent lg:via-[#06240f]/20" />
+      <div aria-hidden className="absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-[#06240f]/45 to-transparent lg:block" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/35 to-transparent" />
 
-      <Container className="relative grid items-end gap-6 pt-28 lg:min-h-[44rem] lg:grid-cols-[1.1fr_0.9fr_0.8fr] lg:pt-32">
+      <Container className="relative grid items-end gap-6 pt-28 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:pt-32">
         <div className="relative z-[1] pb-28 lg:pb-40">
-          <p className="text-xl font-semibold tracking-tight text-white/95 drop-shadow sm:text-2xl">AgriTradeXchange</p>
-          <h1 className="mt-3 text-[2.9rem] font-black leading-[1.02] tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] sm:text-6xl lg:text-[4.3rem]">
+          <p className="text-xl font-semibold tracking-tight text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] sm:text-2xl">AgriTradeXchange</p>
+          <h1 className="mt-3 text-[2.9rem] font-black leading-[1.02] tracking-tight text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.5)] sm:text-6xl lg:text-[4.3rem]">
             The Smart Agricultural Trade Platform
           </h1>
-          <p translate="no" className="mt-6 max-w-md text-base leading-relaxed text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] sm:text-lg">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.55)] sm:text-lg">
             Connect farmers, buyers, and agri-businesses. Trade produce, get better prices, access services, and grow
             together.
           </p>
@@ -69,45 +73,22 @@ export function HeroV2() {
           </div>
         </div>
 
-        <div className="relative hidden self-end lg:block">
-          <Image
-            src="/img/farmer.jpg"
-            alt="Smiling farmer standing in a green crop field"
-            width={606}
-            height={1152}
-            priority
-            sizes="(min-width:1024px) 34vw, 0px"
-            style={MASK_STYLE}
-            className="relative mx-auto h-[36rem] w-auto object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)] xl:h-[41rem]"
-          />
-        </div>
-
-        <ul className="relative z-[1] hidden gap-3.5 pb-28 sm:grid sm:grid-cols-2 lg:grid-cols-1 lg:pb-40">
+        <ul className="relative z-[1] hidden gap-3.5 pb-28 sm:grid sm:grid-cols-2 lg:ml-auto lg:w-[24rem] lg:grid-cols-1 lg:pb-40">
           {FEATURES.map((f) => (
             <li
               key={f.title}
-              className="flex items-center gap-4 rounded-2xl border border-white/30 bg-white/[0.14] p-4 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+              className="flex items-center gap-4 rounded-2xl border border-white/35 bg-white/[0.16] p-4 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3)] backdrop-blur-xl"
             >
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3dbd62] to-[#168a3b] text-white shadow-inner ring-1 ring-white/30">
                 <f.icon className="size-6" />
               </span>
               <span>
                 <span className="block text-base font-bold">{f.title}</span>
-                <span className="block text-sm text-white/85">{f.text}</span>
+                <span className="block text-sm text-white/90">{f.text}</span>
               </span>
             </li>
           ))}
         </ul>
-
-        <Image
-          src="/img/farmer.jpg"
-          alt=""
-          width={606}
-          height={1152}
-          aria-hidden
-          className="pointer-events-none absolute -bottom-2 right-[-32%] h-[72%] w-auto opacity-60 lg:hidden"
-          style={MASK_STYLE}
-        />
       </Container>
     </section>
   );
