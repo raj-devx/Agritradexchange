@@ -6,7 +6,6 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { prisma } from "@/lib/prisma";
-import { CATEGORIES } from "@/lib/commodities";
 import { cropSlug } from "@/lib/crop-index";
 import { photoFor } from "@/lib/photos";
 import { getPriceSummaries, formatInr } from "@/lib/prices";
@@ -28,6 +27,7 @@ function SectionHead({ title, sub, href, cta = "See all" }: { title: string; sub
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
+        <span className="mb-2 block h-1 w-10 rounded-full bg-gold" />
         <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{title}</h2>
         {sub && <p className="mt-1 text-sm text-ink/60 sm:text-base">{sub}</p>}
       </div>
@@ -43,21 +43,13 @@ function SectionHead({ title, sub, href, cta = "See all" }: { title: string; sub
 /* ---------- Live (DB) sections, streamed ---------- */
 async function LiveSections() {
   await connection();
-  const [prices, rows, lotCount, states] = await Promise.all([
+  const [prices, rows] = await Promise.all([
     getPriceSummaries().catch(() => []),
     prisma.farmerRegistration.findMany({ where: { status: { in: [...MARKETPLACE_STATUSES] } }, select: LISTING_SELECT, orderBy: { createdAt: "desc" }, take: 8 }).catch(() => []),
-    prisma.farmerRegistration.count({ where: { status: { in: [...MARKETPLACE_STATUSES] } } }).catch(() => 0),
-    prisma.farmerRegistration.groupBy({ by: ["state"], where: { status: { in: [...MARKETPLACE_STATUSES] } } }).catch(() => []),
   ]);
   const listings = rows.map(toListing);
   const top = prices.slice(0, 8);
   const markets = prices.reduce((m, p) => Math.max(m, p.markets), 0);
-  const stats = [
-    { n: lotCount, l: "Lots listed now" },
-    { n: states.length, l: "States supplying" },
-    { n: prices.length, l: "Commodities with live prices" },
-    { n: CATEGORIES.reduce((a, c) => a + c.crops.length, 0), l: "Crops you can source" },
-  ];
   return (
     <>
       {top.length > 0 && (
@@ -97,16 +89,6 @@ async function LiveSections() {
         </section>
       )}
 
-      <section className="bg-gradient-to-br from-[#0d3a1d] to-[#1b6b36] py-10 text-white">
-        <Container className="grid grid-cols-2 gap-6 text-center md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.l}>
-              <p className="text-4xl font-black tracking-tight">{s.n.toLocaleString("en-IN")}</p>
-              <p className="mt-1 text-sm text-white/80">{s.l}</p>
-            </div>
-          ))}
-        </Container>
-      </section>
     </>
   );
 }
@@ -202,7 +184,7 @@ function Trending() {
 
 export function HomeMarket() {
   return (
-    <>
+    <div className="bg-cream/70">
       <HeroV2 />
       <QuickActions />
       <section className="pt-8">
@@ -222,6 +204,6 @@ export function HomeMarket() {
       <HomeBlog />
       <HomeFaq />
       <CtaBand />
-    </>
+    </div>
   );
 }

@@ -160,6 +160,7 @@ export function FeaturedCategories() {
       <Container>
         <div className="flex items-end justify-between gap-4">
           <div>
+            <span className="mb-2 block h-1 w-10 rounded-full bg-gold" />
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">Featured Categories</h2>
             <p className="mt-1 text-sm text-ink/60">Browse top agricultural products</p>
           </div>
@@ -251,7 +252,8 @@ export function WhyChoose() {
   return (
     <section className="pb-16">
       <Container>
-        <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">Why Choose AgriTradeXchange?</h2>
+        <span className="mb-2 block h-1 w-10 rounded-full bg-gold" />
+            <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">Why Choose AgriTradeXchange?</h2>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w) => (
             <li key={w.title} className="flex items-start gap-4">
