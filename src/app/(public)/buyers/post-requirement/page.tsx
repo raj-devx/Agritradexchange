@@ -14,9 +14,10 @@ export const metadata: Metadata = {
 export default async function PostRequirementPage({
   searchParams,
 }: {
-  searchParams: Promise<{ commodity?: string }>;
+  searchParams: Promise<{ commodity?: string; qty?: string }>;
 }) {
-  const { commodity } = await searchParams;
+  const { commodity, qty } = await searchParams;
+  const qtyKg = Number(qty);
   const crop = commodity ? getCrop(commodity) : undefined;
   return (
     <>
@@ -29,7 +30,7 @@ export default async function PostRequirementPage({
         <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top,#000_30%,transparent_80%)]" />
         <Container className="relative max-w-3xl">
           <div className="gborder animate-fade-up rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-lift)] sm:p-10" style={{ animationDelay: "200ms" }}>
-            <BuyerRequirementForm defaultCommodity={crop?.en} />
+            <BuyerRequirementForm defaultCommodity={crop?.en} defaultQuantityKg={Number.isFinite(qtyKg) && qtyKg > 0 && qtyKg <= 1_000_000 ? qtyKg : undefined} />
           </div>
         </Container>
       </section>

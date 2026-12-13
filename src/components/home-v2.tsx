@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { ButtonLink } from "@/components/ui/button";
+import { ProductArt } from "@/components/produce-art";
 
 const MASK = "radial-gradient(ellipse 52% 52% at 50% 52%, #000 62%, transparent 100%)";
 
@@ -45,7 +46,7 @@ export function HeroV2() {
       />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-brand via-brand/75 to-brand/40" />
       <Container className="relative grid items-end gap-6 pt-14 lg:grid-cols-[1.15fr_0.8fr_0.85fr] lg:pt-16">
-        <div className="pb-24 lg:pb-32">
+        <div className="relative z-[1] pb-28 lg:pb-32">
           <p className="text-xl font-semibold text-white/90 sm:text-2xl">AgriTradeXchange v2.0</p>
           <h1 className="mt-3 text-[2.5rem] leading-[1.05] text-white sm:text-5xl lg:text-[3.4rem]">
             The Smart Agricultural Trade Platform
@@ -69,6 +70,15 @@ export function HeroV2() {
           </div>
         </div>
 
+        <Image
+          src="/img/farmer.jpg"
+          alt=""
+          width={606}
+          height={1152}
+          aria-hidden
+          className="pointer-events-none absolute -bottom-2 right-[-32%] h-[72%] w-auto opacity-60 lg:hidden"
+          style={{ WebkitMaskImage: MASK, maskImage: MASK }}
+        />
         <div className="relative hidden self-end lg:block">
           <Image
             src="/img/farmer.jpg"
@@ -82,7 +92,7 @@ export function HeroV2() {
           />
         </div>
 
-        <ul className="grid gap-3 pb-24 sm:grid-cols-2 lg:grid-cols-1 lg:pb-32">
+        <ul className="hidden gap-3 pb-24 sm:grid sm:grid-cols-2 lg:grid-cols-1 lg:pb-32">
           {FEATURES.map((f) => (
             <li
               key={f.title}
@@ -115,12 +125,12 @@ export function QuickActions() {
   return (
     <section className="relative z-10 -mt-16 sm:-mt-20">
       <Container>
-        <div className="grid grid-cols-2 divide-black/5 rounded-2xl bg-white p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)] ring-1 ring-black/5 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x">
+        <div className="grid grid-cols-3 divide-black/5 rounded-2xl bg-white p-1.5 sm:p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)] ring-1 ring-black/5 lg:grid-cols-5 lg:divide-x">
           {ACTIONS.map((a) => (
             <Link
               key={a.title}
               href={a.href}
-              className="group flex flex-col items-center rounded-xl px-3 py-5 text-center transition-colors hover:bg-leaf/5"
+              className="group flex flex-col items-center rounded-xl px-1.5 py-4 text-center sm:px-3 sm:py-5 transition-colors hover:bg-leaf/5"
             >
               <span className="flex size-11 items-center justify-center rounded-full bg-leaf/10 text-leaf transition-transform group-hover:-translate-y-0.5">
                 <a.icon className="size-5" />
@@ -136,12 +146,12 @@ export function QuickActions() {
 }
 
 const CATS = [
-  { name: "Grains", sub: "Rice, Wheat, Maize", img: "grains", href: "/commodities/category/grains" },
-  { name: "Fruits", sub: "Mango, Apple, Banana", img: "fruits", href: "/commodities" },
-  { name: "Vegetables", sub: "Onion, Tomato, Potato", img: "vegetables", href: "/commodities" },
-  { name: "Pulses", sub: "Lentil, Chickpea, Moong", img: "pulses", href: "/commodities/category/pulses" },
-  { name: "Spices", sub: "Turmeric, Chilli, Cumin", img: "spices", href: "/commodities/category/spices" },
-  { name: "Cash Crops", sub: "Cotton, Sugarcane, Jute", img: "cash-crops", href: "/commodities/category/commercial" },
+  { name: "Grains", sub: "Rice, Wheat, Maize", art: { name: "Wheat", slug: "wheat", cat: "grains" }, href: "/commodities/category/grains" },
+  { name: "Fruits", sub: "Mango, Apple, Banana", art: { name: "Mango", slug: "mango", cat: "" }, href: "/commodities" },
+  { name: "Vegetables", sub: "Onion, Tomato, Potato", art: { name: "Tomato", slug: "tomato", cat: "" }, href: "/commodities" },
+  { name: "Pulses", sub: "Lentil, Chickpea, Moong", art: { name: "Moong", slug: "moong", cat: "pulses" }, href: "/commodities/category/pulses" },
+  { name: "Spices", sub: "Turmeric, Chilli, Cumin", art: { name: "Turmeric", slug: "turmeric", cat: "spices" }, href: "/commodities/category/spices" },
+  { name: "Cash Crops", sub: "Cotton, Sugarcane, Jute", art: { name: "Raw Cotton", slug: "raw-cotton", cat: "fiber" }, href: "/commodities/category/commercial" },
 ];
 
 export function FeaturedCategories() {
@@ -162,16 +172,10 @@ export function FeaturedCategories() {
             <Link
               key={c.name}
               href={c.href}
-              className="group overflow-hidden rounded-xl bg-white shadow-[var(--shadow-soft)] ring-1 ring-black/5 transition-all hover:-translate-y-1 hover:shadow-lg"
+              className="group overflow-hidden rounded-xl bg-white shadow-[0_6px_20px_-10px_rgba(20,60,30,0.35)] ring-1 ring-black/5 transition-all hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative aspect-[16/9] overflow-hidden">
-                <Image
-                  src={`/img/cat-${c.img}.jpg`}
-                  alt={`${c.name} category`}
-                  fill
-                  sizes="(min-width:1024px) 16vw, 45vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                <ProductArt name={c.art.name} slug={c.art.slug} categoryKey={c.art.cat} className="absolute inset-0 size-full transition-transform duration-500 group-hover:scale-105" />
               </div>
               <div className="p-3">
                 <p className="font-semibold text-ink">{c.name}</p>
@@ -196,21 +200,21 @@ export function PromoBanner() {
   return (
     <section className="pb-14">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#14532d] via-[#1b6b3a] to-[#2f8f4e] p-6 text-white shadow-xl sm:p-10">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0f4a25] via-[#1d6b34] to-[#4aa355] p-6 text-white shadow-xl sm:p-10">
           <div aria-hidden className="absolute -right-10 -top-16 size-72 rounded-full bg-white/10 blur-3xl" />
-          <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_0.6fr]">
+          <div className="relative grid items-center gap-6 lg:grid-cols-[1.55fr_1fr]">
             <div>
               <span className="inline-block rounded-md bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur">
                 New in v2.0
               </span>
               <h2 className="mt-4 text-2xl text-white sm:text-3xl lg:text-4xl">More Powerful Tools for Farmers &amp; Buyers</h2>
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="mt-6 grid gap-x-4 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
                 {TOOLS.map((t) => (
                   <li key={t.title} className="flex items-start gap-3">
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/15">
                       <t.icon className="size-5" />
                     </span>
-                    <span className="text-sm">
+                    <span className="text-[13px] leading-snug">
                       <span className="block font-semibold">{t.title}</span>
                       <span className="block text-white/75">{t.text}</span>
                     </span>
@@ -218,24 +222,15 @@ export function PromoBanner() {
                 ))}
               </ul>
             </div>
-            <div className="relative hidden lg:block">
-              <div className="rounded-xl border-4 border-white/25 bg-white p-2 shadow-2xl">
-                <Image
-                  src="/img/farmer.jpg"
-                  alt="Preview of the AgriTradeXchange app"
-                  width={400}
-                  height={260}
-                  className="h-44 w-full rounded-md object-cover object-top"
-                />
+            <div className="relative hidden h-52 lg:block" aria-hidden>
+              <div className="absolute bottom-0 left-0 w-[17rem] xl:w-[19rem]">
+                <div className="overflow-hidden rounded-t-lg border-[5px] border-b-0 border-[#1c2a22] bg-[#1c2a22] shadow-2xl">
+                  <Image src="/img/preview-desktop.jpg" alt="" width={760} height={440} className="block w-full" />
+                </div>
+                <div className="mx-[-5%] h-2 rounded-b-xl bg-gradient-to-b from-[#c9d1cb] to-[#8e9a92] shadow-lg" />
               </div>
-              <div className="absolute -bottom-6 -right-2 w-20 rounded-xl border-4 border-white/25 bg-white p-1 shadow-2xl">
-                <Image
-                  src="/img/cat-fruits.jpg"
-                  alt=""
-                  width={120}
-                  height={160}
-                  className="h-24 w-full rounded-md object-cover"
-                />
+              <div className="absolute -bottom-3 right-0 w-24 overflow-hidden rounded-2xl border-[4px] border-[#1c2a22] bg-[#1c2a22] shadow-2xl xl:right-2">
+                <Image src="/img/preview-mobile.jpg" alt="" width={300} height={640} className="block w-full" />
               </div>
             </div>
           </div>

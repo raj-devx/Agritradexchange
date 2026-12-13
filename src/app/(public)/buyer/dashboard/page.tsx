@@ -1,157 +1,132 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Building2, Package, MapPin, Calendar, LogOut, FileText } from "lucide-react";
+import { LayoutDashboard, ClipboardList, Store, LineChart as LineIcon, LifeBuoy, Building2, FileText, Package, MapPin, Calendar, CheckCircle2, FileCheck2, Hourglass } from "lucide-react";
 import { getSession } from "@/lib/user-auth";
 import { prisma } from "@/lib/prisma";
-import { Container } from "@/components/container";
-import { Aurora } from "@/components/aurora";
-import { SpotlightCard } from "@/components/spotlight-card";
-import { Reveal } from "@/components/reveal";
+import { LineChart } from "@/components/line-chart";
+import { DashboardShell, Panel, StatCard, StatusPill, monthlySeries } from "@/components/dashboard/shell";
 import { buyerLogout } from "@/app/(public)/buyer/actions";
+import { toKg } from "@/lib/units";
 
 export const metadata: Metadata = { title: "Buyer Dashboard" };
 export const instant = false;
 
-const REQ_COLORS: Record<string, string> = {
-  Submitted: "bg-blue-50 text-blue-700",
-  "Under review": "bg-purple-50 text-purple-700",
-  "Matching supply": "bg-amber-50 text-amber-700",
-  "Quotation shared": "bg-gold/15 text-gold-600",
-  "Order confirmed": "bg-green-50 text-green-700",
-  Closed: "bg-gray-100 text-gray-500",
-};
+const tone = (s: string) => (s === "Order confirmed" ? "done" : s === "Closed" ? "muted" : s === "Submitted" ? "pending" : "info") as "done" | "muted" | "pending" | "info";
 
 export default async function BuyerDashboardPage() {
   const session = await getSession("buyer");
   if (!session) redirect("/buyer/login");
 
   const [registration, requirements] = await Promise.all([
-    prisma.buyerRegistration.findFirst({
-      where: { mobile: session.mobile },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.buyerRequirement.findMany({
-      where: { mobile: session.mobile },
-      orderBy: { createdAt: "desc" },
-    }),
+    prisma.buyerRegistration.findFirst({ where: { mobile: session.mobile }, orderBy: { createdAt: "desc" } }),
+    prisma.buyerRequirement.findMany({ where: { mobile: session.mobile }, orderBy: { createdAt: "desc" } }),
   ]);
 
+  const open = requirements.filter((r) => r.status !== "Closed" && r.status !== "Order confirmed").length;
+  const confirmed = requirements.filter((r) => r.status === "Order confirmed").length;
+  const quoted = requirements.filter((r) => r.status === "Quotation shared").length;
+  const series = monthlySeries(requirements, (r) => r.createdAt, (r) => toKg(r.requiredQuantity, r.unit) / 1000);
+  const recent = requirements.slice(0, 4);
+
   return (
-    <>
-    <section className="grain relative overflow-hidden bg-brand text-cream">
-      <Aurora />
-      <Container className="relative z-[1] max-w-3xl py-12 pb-16">
-        <div className="flex items-center justify-between gap-3">
-          <div className="animate-fade-up">
-            <h1 className="text-3xl text-white sm:text-4xl">Buyer Dashboard</h1>
-            <p className="mt-2 text-sm text-cream/70">Mobile: +91 {session.mobile}</p>
-          </div>
-          <form action={buyerLogout}>
-            <button className="glass flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium text-cream/90 transition-all hover:bg-red-500/20 hover:text-white active:scale-95">
-              <LogOut className="size-3.5" /> Logout
-            </button>
-          </form>
-        </div>
-      </Container>
-    </section>
-    <section className="relative bg-cream pb-16">
-      <Container className="relative -mt-8 max-w-3xl">
-        {registration && (
-          <SpotlightCard spot="rgba(226,162,51,0.18)" className="gborder animate-fade-up rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2">
-                <Building2 className="size-5 text-brand" />
-                <h3 className="font-display text-lg font-bold text-ink">{registration.companyName}</h3>
+    <DashboardShell
+      title="Buyer Dashboard"
+      subtitle={`Welcome back${registration ? `, ${registration.contactPerson.split(" ")[0]}` : ""}! · +91 ${session.mobile}`}
+      action={{ label: "+ Post Requirement", href: "/buyers/post-requirement" }}
+      logout={buyerLogout}
+      nav={[
+        { label: "Dashboard", href: "#top", icon: LayoutDashboard },
+        { label: "My Requirements", href: "#requirements", icon: ClipboardList },
+        { label: "Marketplace", href: "/marketplace", icon: Store },
+        { label: "Market Prices", href: "/market-insights", icon: LineIcon },
+        { label: "Support", href: "/contact", icon: LifeBuoy },
+      ]}
+    >
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <StatCard icon={ClipboardList} tone="green" value={String(requirements.length)} label="Total Requirements" />
+        <StatCard icon={Hourglass} tone="blue" value={String(open)} label="Open Requirements" />
+        <StatCard icon={FileCheck2} tone="amber" value={String(quoted)} label="Quotations Shared" />
+        <StatCard icon={CheckCircle2} tone="yellow" value={String(confirmed)} label="Orders Confirmed" />
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+        <Panel title="Requirements Overview">
+          <p className="-mt-3 mb-2 text-xs text-ink/55">Quantity requested per month (tonne)</p>
+          <LineChart points={series.map((b) => ({ label: b.label, value: b.value }))} format={(n) => `${n.toFixed(1)} t`} title="Quantity requested" />
+        </Panel>
+        <Panel title="Recent Requirements" action={{ label: "View All", href: "#requirements" }}>
+          {recent.length === 0 ? (
+            <p className="text-sm text-ink/60">Nothing yet.</p>
+          ) : (
+            <ul className="divide-y divide-black/5">
+              {recent.map((r) => (
+                <li key={r.id} className="flex items-center justify-between gap-3 py-3.5 text-sm">
+                  <span className="font-medium text-ink">{r.commodity} – {r.requiredQuantity} {r.unit}</span>
+                  <StatusPill tone={tone(r.status)}>{r.status}</StatusPill>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
+
+      {registration && (
+        <Panel title="Company">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-[#dff0df] text-[#14732b]"><Building2 className="size-5" /></span>
+              <div>
+                <p className="font-bold text-ink">{registration.companyName}</p>
+                <p className="text-sm text-ink/65">{registration.companyType} · {registration.buyerNo}</p>
               </div>
-              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${registration.status === "Verified" ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"}`}>
-                <span className="size-1.5 rounded-full bg-current" />
-                {registration.status}
-              </span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-sm text-ink/60">
-              <span>{registration.companyType} &middot; {registration.buyerNo}</span>
-              <a
-                href={`/api/receipt/buyer/${registration.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline inline-flex items-center gap-1.5 pb-0.5 text-xs font-semibold text-leaf"
-              >
+            <div className="flex items-center gap-3">
+              <StatusPill tone={registration.status === "Verified" ? "done" : "pending"}>{registration.status}</StatusPill>
+              <a href={`/api/receipt/buyer/${registration.id}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#14732b] hover:underline">
                 <FileText className="size-3.5" /> Receipt
               </a>
             </div>
-          </SpotlightCard>
-        )}
-
-        <div className="mt-8">
-          <div className="flex items-center justify-between">
-            <h2 className="ornament font-display text-lg font-bold text-brand">My Requirements</h2>
-            <a href="/buyers/post-requirement" className="btn-shine rounded-xl bg-gradient-to-b from-brand-500 to-brand px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(70,45,20,0.55)]">
-              + Post Requirement
-            </a>
           </div>
+        </Panel>
+      )}
 
-          {requirements.length === 0 ? (
-            <div className="gborder animate-fade-up mt-6 rounded-3xl bg-white p-12 text-center shadow-[var(--shadow-soft)]">
-              <Package className="mx-auto size-10 text-brand/40" />
-              <p className="mt-3 font-medium text-ink/70">No requirements posted yet</p>
-              <p className="mt-1 text-sm text-ink/50">
-                <a href="/buyers/post-requirement" className="font-medium text-brand underline">Post a requirement</a> to start sourcing.
-              </p>
-            </div>
-          ) : (
-            <Reveal className="mt-4 space-y-4">
-              {requirements.map((r) => (
-                <SpotlightCard key={r.id} spot="rgba(104,140,58,0.1)" className="gborder rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-mono text-ink/40">{r.requirementNo}</p>
-                      <h3 className="mt-1 font-display text-lg font-bold text-brand">{r.commodity}</h3>
-                    </div>
-                    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${REQ_COLORS[r.status] ?? "bg-gray-100 text-gray-700"}`}>
-                      <span className="size-1.5 rounded-full bg-current" />
-                      {r.status}
-                    </span>
+      <Panel title="My Requirements" id="requirements">
+        {requirements.length === 0 ? (
+          <div className="py-8 text-center">
+            <Package className="mx-auto size-10 text-leaf/40" />
+            <p className="mt-3 font-medium text-ink/70">No requirements posted yet</p>
+            <p className="mt-1 text-sm text-ink/60"><Link href="/buyers/post-requirement" className="font-semibold text-leaf underline">Post a requirement</Link> to start sourcing.</p>
+          </div>
+        ) : (
+          <ul className="space-y-4">
+            {requirements.map((r) => (
+              <li key={r.id} className="rounded-xl border border-black/10 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-xs text-ink/50">{r.requirementNo}</p>
+                    <h3 className="mt-0.5 text-lg font-bold text-ink">{r.commodity}</h3>
                   </div>
-                  <div className="mt-3 grid grid-cols-2 gap-3 text-sm text-ink/70 sm:grid-cols-3">
-                    <div className="flex items-center gap-1.5">
-                      <Package className="size-3.5 text-ink/40" />
-                      {r.requiredQuantity} {r.unit} &middot; {r.grade}
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="size-3.5 text-ink/40" />
-                      {r.deliveryLocation}
-                    </div>
-                    {r.deliveryDeadline && (
-                      <div className="flex items-center gap-1.5">
-                        <Calendar className="size-3.5 text-ink/40" />
-                        {r.deliveryDeadline}
-                      </div>
-                    )}
-                  </div>
-                  <div className="mt-3 border-t border-black/5 pt-3">
-                    <a
-                      href={`/api/receipt/requirement/${r.id}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline inline-flex items-center gap-1.5 pb-0.5 text-xs font-semibold text-leaf"
-                    >
-                      <FileText className="size-3.5" /> Download Receipt
-                    </a>
-                  </div>
-                </SpotlightCard>
-              ))}
-            </Reveal>
-          )}
-        </div>
-
+                  <StatusPill tone={tone(r.status)}>{r.status}</StatusPill>
+                </div>
+                <div className="mt-3 grid gap-2 text-sm text-ink/75 sm:grid-cols-3">
+                  <span className="flex items-center gap-1.5"><Package className="size-4 text-ink/50" /> {r.requiredQuantity} {r.unit} · {r.grade}</span>
+                  <span className="flex items-center gap-1.5"><MapPin className="size-4 text-ink/50" /> {r.deliveryLocation}</span>
+                  {r.deliveryDeadline && <span className="flex items-center gap-1.5"><Calendar className="size-4 text-ink/50" /> {r.deliveryDeadline}</span>}
+                </div>
+                <a href={`/api/receipt/requirement/${r.id}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#14732b] hover:underline">
+                  <FileText className="size-3.5" /> Download Receipt
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         {!registration && (
-          <p className="mt-6 text-center text-sm text-ink/50">
-            Haven&apos;t registered yet?{" "}
-            <a href="/register/buyer" className="font-medium text-brand underline">Register as a buyer</a>
+          <p className="mt-6 text-center text-sm text-ink/55">
+            Haven&apos;t registered yet? <Link href="/register/buyer" className="font-semibold text-leaf underline">Register as a buyer</Link>
           </p>
         )}
-      </Container>
-    </section>
-    </>
+      </Panel>
+    </DashboardShell>
   );
 }

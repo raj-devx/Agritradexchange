@@ -1,41 +1,46 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CalendarDays, MapPin } from "lucide-react";
+import { BadgeCheck, MapPin } from "lucide-react";
 import { CropPhoto } from "@/components/crop-photo";
-import { formatQty } from "@/lib/units";
+import { FavoriteButton } from "@/components/favorite-button";
+import { toKg } from "@/lib/units";
+import { formatPerKg } from "@/lib/price-match";
 import { matchCrop, type Listing } from "@/lib/marketplace";
-import { categoryLabel } from "@/lib/commodities";
 
-export function MarketplaceCard({ listing: l }: { listing: Listing }) {
+export function MarketplaceCard({ listing: l, perKg }: { listing: Listing; perKg?: number | null }) {
   const crop = matchCrop(l.cropName, l.cropCategory);
+  const kg = Math.round(toKg(l.quantity, l.unit));
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
-      <Link href={`/marketplace/${l.id}`} className="relative block">
-        <CropPhoto slug={crop?.slug} categoryKey={l.cropCategory} cropName={l.cropName} className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70 shadow-sm">
-          {categoryLabel(l.cropCategory)}
+    <article className="group flex flex-col rounded-2xl bg-white p-2.5 shadow-[0_6px_24px_-10px_rgba(20,60,30,0.3)] ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_34px_-12px_rgba(20,60,30,0.4)]">
+      <Link href={`/marketplace/${l.id}`} className="relative block overflow-hidden rounded-xl">
+        <CropPhoto slug={crop?.slug} categoryKey={l.cropCategory} cropName={l.cropName} className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-105" />
+        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-leaf-600 shadow-sm backdrop-blur">
+          <BadgeCheck className="size-3.5" /> Verified Seller
         </span>
-        {l.grade && (
-          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-leaf px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-sm">
-            <BadgeCheck className="size-3.5" /> {l.grade}
-          </span>
-        )}
       </Link>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-display text-lg font-bold text-brand">{l.cropName}</h3>
-        <p className="mt-0.5 text-sm font-semibold text-ink">{formatQty(l.quantity, l.unit)} <span className="font-normal text-ink/50">available</span></p>
-        <ul className="mt-3 space-y-1.5 text-xs text-ink/60">
-          <li className="flex items-center gap-1.5"><MapPin className="size-3.5 text-ink/40" /> {l.district}, {l.state}</li>
-          {l.harvestDate && <li className="flex items-center gap-1.5"><CalendarDays className="size-3.5 text-ink/40" /> Harvest: {l.harvestDate}</li>}
-          {l.moisture && <li className="text-ink/60">Moisture: {l.moisture}</li>}
-        </ul>
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
-          <Link href={`/marketplace/${l.id}`} className="inline-flex items-center justify-center gap-1 rounded-lg border border-leaf px-3 py-2 text-sm font-semibold text-leaf transition-colors hover:bg-leaf/5">
-            Details
-          </Link>
-          <Link href={`/buyers/post-requirement${crop ? `?commodity=${crop.slug}` : ""}`} className="inline-flex items-center justify-center gap-1 rounded-lg bg-leaf px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-leaf-600">
-            Request quote <ArrowRight className="size-3.5" />
-          </Link>
+      <div className="flex flex-1 flex-col px-2 pb-1.5 pt-3.5">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-display text-base font-bold leading-snug text-ink">{l.cropName}</h3>
+          <FavoriteButton id={l.id} className="-mt-0.5 shrink-0 [&_svg]:size-[18px]" />
         </div>
+        <p className="mt-1 text-lg font-extrabold text-leaf">
+          {perKg != null ? (
+            <>
+              {formatPerKg(perKg)} <span className="text-sm font-semibold text-ink/70">/ kg</span>
+            </>
+          ) : (
+            <span className="text-sm font-semibold text-ink/55">Price on request</span>
+          )}
+        </p>
+        <p className="mt-1.5 text-sm text-ink/70">{kg.toLocaleString("en-IN")} kg available</p>
+        <p className="mt-1.5 flex items-center gap-1.5 text-sm text-ink/70">
+          <MapPin className="size-3.5 text-ink/50" /> {l.district}, {l.state}
+        </p>
+        <Link
+          href={`/buyers/post-requirement${crop ? `?commodity=${crop.slug}` : ""}`}
+          className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#dff0df] px-3 py-3 text-sm font-bold text-[#14532d] transition-colors hover:bg-[#cfe8cf]"
+        >
+          Request Quote
+        </Link>
       </div>
     </article>
   );

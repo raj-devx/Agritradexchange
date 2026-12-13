@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/page-header";
 import { Container } from "@/components/container";
+import { MarketFilters } from "@/components/market-filters";
+import { getPriceSummaries } from "@/lib/prices";
+import { pricePerKg } from "@/lib/price-match";
 import { MarketplaceCard } from "@/components/marketplace-card";
 import { Pagination } from "@/components/pagination";
 import { pageInfo } from "@/lib/pagination";
@@ -21,81 +24,75 @@ export const metadata: Metadata = {
   alternates: { canonical: "/marketplace" },
 };
 
-type SP = { q?: string; category?: string; state?: string; page?: string };
+type SP = { q?: string; category?: string; state?: string; grade?: string; sort?: string; page?: string };
 
 export default async function MarketplacePage({ searchParams }: { searchParams: Promise<SP> }) {
   await connection();
-  const { q, category, state, page } = await searchParams;
+  const { q, category, state, grade, sort, page } = await searchParams;
   const validCategory = CATEGORIES.some((c) => c.key === category) ? category : undefined;
+  const validSort = sort === "oldest" || sort === "qty" ? sort : undefined;
 
   const base = { status: { in: [...MARKETPLACE_STATUSES] } };
   const where = {
     ...base,
     ...(validCategory ? { cropCategory: validCategory } : {}),
     ...(state ? { state } : {}),
+    ...(grade ? { inspection: { is: { grade } } } : {}),
     ...(q ? { cropName: { contains: q.slice(0, 60), mode: "insensitive" as const } } : {}),
   };
+  const orderBy =
+    validSort === "oldest" ? { createdAt: "asc" as const } : validSort === "qty" ? { expectedQuantity: "desc" as const } : { createdAt: "desc" as const };
 
-  const [total, states] = await Promise.all([
+  const [total, states, grades, prices] = await Promise.all([
     prisma.farmerRegistration.count({ where }),
     prisma.farmerRegistration.groupBy({ by: ["state"], where: base, orderBy: { state: "asc" } }),
+    prisma.inspection.groupBy({ by: ["grade"], where: { farmer: base }, orderBy: { grade: "asc" } }),
+    getPriceSummaries(),
   ]);
   const info = pageInfo(page, total, 12);
   const rows = await prisma.farmerRegistration.findMany({
     where,
     select: LISTING_SELECT,
-    orderBy: { createdAt: "desc" },
+    orderBy,
     skip: info.skip,
     take: info.pageSize,
   });
   const listings = rows.map(toListing);
 
-  const chip = (active: boolean) =>
-    `rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${active ? "border-leaf bg-leaf text-white" : "border-black/10 bg-white text-ink/70 hover:border-leaf/40 hover:text-brand"}`;
-  const chipHref = (cat?: string) => {
-    const sp = new URLSearchParams();
-    if (cat) sp.set("category", cat);
-    if (q) sp.set("q", q);
-    if (state) sp.set("state", state);
-    const s = sp.toString();
-    return s ? `/marketplace?${s}` : "/marketplace";
-  };
-
   return (
-    <>
-      <PageHeader
-        eyebrow="Marketplace"
-        title="Quality-assessed produce from verified farmers"
-        subtitle="Every lot here has been inspected by our field team. Farmer identity and contact details stay private — request a quote and we connect you."
-      />
-      <section className="py-10 sm:py-14">
+    <div className="bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
+      <section className="pb-16 pt-10 sm:pt-14">
         <Container>
-          <form action="/marketplace" className="flex flex-col gap-3 rounded-2xl border border-black/5 bg-white p-3 shadow-[var(--shadow-soft)] sm:flex-row">
+          <h1 className="text-4xl font-extrabold text-ink sm:text-5xl">Marketplace</h1>
+          <p className="mt-2 text-base text-ink/70">Buy and sell agricultural produce with verified users</p>
+
+          <form action="/marketplace" className="mt-7 flex overflow-hidden rounded-xl bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5 focus-within:ring-2 focus-within:ring-leaf/40">
             <label className="relative flex-1">
-              <span className="sr-only">Search crops</span>
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink/40" />
-              <input name="q" defaultValue={q} placeholder="Search a crop, e.g. groundnut, cumin…" className="w-full rounded-lg border border-black/10 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/25" />
-            </label>
-            <label>
-              <span className="sr-only">State</span>
-              <select name="state" defaultValue={state ?? ""} className="w-full rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/25 sm:w-48">
-                <option value="">All states</option>
-                {states.map((s) => <option key={s.state} value={s.state}>{s.state}</option>)}
-              </select>
+              <span className="sr-only">Search for products</span>
+              <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink/70" />
+              <input name="q" defaultValue={q} placeholder="Search for products (e.g., Onion, Wheat, Mango...)" className="h-14 w-full bg-transparent pl-12 pr-3 text-base outline-none placeholder:text-ink/55" />
             </label>
             {validCategory && <input type="hidden" name="category" value={validCategory} />}
-            <button className="rounded-lg bg-leaf px-6 py-2.5 text-sm font-semibold text-white hover:bg-leaf-600">Search</button>
+            {state && <input type="hidden" name="state" value={state} />}
+            {grade && <input type="hidden" name="grade" value={grade} />}
+            {validSort && <input type="hidden" name="sort" value={validSort} />}
+            <button aria-label="Search" className="flex w-16 items-center justify-center bg-[#14732b] text-white transition-colors hover:bg-[#0f5c22]">
+              <Search className="size-6" />
+            </button>
           </form>
 
-          <nav aria-label="Categories" className="mt-5 flex flex-wrap gap-2">
-            <Link href={chipHref()} className={chip(!validCategory)}>All</Link>
-            {CATEGORIES.map((c) => (
-              <Link key={c.key} href={chipHref(c.key)} className={chip(validCategory === c.key)}>{c.label}</Link>
-            ))}
-          </nav>
+          <div className="mt-5">
+            <Suspense fallback={null}>
+              <MarketFilters
+                categories={CATEGORIES.map((c) => ({ value: c.key, label: c.label }))}
+                states={states.map((s) => s.state)}
+                grades={grades.map((g) => g.grade)}
+              />
+            </Suspense>
+          </div>
 
           {listings.length === 0 ? (
-            <div className="mt-10 rounded-2xl border border-dashed border-black/15 bg-cream p-12 text-center">
+            <div className="mt-10 rounded-2xl border border-dashed border-black/15 bg-white p-12 text-center">
               <h2 className="font-display text-xl font-bold text-brand">No lots match right now</h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-ink/60">
                 Lots appear here once our field team has assessed their quality. Tell us what you need and we will source it.
@@ -106,13 +103,16 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
               </div>
             </div>
           ) : (
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {listings.map((l) => <MarketplaceCard key={l.id} listing={l} />)}
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+              {listings.map((l) => <MarketplaceCard key={l.id} listing={l} perKg={pricePerKg(l.cropName, prices)} />)}
             </div>
           )}
-          <Pagination info={info} basePath="/marketplace" params={{ q, category: validCategory, state }} noun="lots" />
+          <Pagination info={info} basePath="/marketplace" params={{ q, category: validCategory, state, grade, sort: validSort }} noun="lots" />
+          <p className="mt-6 text-xs text-ink/50">
+            Prices shown are indicative network-average mandi rates per kg (Agmarknet), not a quote. Farmer identity and contact details stay private.
+          </p>
         </Container>
       </section>
-    </>
+    </div>
   );
 }
