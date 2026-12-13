@@ -41,4 +41,4 @@ Photographs sourced from Wikimedia Commons under the licences shown. Attribution
 | wheat.jpg | Allan Mustard | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Combining-wheat-ahal.jpg |
 | hero-bg.jpg | Instalaundry | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Beauty_of_Pamotan.jpg |
 
-hero-farmer-sunset.jpg (public/img): supplied by the site owner (/home/raj/Downloads/farmer.jpg); licence is the owner's responsibility.
+hero-video-poster.jpg, video-hero*.mp4: supplied by the site owner (Pexels clip 11991712); licence is the owner's responsibility.

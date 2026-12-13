@@ -21,6 +21,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Container } from "@/components/container";
+import { HeroVideo } from "@/components/hero-video";
 import { ButtonLink } from "@/components/ui/button";
 import { ProductArt } from "@/components/produce-art";
 
@@ -37,14 +38,15 @@ export function HeroV2() {
     <section translate="no" className="relative overflow-hidden bg-[#3a2a12] text-white">
       {/* the hero photograph: farmer in his field at sunrise (text/cards are live HTML on top) */}
       <Image
-        src="/img/hero-farmer-sunset.jpg"
-        alt="Indian farmer scattering grain in a golden paddy field at sunset"
+        src="/img/hero-video-poster.jpg"
+        alt="Bullock cart crossing a green field at sunset in rural India"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[62%_50%] lg:object-center"
+        className="object-cover object-center"
       />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent lg:via-black/15" />
+      <HeroVideo />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#2a1000]/70 via-[#2a1000]/30 to-[#2a1000]/10 lg:via-[#2a1000]/20" />
       <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/35 to-transparent" />
 
       <Container className="relative grid items-end gap-6 pt-28 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:pt-32">
@@ -76,7 +78,7 @@ export function HeroV2() {
           {FEATURES.map((f) => (
             <li
               key={f.title}
-              className="flex items-center gap-4 rounded-2xl border border-white/35 bg-white/[0.16] p-4 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3)] backdrop-blur-xl"
+              className="flex items-center gap-4 rounded-2xl border border-white/35 bg-[#2a1000]/30 p-4 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3)] backdrop-blur-xl"
             >
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3dbd62] to-[#168a3b] text-white shadow-inner ring-1 ring-white/30">
                 <f.icon className="size-6" />
