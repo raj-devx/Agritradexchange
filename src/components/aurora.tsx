@@ -1,13 +1,12 @@
 import { cn } from "@/lib/cn";
+import { HeroBackdrop } from "@/components/hero-backdrop";
 
-/** Drifting colour blobs + grid + grain for dark green sections. */
-export function Aurora({ className, grid = true }: { className?: string; grid?: boolean }) {
+/** Photographic green backdrop for dark hero / CTA sections (kept under its old name for existing call sites). */
+export function Aurora({ className }: { className?: string; grid?: boolean }) {
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
-      <div className="aurora-blob aurora-a -left-24 -top-24 size-[28rem] bg-leaf/30" />
-      <div className="aurora-blob aurora-b -right-24 top-10 size-[26rem] bg-gold/20" />
-      <div className="aurora-blob aurora-a bottom-[-8rem] left-1/3 size-[24rem] bg-brand-500/40" />
-      {grid && <div className="bg-grid-fade absolute inset-0" />}
+      <HeroBackdrop />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0b3419]/80 via-[#0b3419]/45 to-[#0b3419]/20" />
     </div>
   );
 }

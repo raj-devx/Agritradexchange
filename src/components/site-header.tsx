@@ -74,7 +74,7 @@ export function SiteHeader() {
   const [searching, setSearching] = useState(false);
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const overHero = ["/marketplace", "/market-insights", "/farmer/dashboard", "/buyer/dashboard"].includes(pathname);
+  const overHero = ["/", "/marketplace", "/market-insights", "/farmer/dashboard", "/buyer/dashboard"].includes(pathname);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
@@ -122,8 +122,8 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-3 lg:flex">
           {searching ? (
-            <div className="w-72">
-              <HeaderSearch />
+            <div className="w-80">
+              <HeaderSearch onDone={() => setSearching(false)} />
             </div>
           ) : (
             <button type="button" aria-label="Search" onClick={() => setSearching(true)} className="rounded-full p-2 text-ink/70 hover:bg-leaf/10 hover:text-leaf">
@@ -166,7 +166,7 @@ export function SiteHeader() {
           >
             <Container className="flex flex-col py-3">
               <div className="pb-3">
-                <HeaderSearch />
+                <HeaderSearch autoFocus={false} onDone={() => setOpen(false)} />
               </div>
               {[{ label: "Home", href: "/" }, { label: "Marketplace", href: "/marketplace" }, ...SERVICES, ...RESOURCES, { label: "About", href: "/about" }].map((l) => (
                 <Link

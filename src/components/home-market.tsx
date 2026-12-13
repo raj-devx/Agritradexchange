@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import {
-  ArrowRight, BadgeCheck, Search, ShieldCheck, Truck, TrendingUp, TrendingDown, UserPlus, ClipboardList, Sprout,
-  Store, LineChart, Handshake, FileCheck2, PackageCheck, Wallet,
+  ArrowRight, BadgeCheck, TrendingUp, TrendingDown, UserPlus, Store, Handshake, FileCheck2, PackageCheck,
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { prisma } from "@/lib/prisma";
@@ -16,17 +15,14 @@ import { MARKETPLACE_STATUSES } from "@/lib/status";
 import { LISTING_SELECT, toListing } from "@/lib/marketplace";
 import { MarketplaceCard } from "@/components/marketplace-card";
 import { HomeBlog, HomeFaq } from "@/components/home-sections";
-import { CtaBand } from "@/components/home-v2";
+import { HeroV2, QuickActions, FeaturedCategories, PromoBanner, WhyChoose, CtaBand } from "@/components/home-v2";
+import { HeroSearch } from "@/components/header-search";
 
 const Photo = ({ k, className }: { k: string; className?: string }) => (
   // eslint-disable-next-line @next/next/no-img-element
   <img src={`/img/photos/${k}.jpg`} alt="" loading="lazy" decoding="async" className={className} />
 );
 
-const CAT_PHOTO: Record<string, string> = {
-  grains: "wheat", oilseeds: "groundnut", fiber: "cotton", spices: "turmeric",
-  pulses: "chana", commercial: "sugar", fruits: "mango", vegetables: "tomato",
-};
 
 function SectionHead({ title, sub, href, cta = "See all" }: { title: string; sub?: string; href?: string; cta?: string }) {
   return (
@@ -41,134 +37,6 @@ function SectionHead({ title, sub, href, cta = "See all" }: { title: string; sub
         </Link>
       )}
     </div>
-  );
-}
-
-/* ---------- Hero: category rail | banner with search | account card ---------- */
-function Hero() {
-  return (
-    <section className="bg-[#eef2ee] pb-6 pt-4 sm:pt-6">
-      <Container>
-        <div className="grid gap-4 lg:grid-cols-[250px_minmax(0,1fr)_280px]">
-          <nav aria-label="Categories" className="hidden rounded-2xl bg-white p-2 shadow-sm ring-1 ring-black/5 lg:block">
-            <p className="px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-wider text-ink/50">Shop by category</p>
-            <ul>
-              {CATEGORIES.map((c) => (
-                <li key={c.key}>
-                  <Link href={`/commodities/category/${c.key}`} className="group flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-leaf/10">
-                    <Photo k={CAT_PHOTO[c.key]} className="size-8 rounded-full object-cover" />
-                    <span className="flex-1 text-sm font-semibold text-ink group-hover:text-leaf">{c.label}</span>
-                    <ArrowRight className="size-4 text-ink/30 group-hover:text-leaf" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="relative min-h-[26rem] overflow-hidden rounded-2xl bg-[#0d3a1d] text-white shadow-sm">
-            <Photo k="hero" className="absolute inset-0 size-full object-cover" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#082a14]/90 via-[#0b3419]/60 to-[#0b3419]/10" />
-            <div className="relative flex h-full flex-col justify-center p-6 sm:p-10">
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#ffd166]">India&apos;s farm-direct B2B marketplace</p>
-              <h1 className="mt-3 max-w-xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
-                Buy &amp; sell agri produce in bulk — direct from farmers
-              </h1>
-              <p className="mt-4 max-w-lg text-base text-white/90">
-                Quality-checked lots, transparent mandi-linked prices and one request for multiple quotes.
-              </p>
-              <form action="/marketplace" className="mt-6 flex max-w-xl overflow-hidden rounded-xl bg-white shadow-xl">
-                <label className="relative flex-1">
-                  <span className="sr-only">Search produce</span>
-                  <Search className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-ink/60" />
-                  <input name="q" placeholder="What are you looking for? e.g. Groundnut, Cumin" className="h-14 w-full bg-transparent pl-11 pr-3 text-[15px] text-ink outline-none placeholder:text-ink/50" />
-                </label>
-                <button className="bg-[#f59e0b] px-6 text-sm font-extrabold text-[#2b1a00] transition-colors hover:bg-[#e08e00]">Search</button>
-              </form>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/marketplace" className="inline-flex h-12 items-center gap-2 rounded-xl bg-leaf px-6 text-sm font-bold text-white shadow-lg hover:bg-leaf-600">Browse marketplace <ArrowRight className="size-4" /></Link>
-                <Link href="/buyers/post-requirement" className="inline-flex h-12 items-center rounded-xl border-2 border-white/80 px-6 text-sm font-bold text-white hover:bg-white/15">Request quotes</Link>
-              </div>
-            </div>
-          </div>
-
-          <aside className="flex flex-col gap-4">
-            <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-              <p className="font-display text-lg font-extrabold text-ink">Welcome to AgriTradeXchange</p>
-              <p className="mt-1 text-sm text-ink/60">Sign in to track orders, quotes and lots.</p>
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <Link href="/buyer/login" className="flex h-11 items-center justify-center rounded-xl bg-leaf text-sm font-bold text-white hover:bg-leaf-600">Log in</Link>
-                <Link href="/register/buyer" className="flex h-11 items-center justify-center rounded-xl border border-leaf text-sm font-bold text-leaf hover:bg-leaf/5">Register</Link>
-              </div>
-            </div>
-            <div className="grid flex-1 gap-2 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/5">
-              {[
-                { href: "/register/farmer", icon: Sprout, t: "List your produce", s: "Free for farmers" },
-                { href: "/buyers/post-requirement", icon: ClipboardList, t: "Post a requirement", s: "Get matched supply" },
-                { href: "/market-insights", icon: LineChart, t: "Mandi price trends", s: "Daily Agmarknet data" },
-              ].map((a) => (
-                <Link key={a.t} href={a.href} className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-leaf/10">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-leaf/10 text-leaf"><a.icon className="size-5" /></span>
-                  <span><span className="block text-sm font-bold text-ink">{a.t}</span><span className="block text-xs text-ink/60">{a.s}</span></span>
-                </Link>
-              ))}
-            </div>
-          </aside>
-        </div>
-
-        {/* mobile category chips */}
-        <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:hidden [scrollbar-width:none]">
-          {CATEGORIES.map((c) => (
-            <Link key={c.key} href={`/commodities/category/${c.key}`} className="flex shrink-0 items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-ink shadow-sm ring-1 ring-black/5">
-              <Photo k={CAT_PHOTO[c.key]} className="size-7 rounded-full object-cover" /> {c.label}
-            </Link>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function TrustBar() {
-  const items = [
-    { icon: BadgeCheck, t: "Verified farmers", s: "Identity & produce checked" },
-    { icon: ShieldCheck, t: "Quality assessed", s: "Field-agent grading on every lot" },
-    { icon: Wallet, t: "Transparent pricing", s: "Linked to live mandi rates" },
-    { icon: Truck, t: "Logistics support", s: "Pickup, packing & delivery" },
-  ];
-  return (
-    <section className="border-y border-black/5 bg-white">
-      <Container className="grid grid-cols-2 gap-4 py-5 lg:grid-cols-4">
-        {items.map((i) => (
-          <div key={i.t} className="flex items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-leaf/10 text-leaf"><i.icon className="size-5" /></span>
-            <span><span className="block text-sm font-bold text-ink">{i.t}</span><span className="block text-xs text-ink/60">{i.s}</span></span>
-          </div>
-        ))}
-      </Container>
-    </section>
-  );
-}
-
-function CategoryGrid() {
-  return (
-    <section className="py-10 sm:py-14">
-      <Container>
-        <SectionHead title="Shop by category" sub="Everything we trade, organised the way buyers source it." href="/commodities" cta="All commodities" />
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
-          {CATEGORIES.map((c) => (
-            <Link key={c.key} href={`/commodities/category/${c.key}`} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Photo k={CAT_PHOTO[c.key]} className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              </div>
-              <div className="p-3.5">
-                <p className="text-base font-extrabold text-ink">{c.label}</p>
-                <p className="mt-0.5 line-clamp-1 text-xs text-ink/60">{c.crops.slice(0, 3).map((x) => x.en.replace(/\s*\(.*\)/, "")).join(", ")}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </Container>
-    </section>
   );
 }
 
@@ -335,15 +203,22 @@ function Trending() {
 export function HomeMarket() {
   return (
     <>
-      <Hero />
-      <TrustBar />
-      <CategoryGrid />
+      <HeroV2 />
+      <QuickActions />
+      <section className="pt-8">
+        <Container>
+          <HeroSearch />
+        </Container>
+      </section>
+      <FeaturedCategories />
+      <PromoBanner />
       <Suspense fallback={<LiveFallback />}>
         <LiveSections />
       </Suspense>
       <Audiences />
       <HowItWorks />
       <Trending />
+      <WhyChoose />
       <HomeBlog />
       <HomeFaq />
       <CtaBand />

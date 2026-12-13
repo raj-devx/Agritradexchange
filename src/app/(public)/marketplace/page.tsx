@@ -94,11 +94,12 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
           </p>
           {listings.length === 0 ? (
             <div className="mt-10 rounded-2xl border border-dashed border-black/15 bg-white p-12 text-center">
-              <h2 className="font-display text-xl font-bold text-brand">No lots match right now</h2>
+              <h2 className="font-display text-xl font-bold text-brand">{q ? `No lots found for “${q}” yet` : "No lots match right now"}</h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-ink/60">
                 Lots appear here once our field team has assessed their quality. Tell us what you need and we will source it.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
+                {q && <Link href="/commodities" className="rounded-lg border border-leaf px-5 py-2.5 text-sm font-semibold text-leaf hover:bg-leaf/5">Browse commodity guides</Link>}
                 <Link href="/buyers/post-requirement" className="rounded-lg bg-leaf px-5 py-2.5 text-sm font-semibold text-white hover:bg-leaf-600">Post a requirement</Link>
                 <Link href="/marketplace" className="rounded-lg border border-leaf px-5 py-2.5 text-sm font-semibold text-leaf hover:bg-leaf/5">Clear filters</Link>
               </div>
