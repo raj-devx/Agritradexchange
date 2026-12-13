@@ -1,11 +1,11 @@
 import { Container } from "@/components/container";
 import { Aurora } from "@/components/aurora";
 
-export function PageHeader({ eyebrow, title, subtitle }: { eyebrow?: string; title: string; subtitle?: string }) {
+export function PageHeader({ eyebrow, title, subtitle, image }: { eyebrow?: string; title: string; subtitle?: string; image?: string }) {
   return (
     <section className="relative overflow-hidden bg-[#0d3a1d] text-white">
-      <Aurora />
-      <Container className="relative z-[1] py-14 sm:py-20">
+      <Aurora image={image} />
+      <Container className="relative z-[1] pb-14 pt-28 sm:pb-20 sm:pt-36">
         {eyebrow && (
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-white backdrop-blur">
             <span className="size-1.5 rounded-full bg-[#ffd166]" />

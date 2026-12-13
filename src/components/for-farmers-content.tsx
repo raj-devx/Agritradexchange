@@ -1,5 +1,6 @@
 "use client";
 
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { Check, X, ArrowRight } from "lucide-react";
 import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";
@@ -28,7 +29,7 @@ export function ForFarmersContent() {
 
   return (
     <>
-      <PageHeader eyebrow={t.ff_eyebrow} title={t.ff_title} subtitle={t.ff_subtitle} />
+      <PageHeader image={HERO.harvest} eyebrow={t.ff_eyebrow} title={t.ff_title} subtitle={t.ff_subtitle} />
 
       {/* Comparison */}
       <section className="relative overflow-hidden py-20">

@@ -19,7 +19,7 @@ const RULES: [RegExp, string][] = [
   [/toor|tur\b|pigeon|arhar/i, "toor"],
   [/moong|mung|green gram/i, "moong"],
   [/urad|black gram/i, "urad"],
-  [/masoor|lentil/i, "chana"],
+  [/masoor|lentil/i, "masoor"],
   [/sugar/i, "sugar"],
   [/jaggery|gur\b/i, "jaggery"],
   [/tobacco/i, "tobacco"],

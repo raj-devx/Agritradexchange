@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import Link from "next/link";
 import { connection } from "next/server";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Minus } from "lucide-react";
@@ -121,7 +122,7 @@ export default async function MarketInsightsPage({
 
   return (
     <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
-      <PageHero title="Market Insights" subtitle="Real-time prices, trends, and forecasts">
+      <PageHero image={HERO.cane} title="Market Insights" subtitle="Real-time prices, trends, and forecasts">
         <nav className="flex flex-wrap gap-3" aria-label="Insight sections">
           {TABS.map((t) => (
             <Link

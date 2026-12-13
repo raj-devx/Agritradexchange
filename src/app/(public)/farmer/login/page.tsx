@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { redirect } from "next/navigation";
 import { Sprout } from "lucide-react";
 import { getSession } from "@/lib/user-auth";
@@ -14,8 +15,8 @@ export default async function FarmerLoginPage() {
   if (session) redirect("/farmer/dashboard");
 
   return (
-    <section className="grain relative flex min-h-[78vh] items-center justify-center overflow-hidden bg-brand py-16">
-      <Aurora />
+    <section className="grain relative flex min-h-[78vh] items-center justify-center overflow-hidden bg-brand pb-16 pt-28">
+      <Aurora image={HERO.harvest} />
       <Container className="relative z-[1] max-w-sm">
         <div className="gborder animate-fade-up rounded-3xl bg-white p-8 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] ring-1 ring-white/40">
           <div className="flex items-center gap-3">

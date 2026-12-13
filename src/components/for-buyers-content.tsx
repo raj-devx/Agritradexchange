@@ -1,5 +1,6 @@
 "use client";
 
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import Link from "next/link";
 import {
   Boxes,
@@ -68,7 +69,7 @@ export function ForBuyersContent() {
 
   return (
     <>
-      <PageHeader eyebrow={t.fb_eyebrow} title={t.fb_title} subtitle={t.fb_subtitle} />
+      <PageHeader image={HERO.market} eyebrow={t.fb_eyebrow} title={t.fb_title} subtitle={t.fb_subtitle} />
 
       {/* Benefits */}
       <section className="relative overflow-hidden py-20">

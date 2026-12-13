@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { Container } from "@/components/container";
@@ -47,6 +48,7 @@ export default function BlogIndexPage() {
         }}
       />
       <PageHeader
+        image={HERO.tea}
         eyebrow="Insights"
         title="Agri Trade Insights & Guides"
         subtitle="Straightforward, practical reading for farmers and buyers — how produce is graded, priced, stored and traded."

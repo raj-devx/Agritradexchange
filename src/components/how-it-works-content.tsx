@@ -1,5 +1,6 @@
 "use client";
 
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { ShieldCheck } from "lucide-react";
 import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";
@@ -53,7 +54,7 @@ export function HowItWorksContent() {
 
   return (
     <>
-      <PageHeader eyebrow={t.hiw_eyebrow} title={t.hiw_title} subtitle={t.hiw_subtitle} />
+      <PageHeader image={HERO.terrace} eyebrow={t.hiw_eyebrow} title={t.hiw_title} subtitle={t.hiw_subtitle} />
 
       {/* Timeline */}
       <section className="relative overflow-hidden py-24">

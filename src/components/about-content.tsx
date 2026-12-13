@@ -1,5 +1,6 @@
 "use client";
 
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { Target, Eye, Sparkles } from "lucide-react";
 import { Container } from "@/components/container";
 import { Aurora } from "@/components/aurora";
@@ -23,12 +24,12 @@ export function AboutContent() {
     <>
       {/* Page header */}
       <section className="grain relative overflow-hidden bg-brand text-cream">
-        <Aurora />
+        <Aurora image={HERO.terrace} />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
         />
-        <Container className="relative z-[1] py-16 sm:py-24">
+        <Container className="relative z-[1] pb-16 pt-28 sm:pb-24 sm:pt-36">
           <p className="mb-4 inline-flex animate-fade-up items-center gap-2 rounded-full border border-gold/25 bg-gold/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-gold backdrop-blur">
             <span className="live-dot size-1.5 rounded-full bg-gold" />
             {t.about_eyebrow}

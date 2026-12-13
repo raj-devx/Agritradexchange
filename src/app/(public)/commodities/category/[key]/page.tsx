@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { CropArt } from "@/components/crop-art";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -100,7 +101,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
           },
         ]}
       />
-      <PageHeader eyebrow={`${cat.emoji} ${cat.label} · ${cat.gujarati}`} title={SEO[key]?.title ?? cat.label} subtitle={SEO[key]?.desc ?? cat.description} />
+      <PageHeader image={HERO_BY_CATEGORY[key]} eyebrow={`${cat.emoji} ${cat.label} · ${cat.gujarati}`} title={SEO[key]?.title ?? cat.label} subtitle={SEO[key]?.desc ?? cat.description} />
 
       <section className="py-16">
         <Container>

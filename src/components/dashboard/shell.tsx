@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HERO } from "@/lib/heroes";
 import type { LucideIcon } from "lucide-react";
 import { LogOut } from "lucide-react";
 import { Container } from "@/components/container";
@@ -25,6 +26,7 @@ export function DashboardShell({
   return (
     <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
       <PageHero
+        image={HERO.paddy}
         title={title}
         subtitle={subtitle}
         action={

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { Suspense } from "react";
@@ -62,7 +63,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
 
   return (
     <div className="min-h-[75vh] bg-gradient-to-b from-[#eef2ee] to-[#f8faf8]">
-      <PageHero title="Marketplace" subtitle="Buy and sell agricultural produce with verified users">
+      <PageHero image={HERO.market} title="Marketplace" subtitle="Buy and sell agricultural produce with verified users">
         <form action="/marketplace" className="flex overflow-hidden rounded-2xl bg-white/95 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.5)] ring-1 ring-white/50 backdrop-blur focus-within:ring-2 focus-within:ring-leaf">
           <label className="relative flex-1">
             <span className="sr-only">Search for products</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock } from "lucide-react";
@@ -103,12 +104,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <JsonLd data={jsonLd} />
 
       <section className="grain relative overflow-hidden bg-brand text-cream">
-        <Aurora />
+        <Aurora image={HERO.tea} />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
         />
-        <Container className="relative z-[1] py-14 sm:py-20">
+        <Container className="relative z-[1] pb-14 pt-28 sm:pb-20 sm:pt-36">
           <nav aria-label="Breadcrumb" className="mb-5 text-xs text-cream/60">
             <Link href="/" className="hover:text-white">Home</Link>
             <span className="mx-2">/</span>

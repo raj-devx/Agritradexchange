@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { getCrop } from "@/lib/crop-index";
@@ -22,6 +23,7 @@ export default async function PostRequirementPage({
   return (
     <>
       <PageHeader
+        image={HERO.market}
         eyebrow="For Buyers"
         title="Post a buying requirement"
         subtitle="Specify what you need to source. Our procurement team validates the requirement and begins matching verified farmer supply."
