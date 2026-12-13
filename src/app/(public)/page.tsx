@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomeContent } from "@/components/home-content";
+import { HomeMarket } from "@/components/home-market";
 import { JsonLd } from "@/components/json-ld";
 import { HOME_FAQ } from "@/lib/home-faq";
 import { BRAND } from "@/lib/brand";
@@ -38,7 +38,7 @@ export default function Home() {
           },
         ]}
       />
-      <HomeContent />
+      <HomeMarket />
     </>
   );
 }

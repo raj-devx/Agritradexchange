@@ -74,7 +74,7 @@ export function SiteHeader() {
   const [searching, setSearching] = useState(false);
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const overHero = ["/", "/marketplace", "/market-insights", "/farmer/dashboard", "/buyer/dashboard"].includes(pathname);
+  const overHero = ["/marketplace", "/market-insights", "/farmer/dashboard", "/buyer/dashboard"].includes(pathname);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
