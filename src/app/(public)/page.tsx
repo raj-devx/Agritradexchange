@@ -6,7 +6,7 @@ import { BRAND } from "@/lib/brand";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `${SITE_NAME} — Buy & Sell Agri Commodities in Bulk | India B2B Agri Marketplace` },
+  title: { absolute: `${SITE_NAME} — Smart Agricultural Trade Platform, India` },
   alternates: { canonical: "/" },
 };
 

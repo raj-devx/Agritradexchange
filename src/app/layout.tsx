@@ -26,11 +26,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BRAND.name} — Buy & Sell Agri Commodities in Bulk | India B2B Agri Marketplace`,
+    default: `${BRAND.name} — Smart Agricultural Trade Platform, India`,
     template: `%s · ${BRAND.name}`,
   },
   description:
-    "AgriTradeXchange is a farmer-first B2B agri trade network from Gujarat. Register produce for free, get quality-checked, and connect with bulk buyers for groundnut, cumin, cotton, turmeric, pulses and more.",
+    "Smart B2B agri trade platform from Gujarat. Register produce free, get it quality-checked and connect with bulk buyers for groundnut, cumin, cotton and pulses.",
   keywords: [
     "agri commodity trading platform",
     "buy agricultural commodities in bulk India",

@@ -182,6 +182,37 @@ function Trending() {
   );
 }
 
+function SeoIntro() {
+  return (
+    <section className="py-12 sm:py-16">
+      <Container className="max-w-4xl">
+        <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+          India&apos;s B2B agricultural commodity marketplace
+        </h2>
+        <div className="mt-4 space-y-4 leading-relaxed text-ink/75">
+          <p>
+            AgriTradeXchange is a farmer-first agricultural trade platform based in Gujarat. Farmers can{" "}
+            <Link href="/for-farmers" className="font-semibold text-brand underline-offset-2 hover:underline">register their produce for free</Link>,
+            have it inspected and graded by our field agents, and receive a transparent, quality-based offer. Buyers such as
+            mills, processors, exporters and traders can{" "}
+            <Link href="/for-buyers" className="font-semibold text-brand underline-offset-2 hover:underline">source verified bulk supply</Link>{" "}
+            or post a requirement and be matched with inspected lots.
+          </p>
+          <p>
+            Browse the <Link href="/commodities" className="font-semibold text-brand underline-offset-2 hover:underline">commodity catalogue</Link> for
+            grains, pulses, oilseeds, spices, fruits, vegetables and cash crops including groundnut, cumin, cotton, wheat, turmeric,
+            mustard and chickpea. Check daily mandi rates in{" "}
+            <Link href="/market-insights" className="font-semibold text-brand underline-offset-2 hover:underline">market insights</Link>,
+            shop available lots in the <Link href="/marketplace" className="font-semibold text-brand underline-offset-2 hover:underline">marketplace</Link>,
+            and see <Link href="/how-it-works" className="font-semibold text-brand underline-offset-2 hover:underline">how the process works</Link>{" "}
+            from registration and sampling to collection and payment.
+          </p>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 export function HomeMarket() {
   return (
     <div className="bg-cream/70">
@@ -202,6 +233,7 @@ export function HomeMarket() {
       <Trending />
       <WhyChoose />
       <HomeBlog />
+      <SeoIntro />
       <HomeFaq />
       <CtaBand />
     </div>
