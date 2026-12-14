@@ -1,5 +1,6 @@
 "use client";
 
+import { HeroBackdrop } from "@/components/hero-backdrop";
 import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { Container } from "@/components/container";
@@ -49,8 +50,9 @@ export function ContactContent() {
         </Container>
       </section>
 
-      <section className="py-20">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+      <section className="relative overflow-hidden py-14 sm:py-20">
+        <HeroBackdrop image={HERO.harvest} />
+        <Container className="relative grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-10">
           <Reveal className="space-y-4">
             {details.map((d) => (
               <SpotlightCard
@@ -71,12 +73,12 @@ export function ContactContent() {
                 </div>
               </SpotlightCard>
             ))}
-            <p className="px-1 text-xs text-ink/50">
+            <p className="px-1 text-xs text-white/85 [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]">
               {t.contact_helpline}
             </p>
           </Reveal>
 
-          <Reveal className="gborder rounded-3xl bg-white p-6 shadow-[var(--shadow-lift)] sm:p-10">
+          <Reveal className="rounded-3xl border border-white/40 bg-white/90 p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-10">
             <h2 className="text-2xl text-brand sm:text-3xl">
               {t.contact_sendMsg}
             </h2>

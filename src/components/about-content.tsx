@@ -1,5 +1,6 @@
 "use client";
 
+import { FormBand } from "@/components/form-band";
 import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { Target, Eye, Sparkles } from "lucide-react";
 import { Container } from "@/components/container";
@@ -116,22 +117,16 @@ export function AboutContent() {
       </section>
 
       {/* Differentiators */}
-      <section className="py-24">
-        <Container className="max-w-3xl">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-gold/15 ring-1 ring-gold/30"><Sparkles className="size-6 text-gold-600" /></span>
-              <h2 className="text-3xl text-brand sm:text-4xl">
-                {t.about_diffTitle}
-              </h2>
-            </div>
-            <p className="mt-5 text-lg leading-relaxed text-ink/70">{t.about_diffText}</p>
-            <p className="mt-6 rounded-2xl border border-gold/25 bg-gradient-to-r from-gold/10 to-cream px-6 py-4 text-sm text-ink/60">
-              {t.about_diffDisclaimer}
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <FormBand image={HERO.harvest}>
+        <div className="flex items-center gap-3">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gold/15 ring-1 ring-gold/30"><Sparkles className="size-6 text-gold-600" /></span>
+          <h2 className="text-3xl text-brand sm:text-4xl">{t.about_diffTitle}</h2>
+        </div>
+        <p className="mt-5 text-lg leading-relaxed text-ink/75">{t.about_diffText}</p>
+        <p className="mt-6 rounded-2xl border border-gold/25 bg-gradient-to-r from-gold/10 to-cream px-6 py-4 text-sm text-ink/70">
+          {t.about_diffDisclaimer}
+        </p>
+      </FormBand>
     </>
   );
 }

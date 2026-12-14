@@ -13,7 +13,7 @@ export function PageHeader({ eyebrow, title, subtitle, image }: { eyebrow?: stri
           </p>
         )}
         <h1 className="max-w-3xl text-4xl font-black tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.4)] sm:text-5xl md:text-6xl">{title}</h1>
-        {subtitle && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90 drop-shadow">{subtitle}</p>}
+        {subtitle && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">{subtitle}</p>}
       </Container>
     </section>
   );

@@ -10,6 +10,7 @@ export function HeroBackdrop({ image }: { image?: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={image} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a0c]/80 via-[#0a1a0c]/45 to-[#0a1a0c]/15" />
+        <div className="absolute inset-0 bg-black/50 lg:hidden" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 to-transparent" />
       </div>

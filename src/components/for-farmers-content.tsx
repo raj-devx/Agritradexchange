@@ -1,5 +1,6 @@
 "use client";
 
+import { FormBand } from "@/components/form-band";
 import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { Check, X, ArrowRight } from "lucide-react";
 import { Container } from "@/components/container";
@@ -13,14 +14,14 @@ import { useLang } from "@/components/language-provider";
 import { FARMER_T } from "@/lib/i18n";
 
 const pipelineColors = [
-  "bg-leaf/10 text-leaf",
-  "bg-brand/10 text-brand",
-  "bg-gold/15 text-gold-600",
-  "bg-leaf/10 text-leaf-600",
+  "bg-[#d9f2d9] text-leaf-600",
+  "bg-[#e3efe6] text-brand",
+  "bg-[#fbeacb] text-gold-600",
+  "bg-[#d9f2d9] text-leaf-600",
   "bg-terracotta-100 text-terracotta",
-  "bg-brand/10 text-brand-500",
+  "bg-[#e3efe6] text-brand",
   "bg-spice-100 text-spice",
-  "bg-leaf/10 text-leaf",
+  "bg-[#d9f2d9] text-leaf-600",
 ];
 
 export function ForFarmersContent() {
@@ -107,7 +108,7 @@ export function ForFarmersContent() {
                 <SpotlightCard
                   as="li"
                   key={status}
-                  className="glass group rounded-2xl p-5 transition-all duration-500 hover:-translate-y-1.5 hover:bg-white/15"
+                  className="glass group rounded-2xl !bg-[#0a1a0c]/60 p-5 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:bg-white/15"
                 >
                   <span
                     className={`inline-flex size-10 items-center justify-center rounded-xl font-display text-sm font-bold ring-4 ring-brand transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${pipelineColors[i]}`}
@@ -123,27 +124,21 @@ export function ForFarmersContent() {
       </section>
 
       {/* Registration form */}
-      <section id="register" className="relative py-24">
-        <Container className="max-w-3xl">
-          <div className="text-center">
-            <div className="section-divider mx-auto mb-4" />
-            <h2 className="text-3xl text-brand sm:text-4xl">
-              {t.ff_registerHeading}
-            </h2>
-            <p className="mt-3 text-ink/70">{t.ff_registerSub}</p>
-          </div>
-          <Reveal className="mt-10">
-            <div className="gborder rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-lift)] sm:p-10">
-              <FarmerRegistrationForm />
-            </div>
-          </Reveal>
-          <div className="mt-8 text-center">
-            <ButtonLink href="/how-it-works" variant="ghost">
-              See the full process <ArrowRight className="size-4" />
-            </ButtonLink>
-          </div>
-        </Container>
-      </section>
+      <FormBand id="register" image={HERO.terrace}>
+        <div className="text-center">
+          <div className="section-divider mx-auto mb-4" />
+          <h2 className="text-3xl text-brand sm:text-4xl">{t.ff_registerHeading}</h2>
+          <p className="mt-3 text-ink/70">{t.ff_registerSub}</p>
+        </div>
+        <div className="mt-8">
+          <FarmerRegistrationForm />
+        </div>
+        <div className="mt-8 text-center">
+          <ButtonLink href="/how-it-works" variant="ghost">
+            See the full process <ArrowRight className="size-4" />
+          </ButtonLink>
+        </div>
+      </FormBand>
     </>
   );
 }
