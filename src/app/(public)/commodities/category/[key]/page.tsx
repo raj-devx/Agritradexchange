@@ -1,3 +1,4 @@
+import { FaqList } from "@/components/faq-list";
 import type { Metadata } from "next";
 import { HERO, HERO_BY_CATEGORY } from "@/lib/heroes";
 import { CropArt } from "@/components/crop-art";
@@ -50,6 +51,16 @@ const SEO: Record<string, { title: string; desc: string; keywords: string[] }> =
   },
 };
 
+function categoryFaqs(label: string, names: string[]) {
+  const l = label.toLowerCase();
+  return [
+    { q: `Which ${l} can I source through ${SITE_NAME}?`, a: `Our ${l} range includes ${names.join(", ")}. If you need a variety or grade that is not listed, post a requirement and we will try to find growers who can supply it.` },
+    { q: `How do I buy ${l} in bulk?`, a: `Post a buying requirement with the crop, quantity, grade and delivery location. Our procurement team validates it and matches it with inspected farmer supply.` },
+    { q: `How is quality checked?`, a: `A field agent visits the farmer, takes a sample and records grade, moisture (where relevant) and assessed quantity before an offer is shared.` },
+    { q: `Can farmers list their ${l} here?`, a: `Yes. Registration is free: submit your crop, quantity and location, and an agent will follow up for inspection.` },
+  ];
+}
+
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ key: c.key }));
 }
@@ -74,6 +85,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
   if (!cat) notFound();
   const crops = CROPS.filter((c) => c.categoryKey === key);
   const others = CATEGORIES.filter((c) => c.key !== key);
+  const faqs = categoryFaqs(cat.label, crops.map((c) => c.name));
 
   return (
     <>
@@ -87,6 +99,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
               { "@type": "ListItem", position: 2, name: "Commodities", item: absoluteUrl("/commodities") },
               { "@type": "ListItem", position: 3, name: cat.label, item: absoluteUrl(`/commodities/category/${key}`) },
             ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           },
           {
             "@context": "https://schema.org",
@@ -132,6 +149,54 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
               );
             })}
           </Reveal>
+
+          <div className="mt-14 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <h2 className="text-2xl text-brand sm:text-3xl">Buy {cat.label.toLowerCase()} in bulk from India</h2>
+              <div className="mt-4 space-y-4 leading-relaxed text-ink/75">
+                <p>
+                  {SITE_NAME} helps buyers source {cat.label.toLowerCase()} directly from farmers in Gujarat and other Indian
+                  growing regions. {cat.description} The range covers {crops.map((c) => c.name).join(", ")}.
+                </p>
+                <p>
+                  Every farmer lot goes through registration and an agent inspection, so offers are based on checked grade and
+                  assessed quantity rather than guesses. Open any crop above for its season, growing regions, grades,
+                  packaging and quality checks, or{" "}
+                  <Link href="/buyers/post-requirement" className="font-semibold text-brand hover:underline">post a requirement</Link>{" "}
+                  and let our team match supply. You can also see{" "}
+                  <Link href={`/marketplace?q=${encodeURIComponent(cat.label)}`} className="font-semibold text-brand hover:underline">available lots</Link>,{" "}
+                  <Link href="/market-insights" className="font-semibold text-brand hover:underline">mandi price trends</Link>{" "}
+                  and <Link href="/how-it-works" className="font-semibold text-brand hover:underline">how the process works</Link>.
+                </p>
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-[var(--shadow-soft)]">
+              <table className="w-full text-left text-sm">
+                <caption className="sr-only">{cat.label} at a glance</caption>
+                <thead className="bg-cream text-xs uppercase tracking-wider text-ink/50">
+                  <tr><th className="px-4 py-3">Crop</th><th className="px-4 py-3">Season</th></tr>
+                </thead>
+                <tbody className="divide-y divide-black/5">
+                  {crops.map((c) => {
+                    const d = getCommodityDetail(c.slug);
+                    return (
+                      <tr key={c.slug}>
+                        <td className="px-4 py-2.5 font-semibold text-brand"><Link href={`/commodities/${c.slug}`} className="hover:underline">{c.name}</Link></td>
+                        <td className="px-4 py-2.5 text-ink/65">{d?.season ? d.season.split(/[.;]/)[0] : "Varies by region"}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="mt-14">
+            <h2 className="text-2xl text-brand sm:text-3xl">{cat.label}: frequently asked questions</h2>
+            <div className="mt-5">
+              <FaqList faqs={faqs} />
+            </div>
+          </div>
 
           <div className="mt-12 flex flex-wrap justify-center gap-3">
             <ButtonLink href="/buyers/post-requirement" size="lg">

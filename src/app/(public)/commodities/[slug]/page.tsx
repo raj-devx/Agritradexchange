@@ -180,6 +180,44 @@ export default async function CommodityPage({ params }: { params: Promise<{ slug
               </p>
             )}
 
+            <div className="rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-soft)] sm:p-8">
+              <h2 className="text-2xl text-brand sm:text-3xl">Buy or sell {crop.name} through {SITE_NAME}</h2>
+              <p className="mt-3 leading-relaxed text-ink/75">
+                {SITE_NAME} connects {crop.name.toLowerCase()} ({crop.gu}) growers in Gujarat and across India with bulk buyers.
+                Farmers register their lot for free, an agent inspects and grades it, and buyers receive a transparent,
+                quality-based offer. Buyers can also post a requirement with their quantity and specification and be
+                matched with inspected supply.
+              </p>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                <div>
+                  <h3 className="font-display text-lg font-bold text-brand">For buyers</h3>
+                  <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ink/75">
+                    <li>Post a requirement with quantity, grade and delivery location.</li>
+                    <li>Our team validates it and shortlists inspected {crop.name.toLowerCase()} lots.</li>
+                    <li>Review the sample and offer, then confirm collection and payment terms.</li>
+                  </ol>
+                </div>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-brand">For farmers</h3>
+                  <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ink/75">
+                    <li>Register your {crop.name.toLowerCase()} lot with quantity and expected harvest date.</li>
+                    <li>An agent visits, samples and grades the produce.</li>
+                    <li>Accept the offer and get paid after collection.</li>
+                  </ol>
+                </div>
+              </div>
+              <p className="mt-6 text-sm text-ink/70">
+                Related:{" "}
+                <Link href={`/marketplace?q=${encodeURIComponent(crop.name)}`} className="font-semibold text-brand hover:underline">available {crop.name.toLowerCase()} lots</Link>
+                {" · "}
+                <Link href="/market-insights" className="font-semibold text-brand hover:underline">mandi price trends</Link>
+                {" · "}
+                <Link href={`/commodities/category/${crop.categoryKey}`} className="font-semibold text-brand hover:underline">all {crop.categoryLabel.toLowerCase()}</Link>
+                {" · "}
+                <Link href="/how-it-works" className="font-semibold text-brand hover:underline">how it works</Link>
+              </p>
+            </div>
+
             {d && d.faqs.length > 0 && (
               <div>
                 <h2 className="text-2xl text-brand sm:text-3xl">{crop.name}: frequently asked questions</h2>
