@@ -16,7 +16,7 @@ export default async function BuyerLoginPage() {
 
   return (
     <section className="grain relative flex min-h-[78vh] items-center justify-center overflow-hidden bg-brand pb-16 pt-28">
-      <Aurora image={HERO.paddy} />
+      <Aurora image={HERO.paddy} eager />
       <Container className="relative z-[1] max-w-sm">
         <div className="gborder animate-fade-up rounded-3xl bg-white p-8 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] ring-1 ring-white/40">
           <div className="flex items-center gap-3">

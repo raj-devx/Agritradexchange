@@ -20,7 +20,7 @@ export function PageHero({
 }) {
   return (
     <section className={cn("relative overflow-hidden bg-[#0d3a1d] text-white", className)}>
-      <HeroBackdrop image={image} />
+      <HeroBackdrop image={image} eager />
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_12%_0%,rgba(255,214,120,0.5),transparent_70%)]" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#0b3419]/85 via-[#0b3419]/45 to-[#0b3419]/15" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b3419]/60 to-transparent" />

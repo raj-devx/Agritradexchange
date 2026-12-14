@@ -25,7 +25,7 @@ export function AboutContent() {
     <>
       {/* Page header */}
       <section className="grain relative overflow-hidden bg-brand text-cream">
-        <Aurora image={HERO.terrace} />
+        <Aurora image={HERO.terrace} eager />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
