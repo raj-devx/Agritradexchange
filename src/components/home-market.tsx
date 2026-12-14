@@ -19,7 +19,7 @@ import { HeroSearch } from "@/components/header-search";
 
 const Photo = ({ k, className }: { k: string; className?: string }) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src={`/img/photos/${k}.jpg`} alt="" loading="lazy" decoding="async" className={className} />
+  <img src={`/img/photos/${k}.webp`} alt="" loading="lazy" decoding="async" className={className} />
 );
 
 

@@ -52,5 +52,5 @@ export function photoFor(name?: string, slug?: string, categoryKey?: string): st
   const hit = RULES.find(([re]) => re.test(hay));
   // green chilli should not use the dried red chilli photo
   const key = /green\s*chil+i/i.test(hay) ? "greenchilli" : hit?.[1] ?? BY_CATEGORY[categoryKey ?? ""] ?? "wheat";
-  return `/img/photos/${key}.jpg`;
+  return `/img/photos/${key}.webp`;
 }

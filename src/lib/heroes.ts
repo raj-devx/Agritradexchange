@@ -1,12 +1,12 @@
 // Cinematic hero photographs (Wikimedia Commons, see public/img/photos/CREDITS.md).
 export const HERO = {
-  spice: "/img/heroes/spice.jpg",
-  terrace: "/img/heroes/terrace.jpg",
-  harvest: "/img/heroes/harvest.jpg",
-  market: "/img/heroes/market.jpg",
-  tea: "/img/heroes/tea.jpg",
-  cane: "/img/heroes/cane.jpg",
-  paddy: "/img/heroes/paddy.jpg",
+  spice: "/img/heroes/spice.webp",
+  terrace: "/img/heroes/terrace.webp",
+  harvest: "/img/heroes/harvest.webp",
+  market: "/img/heroes/market.webp",
+  tea: "/img/heroes/tea.webp",
+  cane: "/img/heroes/cane.webp",
+  paddy: "/img/heroes/paddy.webp",
 } as const;
 
 export const HERO_BY_CATEGORY: Record<string, string> = {

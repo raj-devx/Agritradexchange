@@ -21,8 +21,18 @@ export function HeroVideo({ className }: { className?: string }) {
   useEffect(() => {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || conn?.saveData) return;
-    const t = window.setTimeout(() => setSrc(window.innerWidth < 768 ? "/video-hero-m.mp4" : "/video-hero.mp4"), 200);
-    return () => window.clearTimeout(t);
+    // Start the video only after the page (and its hero image) has finished loading, so the large
+    // file never competes with the first paint.
+    let t = 0;
+    const start = () => {
+      t = window.setTimeout(() => setSrc(window.innerWidth < 768 ? "/video-hero-m.mp4" : "/video-hero.mp4"), 600);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("load", start);
+    };
   }, []);
 
   useEffect(() => {
