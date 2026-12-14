@@ -113,7 +113,7 @@ export function CommoditiesContent() {
         <Container>
           <Reveal>
             <div className="grain relative overflow-hidden rounded-[2rem] bg-brand p-10 text-center text-cream shadow-[0_40px_80px_-30px_rgba(70,45,20,0.7)] sm:p-14">
-              <Aurora />
+              <Aurora image={HERO.harvest} />
               <div className="relative z-[1]">
                 <h2 className="text-2xl text-white sm:text-4xl">
                   {t.comm_lookingTitle}

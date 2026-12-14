@@ -46,8 +46,8 @@ export function HeroV2() {
         className="object-cover object-center"
       />
       <HeroVideo />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#2a1000]/70 via-[#2a1000]/30 to-[#2a1000]/10 lg:via-[#2a1000]/20" />
-      <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/35 to-transparent" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#2a1000]/45 via-[#2a1000]/20 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/25 to-transparent" />
 
       <Container className="relative grid items-end gap-6 pt-28 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:pt-32">
         <div className="relative z-[1] pb-28 lg:pb-40">

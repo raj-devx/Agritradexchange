@@ -109,6 +109,11 @@ export function SiteFooter() {
             ))}
           </nav>
         </Container>
+        <Container className="relative z-[1] flex flex-wrap gap-x-5 gap-y-2 pb-6 text-xs text-cream/60">
+          <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
+          <Link href="/terms" className="hover:text-white">Terms of Use</Link>
+          <Link href="/refund-policy" className="hover:text-white">Order &amp; Refund Policy</Link>
+        </Container>
       </div>
     </footer>
   );

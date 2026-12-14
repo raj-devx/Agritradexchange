@@ -4,6 +4,7 @@ import "./globals.css";
 import { BRAND } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
 import { LanguageProvider } from "@/components/language-provider";
+import { Analytics } from "@/components/analytics";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -60,6 +61,8 @@ export const metadata: Metadata = {
       "Farmer-first, buyer-backed B2B agri trade from Gujarat. Groundnut, cumin, cotton, turmeric, pulses and more.",
   },
   robots: { index: true, follow: true },
+  // Google Search Console HTML-tag verification (set NEXT_PUBLIC_GSC_VERIFICATION in Vercel)
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -70,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full bg-white text-ink">
         <LanguageProvider>{children}</LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );

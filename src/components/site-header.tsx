@@ -78,7 +78,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const overHero =
     ["/", "/marketplace", "/blog"].includes(pathname) ||
-    ["/market-insights", "/farmer/dashboard", "/buyer/dashboard", "/about", "/contact", "/for-farmers", "/for-buyers", "/how-it-works", "/commodities", "/register", "/buyers", "/requirements", "/buyer/login", "/farmer/login", "/blog/"].some((p) => pathname.startsWith(p));
+    ["/market-insights", "/farmer/dashboard", "/buyer/dashboard", "/about", "/contact", "/for-farmers", "/for-buyers", "/how-it-works", "/commodities", "/register", "/buyers", "/requirements", "/buyer/login", "/farmer/login", "/blog/", "/privacy", "/terms", "/refund-policy"].some((p) => pathname.startsWith(p));
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();

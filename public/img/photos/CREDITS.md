@@ -4,7 +4,7 @@ Photographs sourced from Wikimedia Commons under the licences shown. Attribution
 
 | Image | Author | Licence | Source |
 |---|---|---|---|
-| apple.jpg | Abhijit Tembhekar from Mumbai, India | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Red_Apple.jpg |
+| apple.jpg | Vigilantcosmicpenguin | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Two_rectangular_baskets_of_apples.jpg |
 | bajra.jpg | Shanmugamp7 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pearl_millet_-_Pennisetum_glaucum.jpg |
 | banana.jpg | BalukuBrian | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:A_banana_plantation_in_Bushenyi_district_next_to_Bushenyi_to_Kasese_road_in_western_Uganda.jpg |
 | barley.jpg | Gerda Arendt | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Barley_field,_Ehrenbach.jpg |
@@ -26,7 +26,7 @@ Photographs sourced from Wikimedia Commons under the licences shown. Attribution
 
 Derivative work:  UnpetitproleX | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Mustard_Growing_in_a_Terraced_Field_in_Ladakh,_India_(edit).jpg |
 | okra.jpg | ArionStar | CC0 | https://commons.wikimedia.org/wiki/File:Quiabo.jpg |
-| onion.jpg | Kritzolina | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Market_at_Hildegardplatz_in_Kempten_03.jpg |
+| onion.jpg | John Hoey from Framingham, MA, United States | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Sorting_Onions_(15358524090).jpg |
 | orange.jpg | Dietmar Rabich | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Orange_--_2022_--_9711.jpg |
 | pomegranate.jpg | Ivar Leidus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg |
 | potato.jpg | Bff | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Solanum_tuberosum_Red_Scarlett20170523_7825.jpg |
@@ -53,3 +53,4 @@ hero-video-poster.jpg, video-hero*.mp4: supplied by the site owner (Pexels clip 
 | heroes/tea.jpg | This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vegetables_Tea_Fields_Nilgiris_Nov25_A7CR_09820-4_HDR1.jpg |
 | heroes/cane.jpg | AdityaChandgude | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:20241022_220046farm.jpg |
 | heroes/paddy.jpg | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Rice_terraces,_Rice_fields,_Tirta_Gangga,_Bali.jpg |
+

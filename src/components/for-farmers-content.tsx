@@ -91,7 +91,7 @@ export function ForFarmersContent() {
 
       {/* Pipeline */}
       <section className="grain relative overflow-hidden bg-brand py-24 text-cream">
-        <Aurora />
+        <Aurora image={HERO.terrace} />
         <Container className="relative z-[1]">
           <div className="mb-4 h-[3px] w-12 rounded bg-gold" />
           <h2 className="text-3xl text-white sm:text-4xl lg:text-[2.75rem]">

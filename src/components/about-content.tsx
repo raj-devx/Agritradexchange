@@ -77,7 +77,7 @@ export function AboutContent() {
 
       {/* Phased approach */}
       <section className="grain relative overflow-hidden bg-brand py-24 text-cream">
-        <Aurora />
+        <Aurora image={HERO.paddy} />
         <Container className="relative z-[1]">
           <div className="section-divider mb-4" />
           <h2 className="text-3xl text-white sm:text-4xl">
