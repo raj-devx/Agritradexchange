@@ -94,7 +94,7 @@ async function farmerReceipt(id: string) {
   const body = `
   <div class="header">
     <div>
-      <div class="logo">AgriTrade<span>Xchange</span></div>
+      <img src="/img/logo/logo-light.png" alt="AgriTradeXchange" style="height:54px;width:auto;display:block"/>
       <div style="font-size:12px;opacity:.7;margin-top:4px">Farmer Produce Registration Receipt</div>
     </div>
     <div style="text-align:right">
@@ -138,7 +138,7 @@ async function buyerReceipt(id: string) {
   const body = `
   <div class="header">
     <div>
-      <div class="logo">AgriTrade<span>Xchange</span></div>
+      <img src="/img/logo/logo-light.png" alt="AgriTradeXchange" style="height:54px;width:auto;display:block"/>
       <div style="font-size:12px;opacity:.7;margin-top:4px">Buyer Registration Receipt</div>
     </div>
     <div style="text-align:right">
@@ -179,7 +179,7 @@ async function requirementReceipt(id: string) {
   const body = `
   <div class="header">
     <div>
-      <div class="logo">AgriTrade<span>Xchange</span></div>
+      <img src="/img/logo/logo-light.png" alt="AgriTradeXchange" style="height:54px;width:auto;display:block"/>
       <div style="font-size:12px;opacity:.7;margin-top:4px">Procurement Requirement Receipt</div>
     </div>
     <div style="text-align:right">

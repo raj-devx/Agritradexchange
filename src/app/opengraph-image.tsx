@@ -1,8 +1,12 @@
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 export const alt = "AgriTradeXchange — Agricultural Procurement & Trade Network";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const LOGO = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/img/logo/logo-light.png")).toString("base64")}`;
 
 export default function OgImage() {
   return new ImageResponse(
@@ -19,25 +23,9 @@ export default function OgImage() {
           color: "#f3f8f3",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 84,
-              height: 84,
-              borderRadius: 22,
-              background: "linear-gradient(135deg,#2aa353,#0b3a20)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "2px solid rgba(255,255,255,0.25)",
-              fontSize: 48,
-            }}
-          >
-            🌱
-          </div>
-          <div style={{ display: "flex", fontSize: 44, fontWeight: 800 }}>
-            AgriTrade<span style={{ color: "#f7c95c" }}>X</span>change
-          </div>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={LOGO} alt="AgriTradeXchange" width={420} height={175} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", fontSize: 74, fontWeight: 800, lineHeight: 1.05 }}>

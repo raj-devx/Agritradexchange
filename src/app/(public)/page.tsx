@@ -20,7 +20,7 @@ export default function Home() {
             "@type": "Organization",
             name: SITE_NAME,
             url: absoluteUrl("/"),
-            logo: absoluteUrl("/icon.svg"),
+            logo: absoluteUrl("/img/logo/logo-brand.png"),
             email: BRAND.email,
             telephone: BRAND.phone,
             description: BRAND.tagline,

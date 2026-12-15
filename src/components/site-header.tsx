@@ -116,7 +116,7 @@ export function SiteHeader() {
         t ? "border-transparent bg-gradient-to-b from-black/40 to-transparent" : "border-black/[0.06] bg-white/95 shadow-sm backdrop-blur-xl",
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-6">
+      <Container className="flex h-16 sm:h-[4.5rem] items-center justify-between gap-6">
         <Logo tone={t ? "light" : "brand"} className="shrink-0" onClick={() => setOpen(false)} />
 
         <nav className="hidden items-center gap-8 lg:flex">
