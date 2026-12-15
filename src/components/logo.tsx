@@ -11,18 +11,16 @@ export function LogoMark({
   tone?: Tone;
   className?: string;
 }) {
+  const text = tone === "light" ? "/img/logo/text-light.webp" : "/img/logo/text-brand.webp";
   return (
     <span className={cn("lg-logo w-[138px] shrink-0 sm:w-[172px]", className)} aria-hidden="true">
       {/* eslint-disable @next/next/no-img-element */}
       <img className="lg-arrow" src="/img/logo/arrow.webp" alt="" width={900} height={376} />
-      <img
-        className="lg-text"
-        src={tone === "light" ? "/img/logo/text-light.webp" : "/img/logo/text-brand.webp"}
-        alt=""
-        width={900}
-        height={376}
-      />
+      <img className="lg-text" src={text} alt="" width={900} height={376} />
+      <img className="lg-x" src="/img/logo/x.webp" alt="" width={900} height={376} />
       {/* eslint-enable @next/next/no-img-element */}
+      <span className="lg-shine" style={{ ["--lg-mask" as string]: `url(${text})` }} />
+      <span className="lg-ping" />
     </span>
   );
 }
