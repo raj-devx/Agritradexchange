@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { signSession, verifySession } from "@/lib/session-token";
 
 type Role = "farmer" | "buyer";
@@ -20,6 +21,8 @@ export async function createSession(mobile: string, role: Role): Promise<void> {
 }
 
 export async function getSession(role: Role): Promise<{ mobile: string } | null> {
+  // Token expiry uses the current time, which must never run during (pre)rendering or prefetching.
+  await connection();
   const jar = await cookies();
   const mobile = await verifySession(jar.get(COOKIE[role])?.value, role);
   return mobile ? { mobile } : null;
