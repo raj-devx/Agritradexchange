@@ -55,12 +55,20 @@ export function FarmerRegistrationForm() {
   );
   const [pendingValues, setPendingValues] = useState<FarmerValues | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [mediaEnabled, setMediaEnabled] = useState(false);
+  const [mediaMissing, setMediaMissing] = useState(false);
   const [serverError, setServerError] = useState<string>();
   const [media, setMedia] = useState<MediaItem[]>([]);
 
   // Step 1 (form) -> step 2 (review + Farmer Declaration) -> POST
   function onSubmit(values: FarmerValues) {
     setServerError(undefined);
+    if (mediaEnabled && media.length === 0) {
+      setMediaMissing(true);
+      document.getElementById("crop-media")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setMediaMissing(false);
     setPendingValues(values);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -267,7 +275,7 @@ export function FarmerRegistrationForm() {
         </Field>
       </div>
 
-      <CropMediaUpload onChange={setMedia} />
+      <CropMediaUpload onChange={setMedia} onEnabled={setMediaEnabled} requiredError={mediaMissing ? t.f_media_required : undefined} />
 
       <label className="flex items-start gap-3 cursor-pointer rounded-xl border border-black/5 bg-cream/70 p-4 text-sm text-ink/80 transition-colors hover:border-leaf/30 hover:bg-cream">
         <input

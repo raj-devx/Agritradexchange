@@ -22,7 +22,15 @@ type Item = MediaItem & { id: string; localUrl: string };
  * directly from the browser to object storage; the parent receives only the
  * resulting URLs and submits them with the form. Hidden if storage isn't set up.
  */
-export function CropMediaUpload({ onChange }: { onChange: (items: MediaItem[]) => void }) {
+export function CropMediaUpload({
+  onChange,
+  onEnabled,
+  requiredError,
+}: {
+  onChange: (items: MediaItem[]) => void;
+  onEnabled?: (enabled: boolean) => void;
+  requiredError?: string;
+}) {
   const t = FARMER_T[useLang().lang];
   const [enabled, setEnabled] = useState(false);
   const [items, setItems] = useState<Item[]>([]);
@@ -34,7 +42,11 @@ export function CropMediaUpload({ onChange }: { onChange: (items: MediaItem[]) =
     let live = true;
     fetch("/api/media/config")
       .then((r) => r.json())
-      .then((d) => live && setEnabled(!!d.enabled))
+      .then((d) => {
+        if (!live) return;
+        setEnabled(!!d.enabled);
+        onEnabled?.(!!d.enabled);
+      })
       .catch(() => {});
     return () => {
       live = false;
@@ -89,9 +101,12 @@ export function CropMediaUpload({ onChange }: { onChange: (items: MediaItem[]) =
   const full = items.length + busy >= MAX_MEDIA_FILES;
 
   return (
-    <div className="rounded-xl border border-black/5 bg-cream/70 p-4">
+    <div id="crop-media" className={`rounded-xl border bg-cream/70 p-4 ${requiredError && items.length === 0 ? "border-red-300" : "border-black/5"}`}>
       <p className="text-sm font-semibold text-brand">{t.f_media_title}</p>
       <p className="mt-0.5 text-xs text-ink/60">{t.f_media_sub}</p>
+      {requiredError && items.length === 0 && busy === 0 && (
+        <p role="alert" className="mt-2 text-xs font-semibold text-red-600">{requiredError}</p>
+      )}
 
       {(items.length > 0 || busy > 0) && (
         <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">

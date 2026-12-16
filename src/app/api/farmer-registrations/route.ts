@@ -36,6 +36,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "One of the uploaded files is not valid." }, { status: 422 });
   }
   const media = mediaParsed.data;
+  if (process.env.BLOB_READ_WRITE_TOKEN && media.length === 0) {
+    return NextResponse.json({ ok: false, error: "Please add at least one photo or video of your crop." }, { status: 422 });
+  }
 
   const decl = declarationSchema.safeParse((body as { declaration?: unknown }).declaration);
   if (!decl.success || decl.data.version !== DECLARATION_VERSION) {
