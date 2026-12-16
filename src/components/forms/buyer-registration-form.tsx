@@ -59,6 +59,7 @@ export function BuyerRegistrationForm() {
         reference={result.buyerNo}
         referenceLabel="Registration no."
         memberId={result.memberId}
+        dashboardHref="/buyer/dashboard"
         memberLabel="Your Buyer ID"
         memberNote="Use this same ID for every requirement, order and chat with us."
         shareText="I just registered as a buyer on AgriTradeXchange — direct access to quality-inspected agricultural produce from verified farmers. Check it out: https://agritradexchange.com/register/buyer"

@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef } from "react";
+import Link from "next/link";
 import { CheckCircle2, Loader2, Share2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -98,6 +99,8 @@ export function SuccessPanel({
   memberId,
   memberLabel = "Your permanent ID",
   memberNote,
+  dashboardHref,
+  dashboardLabel = "Go to my dashboard",
   children,
 }: {
   title: string;
@@ -107,6 +110,8 @@ export function SuccessPanel({
   memberId?: string;
   memberLabel?: string;
   memberNote?: string;
+  dashboardHref?: string;
+  dashboardLabel?: string;
   children?: React.ReactNode;
 }) {
   const waUrl = shareText
@@ -133,6 +138,15 @@ export function SuccessPanel({
           <p className="mt-0.5 font-mono text-xl font-extrabold tracking-wide text-brand">{memberId}</p>
           {memberNote && <p className="mt-1 text-xs text-ink/60">{memberNote}</p>}
         </div>
+      )}
+      {dashboardHref && (
+        <Link
+          href={dashboardHref}
+          style={{ animationDelay: "240ms" }}
+          className="animate-fade-up mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-500 to-brand px-7 py-3 text-base font-semibold text-white shadow-[0_8px_22px_-8px_rgba(70,45,20,0.6)] transition-transform hover:-translate-y-0.5 active:scale-95"
+        >
+          {dashboardLabel} →
+        </Link>
       )}
       {children && <div className="animate-fade-up mt-4 text-sm text-ink/70" style={{ animationDelay: "260ms" }}>{children}</div>}
       {waUrl && (

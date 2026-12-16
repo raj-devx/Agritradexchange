@@ -67,6 +67,7 @@ export function BuyerRequirementForm({ defaultCommodity, defaultQuantityKg }: { 
         title="Requirement submitted"
         reference={result.requirementNo}
         memberId={result.memberId}
+        dashboardHref="/buyer/dashboard"
         memberLabel="Your Buyer ID"
         memberNote="Use this same ID for every requirement, order and chat with us."
         shareText="Looking for quality agricultural commodities? AgriTradeXchange connects buyers with verified farmer supply — post your requirement for free: https://agritradexchange.com/buyers/post-requirement"

@@ -120,6 +120,7 @@ export function FarmerRegistrationForm() {
         title={t.f_successTitle}
         reference={result.registrationNo}
         memberId={result.memberId}
+        dashboardHref="/farmer/dashboard"
         memberLabel="Your Farmer ID"
         memberNote="Keep this ID. It stays the same for every listing and every chat with us."
         shareText={shareMsg}
