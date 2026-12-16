@@ -78,7 +78,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const overHero =
     ["/", "/marketplace", "/blog"].includes(pathname) ||
-    ["/market-insights", "/farmer/dashboard", "/buyer/dashboard", "/about", "/contact", "/for-farmers", "/for-buyers", "/how-it-works", "/commodities", "/register", "/buyers", "/requirements", "/buyer/login", "/farmer/login", "/blog/", "/privacy", "/terms", "/refund-policy"].some((p) => pathname.startsWith(p));
+    ["/market-insights", "/farmer/dashboard", "/buyer/dashboard", "/about", "/contact", "/for-farmers", "/for-buyers", "/how-it-works", "/commodities", "/register", "/buyers", "/requirements", "/buyer/login", "/farmer/login", "/blog/", "/privacy", "/terms", "/refund-policy", "/farmer-declaration", "/auctions"].some((p) => pathname.startsWith(p));
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
@@ -94,7 +94,7 @@ export function SiteHeader() {
   const t = overHero && !scrolled && !open; // transparent-over-hero mode
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const inGroup = (items: Item[]) => items.some((i) => isActive(i.href));
-  const link = (href: string, label: string) => (
+  const link = (href: string, label: string, badge?: string) => (
     <Link
       href={href}
       className={cn(
@@ -105,6 +105,7 @@ export function SiteHeader() {
       )}
     >
       {label}
+      {badge && <span className="ml-1.5 rounded-full bg-gold px-1.5 py-0.5 align-middle text-[9px] font-extrabold uppercase tracking-wide text-[#3b2a00]">{badge}</span>}
     </Link>
   );
 
@@ -122,6 +123,7 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-8 lg:flex">
           {link("/", "Home")}
           {link("/marketplace", "Marketplace")}
+          {link("/auctions", "Auctions", "Soon")}
           <Dropdown label="Services" items={SERVICES} active={inGroup(SERVICES)} light={t} />
           <Dropdown label="Resources" items={RESOURCES} active={inGroup(RESOURCES)} light={t} />
           {link("/about", "About")}
@@ -175,7 +177,7 @@ export function SiteHeader() {
               <div className="pb-3">
                 <HeaderSearch autoFocus={false} onDone={() => setOpen(false)} />
               </div>
-              {[{ label: "Home", href: "/" }, { label: "Marketplace", href: "/marketplace" }, ...SERVICES, ...RESOURCES, { label: "About", href: "/about" }].map((l) => (
+              {[{ label: "Home", href: "/" }, { label: "Marketplace", href: "/marketplace" }, { label: "Auctions (coming soon)", href: "/auctions" }, ...SERVICES, ...RESOURCES, { label: "About", href: "/about" }].map((l) => (
                 <Link
                   key={l.href + l.label}
                   href={l.href}
