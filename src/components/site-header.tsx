@@ -10,6 +10,7 @@ import { CATEGORIES } from "@/lib/commodities";
 import { cropSlug } from "@/lib/crop-index";
 import { Container } from "@/components/container";
 import { Logo } from "@/components/logo";
+import { AccountMenu, AccountMobile, useAccounts } from "@/components/account-menu";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { HeaderSearch } from "@/components/header-search";
 import { CartLink } from "@/components/cart-link";
@@ -91,6 +92,8 @@ export function SiteHeader() {
     setSearching(false);
   }, [pathname]);
 
+  const accounts = useAccounts();
+  const loggedIn = !!accounts && accounts.length > 0;
   const t = overHero && !scrolled && !open; // transparent-over-hero mode
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const inGroup = (items: Item[]) => items.some((i) => isActive(i.href));
@@ -143,12 +146,18 @@ export function SiteHeader() {
           <Link href="/market-insights" aria-label="Market alerts" className={cn("rounded-full p-2", t ? "text-white hover:bg-white/15" : "text-ink/70 hover:bg-leaf/10 hover:text-leaf")}>
             <Bell className="size-5" />
           </Link>
-          <Link href="/buyer/login" className={cn("rounded-lg border px-5 py-2 text-sm font-semibold transition-colors", t ? "border-white/80 text-white hover:bg-white/15" : "border-ink/25 text-ink hover:border-leaf hover:text-leaf")}>
-            Log In
-          </Link>
-          <Link href="/register/farmer" className="rounded-lg bg-leaf px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-leaf-600">
-            Register
-          </Link>
+          {loggedIn ? (
+            <AccountMenu accounts={accounts} light={t} />
+          ) : (
+            <>
+              <Link href="/buyer/login" className={cn("rounded-lg border px-5 py-2 text-sm font-semibold transition-colors", t ? "border-white/80 text-white hover:bg-white/15" : "border-ink/25 text-ink hover:border-leaf hover:text-leaf")}>
+                Log In
+              </Link>
+              <Link href="/register/farmer" className="rounded-lg bg-leaf px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-leaf-600">
+                Register
+              </Link>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
@@ -187,10 +196,14 @@ export function SiteHeader() {
                   {l.label}
                 </Link>
               ))}
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <Link href="/buyer/login" className="rounded-lg border border-ink/25 px-4 py-2.5 text-center text-sm font-semibold text-ink">Log In</Link>
-                <Link href="/register/farmer" className="rounded-lg bg-leaf px-4 py-2.5 text-center text-sm font-semibold text-white">Register</Link>
-              </div>
+              {loggedIn ? (
+                <AccountMobile accounts={accounts} onNavigate={() => setOpen(false)} />
+              ) : (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <Link href="/buyer/login" className="rounded-lg border border-ink/25 px-4 py-2.5 text-center text-sm font-semibold text-ink">Log In</Link>
+                  <Link href="/register/farmer" className="rounded-lg bg-leaf px-4 py-2.5 text-center text-sm font-semibold text-white">Register</Link>
+                </div>
+              )}
             </Container>
           </motion.div>
         )}
