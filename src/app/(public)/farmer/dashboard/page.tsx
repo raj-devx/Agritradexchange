@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { LayoutDashboard, Package, ClipboardCheck, LineChart as LineIcon, LifeBuoy, Sprout, Scale, ListChecks, Wallet, MapPin, Calendar, FileText } from "lucide-react";
 import { getSession } from "@/lib/user-auth";
 import { prisma } from "@/lib/prisma";
+import { findMemberId } from "@/lib/member";
 import { LineChart } from "@/components/line-chart";
 import { DashboardShell, Panel, StatCard, StatusPill, monthlySeries } from "@/components/dashboard/shell";
 import { farmerLogout } from "@/app/(public)/farmer/actions";
@@ -27,6 +28,7 @@ export default async function FarmerDashboardPage() {
     include: { inspection: true },
   });
 
+  const memberId = registrations[0]?.memberId ?? (await findMemberId("farmer", session.mobile));
   const firstName = registrations[0]?.fullName.split(" ")[0];
   const totalKg = registrations.reduce((a, r) => a + toKg(r.expectedQuantity, r.unit), 0);
   const active = registrations.filter((r) => !DONE.has(r.status)).length;
@@ -38,7 +40,7 @@ export default async function FarmerDashboardPage() {
   return (
     <DashboardShell
       title="Farmer Dashboard"
-      subtitle={`Welcome back${firstName ? `, ${firstName}` : ""}! · +91 ${session.mobile}`}
+      subtitle={`Welcome back${firstName ? `, ${firstName}` : ""}! · ${memberId ? `Farmer ID ${memberId} · ` : ""}+91 ${session.mobile}`}
       action={{ label: "List New Produce", href: "/register/farmer" }}
       logout={farmerLogout}
       nav={[

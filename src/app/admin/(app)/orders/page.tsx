@@ -44,7 +44,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <tbody>
             {orders.map((o) => (
               <tr key={o.id} className="hover:bg-cream/50">
-                <Td className="font-mono text-xs text-ink/60">{o.orderNo}</Td>
+                <Td className="font-mono text-xs text-ink/60">{o.orderNo}{o.memberId && <span className="block font-semibold text-brand">{o.memberId}</span>}</Td>
                 <Td>
                   {o.buyerName}
                   {o.company && <span className="block text-xs text-ink/50">{o.company}</span>}

@@ -14,7 +14,7 @@ export function CheckoutView() {
   const { rows, loading, allPriced, subtotal, totalKg } = useCartRows();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<{ orderNo: string; total: number | null } | null>(null);
+  const [done, setDone] = useState<{ orderNo: string; total: number | null; memberId?: string } | null>(null);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,7 +41,7 @@ export function CheckoutView() {
         return;
       }
       cart.clear();
-      setDone({ orderNo: j.orderNo, total: j.totalAmount ?? null });
+      setDone({ orderNo: j.orderNo, total: j.totalAmount ?? null, memberId: j.memberId });
     } catch {
       setError("Network error. Please try again.");
     } finally {
@@ -59,6 +59,7 @@ export function CheckoutView() {
               <CheckCircle2 className="mx-auto size-12 text-leaf" />
               <h2 className="mt-3 text-2xl font-extrabold text-ink">Order placed</h2>
               <p className="mt-2 text-ink/70">Reference <b className="font-mono text-ink">{done.orderNo}</b></p>
+              {done.memberId && <p className="mt-1 text-sm text-ink/70">Your Buyer ID <b className="font-mono text-brand">{done.memberId}</b></p>}
               <p className="mt-3 text-sm text-ink/65">
                 {done.total != null ? `Order value ${inr(done.total)}. ` : "Final price will be confirmed. "}
                 Our team will confirm availability and send an invoice — no payment has been taken.

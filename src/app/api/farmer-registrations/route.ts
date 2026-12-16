@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { farmerSchema } from "@/lib/validation";
+import { farmerSchema, declarationSchema } from "@/lib/validation";
+import { getOrCreateMemberId } from "@/lib/member";
+import { DECLARATION_VERSION } from "@/lib/declaration";
+import { headers } from "next/headers";
 import { makeRef } from "@/lib/ref";
 import { mediaListSchema, kindOf } from "@/lib/media";
 import { rateLimit } from "@/lib/rate-limit";
@@ -33,7 +36,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "One of the uploaded files is not valid." }, { status: 422 });
   }
   const media = mediaParsed.data;
+
+  const decl = declarationSchema.safeParse((body as { declaration?: unknown }).declaration);
+  if (!decl.success || decl.data.version !== DECLARATION_VERSION) {
+    return NextResponse.json(
+      { ok: false, error: "Please confirm the Farmer Declaration to list your produce." },
+      { status: 422 },
+    );
+  }
+  const h = await headers();
+  const ip = (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "").trim().slice(0, 64) || null;
+
   const registrationNo = makeRef("ATX-F");
+  let memberId: string;
+  try {
+    memberId = await getOrCreateMemberId("farmer", d.mobile);
+  } catch {
+    return NextResponse.json({ ok: false, error: "Could not save your registration. Please retry." }, { status: 500 });
+  }
 
   try {
     await prisma.farmerRegistration.create({
@@ -52,6 +72,10 @@ export async function POST(req: Request) {
         approxLocation: d.approxLocation,
         preferredLanguage: d.preferredLanguage,
         consent: d.consent,
+        memberId,
+        declarationVersion: DECLARATION_VERSION,
+        declarationAcceptedAt: new Date(),
+        declarationIp: ip,
         media: {
           create: media.map((m) => ({
             url: m.url,
@@ -69,5 +93,5 @@ export async function POST(req: Request) {
     );
   }
 
-  return NextResponse.json({ ok: true, registrationNo });
+  return NextResponse.json({ ok: true, registrationNo, memberId });
 }

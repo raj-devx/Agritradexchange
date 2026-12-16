@@ -38,6 +38,7 @@ export default async function AdminFarmersPage({
       { mobile: { contains: q, mode: "insensitive" } },
       { cropName: { contains: q, mode: "insensitive" } },
       { registrationNo: { contains: q, mode: "insensitive" } },
+      { memberId: { contains: q, mode: "insensitive" } },
       { village: { contains: q, mode: "insensitive" } },
       { district: { contains: q, mode: "insensitive" } },
     ];
@@ -99,7 +100,7 @@ export default async function AdminFarmersPage({
           <tbody>
             {farmers.map((f) => (
               <tr key={f.id} className="hover:bg-cream/50">
-                <Td className="font-mono text-xs text-ink/60">{f.registrationNo}</Td>
+                <Td className="font-mono text-xs text-ink/60">{f.registrationNo}{f.memberId && <span className="block font-semibold text-brand">{f.memberId}</span>}</Td>
                 <Td className="font-medium text-ink">
                   {f.fullName}
                   <span className="block text-xs font-normal text-ink/40">

@@ -44,6 +44,12 @@ export const farmerSchema = z.object({
     .boolean()
     .refine((v) => v === true, "You must agree to the information-use consent"),
 });
+/** Sent on submit, after the farmer ticks every point on the confirmation step. */
+export const declarationSchema = z.object({
+  version: z.string().min(1),
+  accepted: z.literal(true),
+  clauses: z.number().int().min(5),
+});
 export type FarmerInput = z.input<typeof farmerSchema>;
 export type FarmerValues = z.output<typeof farmerSchema>;
 

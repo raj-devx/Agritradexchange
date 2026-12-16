@@ -1,3 +1,4 @@
+import { getOrCreateMemberId } from "@/lib/member";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { buyerSchema } from "@/lib/validation";
@@ -27,11 +28,18 @@ export async function POST(req: Request) {
 
   const d = parsed.data;
   const buyerNo = makeRef("ATX-B");
+  let memberId: string;
+  try {
+    memberId = await getOrCreateMemberId("buyer", d.mobile);
+  } catch {
+    return NextResponse.json({ ok: false, error: "Could not save your account. Please retry." }, { status: 500 });
+  }
 
   try {
     await prisma.buyerRegistration.create({
       data: {
         buyerNo,
+        memberId,
         companyName: d.companyName,
         contactPerson: d.contactPerson,
         mobile: d.mobile,
@@ -50,5 +58,5 @@ export async function POST(req: Request) {
     );
   }
 
-  return NextResponse.json({ ok: true, buyerNo });
+  return NextResponse.json({ ok: true, buyerNo, memberId });
 }

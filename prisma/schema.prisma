@@ -31,6 +31,12 @@ model FarmerRegistration {
   approxLocation    String
   preferredLanguage String // Gujarati | Hindi | English
   consent           Boolean  @default(false)
+  /// Permanent platform ID of the farmer (same across every listing), e.g. ATX-F-7K3Q9X2M.
+  memberId          String?
+  /// Farmer declaration (genuine farmer, original media, inspection/price terms) accepted at listing time.
+  declarationVersion    String?
+  declarationAcceptedAt DateTime?
+  declarationIp         String?
   status            String   @default("Registration submitted")
   createdAt         DateTime @default(now())
   matches           SupplyMatch[]
@@ -40,6 +46,7 @@ model FarmerRegistration {
   @@index([status, createdAt])
   @@index([createdAt])
   @@index([mobile])
+  @@index([memberId])
   @@index([cropCategory])
 }
 
@@ -96,12 +103,15 @@ model BuyerRegistration {
   address               String
   procurementCategories String // comma-separated category keys
   website               String?
+  /// Permanent platform ID of the buyer, e.g. ATX-B-7K3Q9X2M.
+  memberId              String?
   status                String   @default("Pending verification")
   createdAt             DateTime @default(now())
 
   @@index([status, createdAt])
   @@index([createdAt])
   @@index([mobile])
+  @@index([memberId])
 }
 
 /// A buyer's purchasing requirement (the demand side — core to the model:
@@ -124,6 +134,7 @@ model BuyerRequirement {
   targetPrice      String?
   sampleRequired   Boolean  @default(false)
   additionalSpecs  String?
+  memberId         String?
   status           String   @default("Submitted")
   createdAt        DateTime @default(now())
   matches          SupplyMatch[]
@@ -209,6 +220,7 @@ model Order {
   email           String
   deliveryAddress String
   notes           String?
+  memberId        String?
   totalAmount     Float? // null when any line is price-on-request
   status          String      @default("Placed") // Placed | Confirmed | Dispatched | Delivered | Cancelled
   createdAt       DateTime    @default(now())
@@ -230,4 +242,16 @@ model OrderItem {
 
   @@index([orderId])
   @@index([lotId])
+}
+
+/// One permanent platform ID per farmer / buyer (role + mobile). Every listing, requirement and order
+/// they create carries the same memberId, so support, ops and the user all refer to one number.
+model Member {
+  id        String   @id @default(cuid())
+  memberId  String   @unique
+  role      String // farmer | buyer
+  mobile    String
+  createdAt DateTime @default(now())
+
+  @@unique([role, mobile])
 }

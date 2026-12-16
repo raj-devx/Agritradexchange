@@ -28,7 +28,7 @@ export function BuyerRegistrationForm() {
     resolver: zodResolver(buyerSchema),
     defaultValues: { procurementCategories: [] },
   });
-  const [result, setResult] = useState<{ buyerNo: string } | null>(null);
+  const [result, setResult] = useState<{ buyerNo: string; memberId?: string } | null>(null);
   const [serverError, setServerError] = useState<string>();
 
   async function onSubmit(values: BuyerInput) {
@@ -44,7 +44,7 @@ export function BuyerRegistrationForm() {
         setServerError(data.error ?? "Something went wrong. Please try again.");
         return;
       }
-      setResult({ buyerNo: data.buyerNo });
+      setResult({ buyerNo: data.buyerNo, memberId: data.memberId });
       reset();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
@@ -57,7 +57,10 @@ export function BuyerRegistrationForm() {
       <SuccessPanel
         title="Buyer account submitted"
         reference={result.buyerNo}
-        referenceLabel="Buyer ID"
+        referenceLabel="Registration no."
+        memberId={result.memberId}
+        memberLabel="Your Buyer ID"
+        memberNote="Use this same ID for every requirement, order and chat with us."
         shareText="I just registered as a buyer on AgriTradeXchange — direct access to quality-inspected agricultural produce from verified farmers. Check it out: https://agritradexchange.com/register/buyer"
       >
         <p>

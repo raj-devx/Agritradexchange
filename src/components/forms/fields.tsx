@@ -67,14 +67,21 @@ export const Textarea = forwardRef<
 export function SubmitButton({
   pending,
   children,
+  type = "submit",
+  onClick,
+  disabled,
 }: {
   pending: boolean;
   children: React.ReactNode;
+  type?: "submit" | "button";
+  onClick?: () => void;
+  disabled?: boolean;
 }) {
   return (
     <button
-      type="submit"
-      disabled={pending}
+      type={type}
+      onClick={onClick}
+      disabled={pending || disabled}
       className="btn-shine inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-500 to-brand px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_22px_-8px_rgba(70,45,20,0.6),inset_0_1px_0_rgba(255,255,255,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
     >
       {pending && <Loader2 className="size-4 animate-spin" />}
@@ -88,12 +95,18 @@ export function SuccessPanel({
   reference,
   referenceLabel = "Reference number",
   shareText,
+  memberId,
+  memberLabel = "Your permanent ID",
+  memberNote,
   children,
 }: {
   title: string;
   reference?: string;
   referenceLabel?: string;
   shareText?: string;
+  memberId?: string;
+  memberLabel?: string;
+  memberNote?: string;
   children?: React.ReactNode;
 }) {
   const waUrl = shareText
@@ -113,6 +126,13 @@ export function SuccessPanel({
             {reference}
           </span>
         </p>
+      )}
+      {memberId && (
+        <div className="animate-fade-up mx-auto mt-5 max-w-sm rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3" style={{ animationDelay: "220ms" }}>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-600">{memberLabel}</p>
+          <p className="mt-0.5 font-mono text-xl font-extrabold tracking-wide text-brand">{memberId}</p>
+          {memberNote && <p className="mt-1 text-xs text-ink/60">{memberNote}</p>}
+        </div>
       )}
       {children && <div className="animate-fade-up mt-4 text-sm text-ink/70" style={{ animationDelay: "260ms" }}>{children}</div>}
       {waUrl && (

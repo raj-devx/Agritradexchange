@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LayoutDashboard, ShoppingBag, ClipboardList, Store, LineChart as LineIcon, LifeBuoy, Building2, FileText, Package, MapPin, Calendar, CheckCircle2, FileCheck2, Hourglass } from "lucide-react";
+import { findMemberId } from "@/lib/member";
 import { getSession } from "@/lib/user-auth";
 import { prisma } from "@/lib/prisma";
 import { LineChart } from "@/components/line-chart";
@@ -24,6 +25,7 @@ export default async function BuyerDashboardPage() {
     prisma.order.findMany({ where: { mobile: session.mobile }, orderBy: { createdAt: "desc" }, take: 20, include: { items: true } }),
   ]);
 
+  const memberId = registration?.memberId ?? requirements[0]?.memberId ?? orders[0]?.memberId ?? (await findMemberId("buyer", session.mobile));
   const open = requirements.filter((r) => r.status !== "Closed" && r.status !== "Order confirmed").length;
   const confirmed = requirements.filter((r) => r.status === "Order confirmed").length;
   const quoted = requirements.filter((r) => r.status === "Quotation shared").length;
@@ -33,7 +35,7 @@ export default async function BuyerDashboardPage() {
   return (
     <DashboardShell
       title="Buyer Dashboard"
-      subtitle={`Welcome back${registration ? `, ${registration.contactPerson.split(" ")[0]}` : ""}! · +91 ${session.mobile}`}
+      subtitle={`Welcome back${registration ? `, ${registration.contactPerson.split(" ")[0]}` : ""}! · ${memberId ? `Buyer ID ${memberId} · ` : ""}+91 ${session.mobile}`}
       action={{ label: "+ Post Requirement", href: "/buyers/post-requirement" }}
       logout={buyerLogout}
       nav={[

@@ -99,6 +99,7 @@ async function farmerReceipt(id: string) {
     </div>
     <div style="text-align:right">
       <div class="ref">${f.registrationNo}</div>
+      ${f.memberId ? `<div class="ref" style="margin-top:2px">Farmer ID: ${f.memberId}</div>` : ""}
       <div class="badge">${f.status}</div>
     </div>
   </div>
@@ -143,6 +144,7 @@ async function buyerReceipt(id: string) {
     </div>
     <div style="text-align:right">
       <div class="ref">${b.buyerNo}</div>
+      ${b.memberId ? `<div class="ref" style="margin-top:2px">Buyer ID: ${b.memberId}</div>` : ""}
       <div class="badge">${b.status}</div>
     </div>
   </div>
@@ -184,6 +186,7 @@ async function requirementReceipt(id: string) {
     </div>
     <div style="text-align:right">
       <div class="ref">${r.requirementNo}</div>
+      ${r.memberId ? `<div class="ref" style="margin-top:2px">Buyer ID: ${r.memberId}</div>` : ""}
       <div class="badge">${r.status}</div>
     </div>
   </div>

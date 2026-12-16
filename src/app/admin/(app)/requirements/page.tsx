@@ -35,6 +35,7 @@ export default async function AdminRequirementsPage({
       { contactPerson: { contains: q, mode: "insensitive" } },
       { commodity: { contains: q, mode: "insensitive" } },
       { requirementNo: { contains: q, mode: "insensitive" } },
+      { memberId: { contains: q, mode: "insensitive" } },
       { deliveryLocation: { contains: q, mode: "insensitive" } },
     ];
   }
@@ -88,7 +89,7 @@ export default async function AdminRequirementsPage({
           <tbody>
             {requirements.map((r) => (
               <tr key={r.id} className="hover:bg-cream/50">
-                <Td className="font-mono text-xs text-ink/60">{r.requirementNo}</Td>
+                <Td className="font-mono text-xs text-ink/60">{r.requirementNo}{r.memberId && <span className="block font-semibold text-brand">{r.memberId}</span>}</Td>
                 <Td className="font-medium text-ink">
                   {r.companyName}
                   <span className="block text-xs font-normal text-ink/40">

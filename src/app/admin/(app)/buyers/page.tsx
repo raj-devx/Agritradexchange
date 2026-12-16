@@ -39,6 +39,7 @@ export default async function AdminBuyersPage({
       { mobile: { contains: q, mode: "insensitive" } },
       { email: { contains: q, mode: "insensitive" } },
       { buyerNo: { contains: q, mode: "insensitive" } },
+      { memberId: { contains: q, mode: "insensitive" } },
     ];
   }
 
@@ -94,7 +95,7 @@ export default async function AdminBuyersPage({
                 .map((k) => CATEGORY_LABEL.get(k) ?? k);
               return (
                 <tr key={b.id} className="hover:bg-cream/50">
-                  <Td className="font-mono text-xs text-ink/60">{b.buyerNo}</Td>
+                  <Td className="font-mono text-xs text-ink/60">{b.buyerNo}{b.memberId && <span className="block font-semibold text-brand">{b.memberId}</span>}</Td>
                   <Td className="font-medium text-ink">
                     {b.companyName}
                     {b.gstin && (

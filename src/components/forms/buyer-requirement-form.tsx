@@ -37,7 +37,7 @@ export function BuyerRequirementForm({ defaultCommodity, defaultQuantityKg }: { 
       ...(defaultQuantityKg ? { requiredQuantity: defaultQuantityKg } : {}),
     },
   });
-  const [result, setResult] = useState<{ requirementNo: string } | null>(null);
+  const [result, setResult] = useState<{ requirementNo: string; memberId?: string } | null>(null);
   const [serverError, setServerError] = useState<string>();
 
   async function onSubmit(values: RequirementValues) {
@@ -53,7 +53,7 @@ export function BuyerRequirementForm({ defaultCommodity, defaultQuantityKg }: { 
         setServerError(data.error ?? "Something went wrong. Please try again.");
         return;
       }
-      setResult({ requirementNo: data.requirementNo });
+      setResult({ requirementNo: data.requirementNo, memberId: data.memberId });
       reset();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
@@ -66,6 +66,9 @@ export function BuyerRequirementForm({ defaultCommodity, defaultQuantityKg }: { 
       <SuccessPanel
         title="Requirement submitted"
         reference={result.requirementNo}
+        memberId={result.memberId}
+        memberLabel="Your Buyer ID"
+        memberNote="Use this same ID for every requirement, order and chat with us."
         shareText="Looking for quality agricultural commodities? AgriTradeXchange connects buyers with verified farmer supply — post your requirement for free: https://agritradexchange.com/buyers/post-requirement"
       >
         <p>

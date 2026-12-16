@@ -1,3 +1,4 @@
+import { getOrCreateMemberId } from "@/lib/member";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -58,10 +59,17 @@ export async function POST(req: Request) {
   const totalAmount = allPriced ? lines.reduce((a, l) => a + l.quantityKg * (l.pricePerKg as number), 0) : null;
 
   const orderNo = makeRef("ATX-O");
+  let memberId: string;
+  try {
+    memberId = await getOrCreateMemberId("buyer", d.mobile);
+  } catch {
+    return NextResponse.json({ ok: false, error: "Could not place your order. Please retry." }, { status: 500 });
+  }
   try {
     await prisma.order.create({
       data: {
         orderNo,
+        memberId,
         buyerName: d.buyerName,
         company: d.company || null,
         mobile: d.mobile,
@@ -75,5 +83,5 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "Could not place your order. Please retry." }, { status: 500 });
   }
-  return NextResponse.json({ ok: true, orderNo, totalAmount });
+  return NextResponse.json({ ok: true, orderNo, totalAmount, memberId });
 }

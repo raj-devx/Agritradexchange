@@ -14,6 +14,8 @@ import { CATEGORIES } from "@/lib/commodities";
 import { INDIAN_STATES } from "@/lib/geo";
 import { useLang } from "@/components/language-provider";
 import { FARMER_T } from "@/lib/i18n";
+import { FarmerConfirm } from "./farmer-confirm";
+import { DECLARATION_VERSION, DECLARATION_CLAUSES } from "@/lib/declaration";
 import { VoiceFill } from "@/components/voice-fill";
 import { CropMediaUpload } from "@/components/crop-media-upload";
 import type { MediaItem } from "@/lib/media";
@@ -26,6 +28,8 @@ import {
   SuccessPanel,
   FormError,
 } from "./fields";
+
+const DECL_LANG = { en: "English", hi: "Hindi", gu: "Gujarati" } as const;
 
 export function FarmerRegistrationForm() {
   const { lang } = useLang();
@@ -46,31 +50,49 @@ export function FarmerRegistrationForm() {
       consent: false,
     },
   });
-  const [result, setResult] = useState<{ registrationNo: string } | null>(
+  const [result, setResult] = useState<{ registrationNo: string; memberId?: string } | null>(
     null,
   );
+  const [pendingValues, setPendingValues] = useState<FarmerValues | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string>();
   const [media, setMedia] = useState<MediaItem[]>([]);
 
-  async function onSubmit(values: FarmerValues) {
+  // Step 1 (form) -> step 2 (review + Farmer Declaration) -> POST
+  function onSubmit(values: FarmerValues) {
     setServerError(undefined);
+    setPendingValues(values);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function confirmAndSubmit() {
+    if (!pendingValues) return;
+    setServerError(undefined);
+    setSubmitting(true);
     try {
       const res = await fetch("/api/farmer-registrations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, media }),
+        body: JSON.stringify({
+          ...pendingValues,
+          media,
+          declaration: { version: DECLARATION_VERSION, accepted: true, clauses: DECLARATION_CLAUSES.English.length },
+        }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
         setServerError(data.error ?? t.f_errGeneric);
         return;
       }
-      setResult({ registrationNo: data.registrationNo });
+      setResult({ registrationNo: data.registrationNo, memberId: data.memberId });
+      setPendingValues(null);
       reset();
       window.dispatchEvent(new Event("atx:media-clear"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setServerError(t.f_errNetwork);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -97,6 +119,9 @@ export function FarmerRegistrationForm() {
       <SuccessPanel
         title={t.f_successTitle}
         reference={result.registrationNo}
+        memberId={result.memberId}
+        memberLabel="Your Farmer ID"
+        memberNote="Keep this ID. It stays the same for every listing and every chat with us."
         shareText={shareMsg}
       >
         <p>{t.f_successBody}</p>
@@ -114,7 +139,22 @@ export function FarmerRegistrationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+    <>
+    {pendingValues && (
+      <FarmerConfirm
+        lang={DECL_LANG[lang]}
+        values={pendingValues}
+        mediaCount={media.length}
+        pending={submitting}
+        error={serverError}
+        onBack={() => {
+          setPendingValues(null);
+          setServerError(undefined);
+        }}
+        onConfirm={confirmAndSubmit}
+      />
+    )}
+    <form onSubmit={handleSubmit(onSubmit)} className={pendingValues ? "hidden" : "space-y-5"}>
       <VoiceFill onParsed={applyVoice} />
       <FormError message={serverError} />
 
@@ -242,5 +282,6 @@ export function FarmerRegistrationForm() {
 
       <SubmitButton pending={isSubmitting}>{t.f_submit}</SubmitButton>
     </form>
+    </>
   );
 }

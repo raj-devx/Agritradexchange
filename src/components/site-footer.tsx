@@ -113,6 +113,7 @@ export function SiteFooter() {
           <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-white">Terms of Use</Link>
           <Link href="/refund-policy" className="hover:text-white">Order &amp; Refund Policy</Link>
+          <Link href="/farmer-declaration" className="hover:text-white">Farmer Declaration</Link>
         </Container>
       </div>
     </footer>
